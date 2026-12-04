@@ -14,7 +14,7 @@
 | `review.md`                                                   | レビュアーがメンバーをどう指導するか                       |
 | `appendix.md`                                                 | 手続きをまたぐ体系や長い表、特定の題材への応用             |
 
-ページを足したら、`.vitepress/config.mjs` の `links` の `/documents/forSoftSkill/consensus/` に登録する。
+ページを足したら、`.vitepress/config.mjs` の `links` の `/documents/forSoftSkill/` の「合意形成編」の子に登録する。
 
 ## 本編の手続きの書き方
 

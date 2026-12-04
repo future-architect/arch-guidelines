@@ -9,6 +9,9 @@ hero:
     - theme: brand
       text: ソフトスキルガイドライン
       link: ./softskill_guidelines.md
+    - theme: alt
+      text: 合意形成編
+      link: ./consensus/consensus_building.md
 ---
 
 ## はじめに

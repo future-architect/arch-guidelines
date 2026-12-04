@@ -54,23 +54,23 @@ hero:
       text: 性能テスト
       link: ./documents/forPerformanceTest/
     - theme: alt
-      text: Gitブランチフロー
-      link: ./documents/forGitBranch/
-    - theme: alt
       text: Markdown設計書
       link: ./documents/forMarkdown/
+    - theme: alt
+      text: Gitブランチフロー
+      link: ./documents/forGitBranch/
     - theme: alt
       text: コードレビュー
       link: ./documents/forCodeReview/
     - theme: alt
-      text: Slack利用
-      link: ./documents/forSlack/
+      text: ソフトスキル
+      link: ./documents/forSoftSkill/
     - theme: alt
       text: テクニカルライティング
       link: ./documents/forTechnicalWriting/
     - theme: alt
-      text: ソフトスキル
-      link: ./documents/forSoftSkill/
+      text: Slack利用
+      link: ./documents/forSlack/
 features:
   - title: Design
     details: 多くの開発者が関わるシステム開発において、一貫性のある設計を行うことは何より重要です。しかし、従来はどのような設計項目が存在するかすらも各人の経験則に近い形でしか蓄積されていませんでした。そこで有志メンバーがボトムアップ的に主要な設計項目を集め、設計パターンや推奨方式をまとめました。

@@ -507,12 +507,12 @@ export default defineConfig({
             text: "開発生産性",
             items: [
               {
-                text: "Gitブランチフロー",
-                link: "/documents/forGitBranch/git_branch_standards.html",
-              },
-              {
                 text: "Markdown設計ドキュメント",
                 link: "/documents/forMarkdown/markdown_design_document.html",
+              },
+              {
+                text: "Gitブランチフロー",
+                link: "/documents/forGitBranch/git_branch_standards.html",
               },
               {
                 text: "コードレビュー",
@@ -541,16 +541,16 @@ export default defineConfig({
             text: "その他",
             items: [
               {
-                text: "Slack利用",
-                link: "/documents/forSlack/slack_usage_guidelines.html",
+                text: "ソフトスキル",
+                link: "/documents/forSoftSkill/",
               },
               {
                 text: "テクニカルライティング",
                 link: "/documents/forTechnicalWriting/technical_writing_guidelines.html",
               },
               {
-                text: "ソフトスキル",
-                link: "/documents/forSoftSkill/",
+                text: "Slack利用",
+                link: "/documents/forSlack/slack_usage_guidelines.html",
               },
             ],
           },

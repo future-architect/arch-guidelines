@@ -3,6 +3,8 @@ name: GHPages
 on:
   push:
     branches: [main]
+  # push で起動しなかったときに、手で公開し直すため
+  workflow_dispatch:
 
 jobs:
   deploy-docs:

@@ -2,11 +2,6 @@
 sidebarDepth: 4
 title: "ケーススタディ1: マルチテナントのデータ分離方式"
 author: フューチャー株式会社
-search: false
-head:
-  - - meta
-    - name: robots
-      content: noindex, nofollow
 ---
 
 <!-- ケーススタディの相手向けの資料と、相手の発言の引用はですます調のため -->

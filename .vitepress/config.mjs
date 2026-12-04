@@ -430,10 +430,12 @@ export default defineConfig({
     skipToContentLabel: "本文へスキップ",
     nav: [
       {
+        // トップページのボタンもこの並びから作る（HomeGuideGroups.vue）。theme はトップページのボタンの色
         text: "Guidelines",
         items: [
           {
             text: "アプリケーション",
+            theme: "brand",
             items: [
               {
                 text: "Web フロントエンド",
@@ -471,6 +473,7 @@ export default defineConfig({
           },
           {
             text: "DB",
+            theme: "brand",
             items: [
               {
                 text: "PostgreSQL",
@@ -492,6 +495,7 @@ export default defineConfig({
           },
           {
             text: "インフラ",
+            theme: "brand",
             items: [
               {
                 text: "AWS",
@@ -507,12 +511,12 @@ export default defineConfig({
             text: "開発生産性",
             items: [
               {
-                text: "Gitブランチフロー",
-                link: "/documents/forGitBranch/git_branch_standards.html",
-              },
-              {
                 text: "Markdown設計ドキュメント",
                 link: "/documents/forMarkdown/markdown_design_document.html",
+              },
+              {
+                text: "Gitブランチフロー",
+                link: "/documents/forGitBranch/git_branch_standards.html",
               },
               {
                 text: "コードレビュー",
@@ -521,8 +525,12 @@ export default defineConfig({
             ],
           },
           {
-            text: "はじめての〇〇シリーズ",
+            text: "アーキテクチャ設計プロセス",
             items: [
+              {
+                text: "アーキテクチャ原則",
+                link: "/documents/forPrinciple/principle_guidelines.html",
+              },
               {
                 text: "はじめての非機能要件",
                 link: "/documents/forNFR/",
@@ -534,27 +542,19 @@ export default defineConfig({
             ],
           },
           {
-            text: "その他",
+            text: "コミュニケーション",
             items: [
               {
-                text: "Slack利用",
-                link: "/documents/forSlack/slack_usage_guidelines.html",
-              },
-              {
-                text: "アーキテクチャ原則",
-                link: "/documents/forPrinciple/principle_guidelines.html",
+                text: "ソフトスキル",
+                link: "/documents/forSoftSkill/",
               },
               {
                 text: "テクニカルライティング",
                 link: "/documents/forTechnicalWriting/technical_writing_guidelines.html",
               },
               {
-                text: "ソフトスキル",
-                link: "/documents/forSoftSkill/softskill_guidelines.html",
-              },
-              {
-                text: "ソフトスキル 合意形成編",
-                link: "/documents/forSoftSkill/consensus/consensus_building.html",
+                text: "Slack利用",
+                link: "/documents/forSlack/slack_usage_guidelines.html",
               },
             ],
           },

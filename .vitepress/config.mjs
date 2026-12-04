@@ -538,7 +538,7 @@ export default defineConfig({
             ],
           },
           {
-            text: "その他",
+            text: "コミュニケーション",
             items: [
               {
                 text: "ソフトスキル",

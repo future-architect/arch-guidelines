@@ -430,10 +430,12 @@ export default defineConfig({
     skipToContentLabel: "本文へスキップ",
     nav: [
       {
+        // トップページのボタンもこの並びから作る（HomeGuideGroups.vue）。theme はトップページのボタンの色
         text: "Guidelines",
         items: [
           {
             text: "アプリケーション",
+            theme: "brand",
             items: [
               {
                 text: "Web フロントエンド",
@@ -471,6 +473,7 @@ export default defineConfig({
           },
           {
             text: "DB",
+            theme: "brand",
             items: [
               {
                 text: "PostgreSQL",
@@ -492,6 +495,7 @@ export default defineConfig({
           },
           {
             text: "インフラ",
+            theme: "brand",
             items: [
               {
                 text: "AWS",

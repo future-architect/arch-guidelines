@@ -9,13 +9,12 @@ VitePress で公開する設計ガイドライン集。コンテンツは日本�
 - `.vitepress/config.mjs` — nav（ヘッダーメニュー）と `links`（サイドバー）の定義
 - `docs/` — ビルド成果物。gitignore 済みなのでコミットしない
 
-## 導線は3箇所に登録する
+## 導線は2箇所に登録する
 
-ページを追加したら、次の3箇所を漏れなく更新する。既存の兄弟ドキュメントのディレクトリ名（例: `forPerformanceTest`）で横断 grep すると、登録箇所の全体が確認できる。
+ページを追加したら、次の2箇所を漏れなく更新する。既存の兄弟ドキュメントのディレクトリ名（例: `forPerformanceTest`）で横断 grep すると、登録箇所の全体が確認できる。
 
-1. `index.md` の `hero.actions` — トップページのボタン。設計ドメイン別のガイドライン（Webフロントエンド〜ログ）は `theme: brand`、プロセス・スキル系は `theme: alt`
-2. `.vitepress/config.mjs` の `themeConfig.nav` — ヘッダーメニュー。アプリケーション / DB / インフラ / 開発生産性 / アーキテクチャ設計プロセス / コミュニケーション のいずれかに入れる
-3. `.vitepress/config.mjs` の `links` — サイドバー。キーは `/documents/forXxx/`
+1. `.vitepress/config.mjs` の `themeConfig.nav` — ヘッダーメニュー。アプリケーション / DB / インフラ / 開発生産性 / アーキテクチャ設計プロセス / コミュニケーション のいずれかに入れる。トップページのボタンは `HomeGuideGroups.vue` がこの並びから作るので、`index.md` には書かない。グループの `theme: "brand"` はボタンの色で、設計ドメイン別のグループにだけ付ける
+2. `.vitepress/config.mjs` の `links` — サイドバー。キーは `/documents/forXxx/`
 
 リンク先は、本体が1ファイルなら本体（`xxx_guidelines.html`）、複数部構成なら扉ページ（`/documents/forXxx/`）を指す。扉ページを指すことで読者が第一部・第二部を選べる。並び順は読者がたどる時系列に合わせる（アーキテクチャ原則 → 非機能要件 → 性能テスト）。
 

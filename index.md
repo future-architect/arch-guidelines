@@ -1,76 +1,11 @@
 ---
 layout: home
+# hero.actions の代わりに、ヘッダーメニューの並びからグループ別のボタンを出す
+guideGroups: true
 title: アーキテクチャ設計ガイドライン
 hero:
   name: Future <wbr>Architecture Guidelines
   tagline: '<span style="white-space: nowrap">フューチャー株式会社の有志が作成する<wbr>良いアーキテクチャを実現するための設計ガイドライン</span>'
-  actions:
-    - theme: brand
-      text: Webフロントエンド
-      link: ./documents/forWebFrontend/
-    - theme: brand
-      text: WebAPI
-      link: ./documents/forWebAPI/
-    - theme: brand
-      text: 非同期
-      link: ./documents/forAsync/
-    - theme: brand
-      text: バッチ
-      link: ./documents/forBatch/
-    - theme: brand
-      text: I/F
-      link: ./documents/forIF/
-    - theme: brand
-      text: 帳票
-      link: ./documents/forReport/
-    - theme: brand
-      text: メール
-      link: ./documents/forMail/
-    - theme: brand
-      text: DB
-      link: ./documents/forDB/
-    - theme: brand
-      text: AWS
-      link: ./documents/forAWS/
-    - theme: brand
-      text: Terraform
-      link: ./documents/forTerraform/
-    - theme: brand
-      text: データガバナンス
-      link: ./documents/forDataGovernance/
-    - theme: brand
-      text: データマネジメント
-      link: ./documents/forDataManagement/
-    - theme: brand
-      text: ログ
-      link: ./documents/forLog/
-    - theme: alt
-      text: アーキテクチャ原則
-      link: ./documents/forPrinciple/
-    - theme: alt
-      text: 非機能要件
-      link: ./documents/forNFR/
-    - theme: alt
-      text: 性能テスト
-      link: ./documents/forPerformanceTest/
-    - theme: alt
-      text: Markdown設計書
-      link: ./documents/forMarkdown/
-    - theme: alt
-      text: Gitブランチフロー
-      link: ./documents/forGitBranch/
-    - theme: alt
-      text: コードレビュー
-      link: ./documents/forCodeReview/
-    - theme: alt
-      text: ソフトスキル
-      link: ./documents/forSoftSkill/
-    - theme: alt
-      text: テクニカルライティング
-      link: ./documents/forTechnicalWriting/
-    - theme: alt
-      text: Slack利用
-      link: ./documents/forSlack/
 features:
   - title: Design
     details: 多くの開発者が関わるシステム開発において、一貫性のある設計を行うことは何より重要です。しかし、従来はどのような設計項目が存在するかすらも各人の経験則に近い形でしか蓄積されていませんでした。そこで有志メンバーがボトムアップ的に主要な設計項目を集め、設計パターンや推奨方式をまとめました。

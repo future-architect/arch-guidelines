@@ -525,7 +525,7 @@ export default defineConfig({
             ],
           },
           {
-            text: "アーキテクチャ意思決定",
+            text: "アーキテクチャ設計プロセス",
             items: [
               {
                 text: "アーキテクチャ原則",

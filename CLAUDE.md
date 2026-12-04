@@ -13,7 +13,7 @@ VitePress で公開する設計ガイドライン集。コンテンツは日本�
 
 ページを追加したら、次の2箇所を漏れなく更新する。既存の兄弟ドキュメントのディレクトリ名（例: `forPerformanceTest`）で横断 grep すると、登録箇所の全体が確認できる。
 
-1. `.vitepress/config.mjs` の `themeConfig.nav` — ヘッダーメニュー。アプリケーション / DB / インフラ / 開発生産性 / アーキテクチャ意思決定 / コミュニケーション のいずれかに入れる。トップページのボタンは `HomeGuideGroups.vue` がこの並びから作るので、`index.md` には書かない。グループの `theme: "brand"` はボタンの色で、設計ドメイン別のグループにだけ付ける
+1. `.vitepress/config.mjs` の `themeConfig.nav` — ヘッダーメニュー。アプリケーション / DB / インフラ / 開発生産性 / アーキテクチャ設計プロセス / コミュニケーション のいずれかに入れる。トップページのボタンは `HomeGuideGroups.vue` がこの並びから作るので、`index.md` には書かない。グループの `theme: "brand"` はボタンの色で、設計ドメイン別のグループにだけ付ける
 2. `.vitepress/config.mjs` の `links` — サイドバー。キーは `/documents/forXxx/`
 
 リンク先は、本体が1ファイルなら本体（`xxx_guidelines.html`）、複数部構成なら扉ページ（`/documents/forXxx/`）を指す。扉ページを指すことで読者が第一部・第二部を選べる。並び順は読者がたどる時系列に合わせる（アーキテクチャ原則 → 非機能要件 → 性能テスト）。

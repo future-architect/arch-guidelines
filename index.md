@@ -71,9 +71,6 @@ hero:
     - theme: alt
       text: ソフトスキル
       link: ./documents/forSoftSkill/
-    - theme: alt
-      text: 合意形成
-      link: ./documents/forSoftSkill/consensus/consensus_building.md
 features:
   - title: Design
     details: 多くの開発者が関わるシステム開発において、一貫性のある設計を行うことは何より重要です。しかし、従来はどのような設計項目が存在するかすらも各人の経験則に近い形でしか蓄積されていませんでした。そこで有志メンバーがボトムアップ的に主要な設計項目を集め、設計パターンや推奨方式をまとめました。

@@ -550,11 +550,7 @@ export default defineConfig({
               },
               {
                 text: "ソフトスキル",
-                link: "/documents/forSoftSkill/softskill_guidelines.html",
-              },
-              {
-                text: "ソフトスキル 合意形成編",
-                link: "/documents/forSoftSkill/consensus/consensus_building.html",
+                link: "/documents/forSoftSkill/",
               },
             ],
           },

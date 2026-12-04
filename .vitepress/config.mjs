@@ -508,23 +508,6 @@ export default defineConfig({
             ],
           },
           {
-            text: "開発生産性",
-            items: [
-              {
-                text: "Markdown設計ドキュメント",
-                link: "/documents/forMarkdown/markdown_design_document.html",
-              },
-              {
-                text: "Gitブランチフロー",
-                link: "/documents/forGitBranch/git_branch_standards.html",
-              },
-              {
-                text: "コードレビュー",
-                link: "/documents/forCodeReview/code_review.html",
-              },
-            ],
-          },
-          {
             text: "アーキテクチャ設計プロセス",
             items: [
               {
@@ -538,6 +521,23 @@ export default defineConfig({
               {
                 text: "はじめての性能テスト",
                 link: "/documents/forPerformanceTest/performance_test.html",
+              },
+            ],
+          },
+          {
+            text: "開発生産性",
+            items: [
+              {
+                text: "Markdown設計ドキュメント",
+                link: "/documents/forMarkdown/markdown_design_document.html",
+              },
+              {
+                text: "Gitブランチフロー",
+                link: "/documents/forGitBranch/git_branch_standards.html",
+              },
+              {
+                text: "コードレビュー",
+                link: "/documents/forCodeReview/code_review.html",
               },
             ],
           },

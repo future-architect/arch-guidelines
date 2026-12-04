@@ -521,8 +521,12 @@ export default defineConfig({
             ],
           },
           {
-            text: "はじめての〇〇シリーズ",
+            text: "アーキテクチャ意思決定",
             items: [
+              {
+                text: "アーキテクチャ原則",
+                link: "/documents/forPrinciple/principle_guidelines.html",
+              },
               {
                 text: "はじめての非機能要件",
                 link: "/documents/forNFR/",
@@ -539,10 +543,6 @@ export default defineConfig({
               {
                 text: "Slack利用",
                 link: "/documents/forSlack/slack_usage_guidelines.html",
-              },
-              {
-                text: "アーキテクチャ原則",
-                link: "/documents/forPrinciple/principle_guidelines.html",
               },
               {
                 text: "テクニカルライティング",

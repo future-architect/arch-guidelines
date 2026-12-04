@@ -45,6 +45,9 @@ hero:
       text: ログ
       link: ./documents/forLog/
     - theme: alt
+      text: アーキテクチャ原則
+      link: ./documents/forPrinciple/
+    - theme: alt
       text: 非機能要件
       link: ./documents/forNFR/
     - theme: alt
@@ -62,9 +65,6 @@ hero:
     - theme: alt
       text: Slack利用
       link: ./documents/forSlack/
-    - theme: alt
-      text: アーキテクチャ原則
-      link: ./documents/forPrinciple/
     - theme: alt
       text: テクニカルライティング
       link: ./documents/forTechnicalWriting/

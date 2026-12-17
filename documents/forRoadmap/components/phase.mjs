@@ -15,7 +15,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
   // 観点タグで絞ると、そのタグのノードだけを残して他を沈める。最初の tally より前に宣言しておく
   let activeTag = null;
   const TAGS = CONF.tags || {};
-  const PASS = CONF.pass || 0.6; // そのフェーズの仕事を任され始める目安。ノードはすべて MUST なので到達は 100%。トピックが丸ごと 0 のうちは目安に達したとしない
+  const PASS = CONF.pass || 0.6; // そのフェーズの仕事を任され始める水準で、ここを到達とする。トピックが丸ごと 0 のうちは到達としない
   let self = {};
   try {
     self = JSON.parse(localStorage.getItem(SKEY) || "{}") || {};
@@ -345,8 +345,6 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
           ),
         );
   }
-  // 開いた時点ですでに目安を越えている人には出さず、この画面で越えた瞬間だけ祝う
-  let passedBefore = null;
   function party() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const box = document.createElement("div");
@@ -441,7 +439,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     layer("party", '<div class="grand ray"></div>');
     layer(
       "party front",
-      `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(root.querySelector(".title-box").textContent)}</small>全て到達しました！</span></div>`,
+      `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(root.querySelector(".title-box").textContent)}</small>到達しました！</span></div>`,
     );
     [0, 900, 1800].forEach((ms) => setTimeout(party, ms));
   }
@@ -461,8 +459,17 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     const now = progress();
     // 一括チェックで節目をまとめて越えたら、一番上の節目だけを祝う
     const hit = [
-      ["all", !was.all && now.all, grandParty],
-      ["pass", !was.pass && now.pass, () => {}], // 紙吹雪は tally が出す
+      [
+        "all",
+        !was.all && now.all,
+        () => {
+          // 最後のスキルをまとめて付けると、到達と達人を同時に越える
+          if (!was.pass) return grandParty();
+          party();
+          floatUp(el, `${esc(CONF.phase)} の達人！`, 9);
+        },
+      ],
+      ["pass", !was.pass && now.pass, grandParty],
       // 四捨五入した値で見ると、59.5% で風船、直後の1件で紙吹雪と続けて出てしまう
       [
         "60",
@@ -505,32 +512,35 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
       pass: max && got / max >= PASS && !zero.length,
     };
   }
+  function verdict(sc) {
+    if (sc.pass && sc.rate >= 1) return `${CONF.phase} の達人です`;
+    if (sc.pass) return `${CONF.phase} に到達しています`;
+    if (sc.rate >= PASS)
+      return `未着手のスキルを埋めると ${CONF.phase} に到達します`;
+    return `${Math.round(PASS * 100)}%で ${CONF.phase} に到達します`;
+  }
   function tally() {
     if (typeof paintTopics === "function") paintTopics();
     if (typeof paintTagbar === "function" && document.getElementById("tagbar"))
       paintTagbar();
     const sc = scores();
     const done = nodes.filter((r) => self[r.id] === 3).length;
-    const msg =
-      sc.rate >= 1
-        ? `${CONF.phase} に到達`
-        : sc.pass
-          ? "任され始める目安に到達 ✓"
-          : sc.rate >= PASS
-            ? "未着手のスキルを埋めると目安に到達"
-            : `任され始める目安 ${Math.round(PASS * 100)}%`;
+    const msg = sc.pass
+      ? `${CONF.phase} に到達 ✓`
+      : sc.rate >= PASS
+        ? "未着手のスキルを埋めると到達"
+        : `到達 ${Math.round(PASS * 100)}%`;
     const el = document.getElementById("tally");
     if (!el.firstChild)
       el.innerHTML =
-        '<span class="pct"></span><div class="gauge" role="img"><i></i><b class="mark"><span></span></b></div><span class="cnt"></span>';
+        '<span class="pct"></span><div class="gauge" role="img"><i></i><b class="mark"><span></span></b><span class="top">達人 100%</span></div><span class="cnt"></span>';
     el.querySelector(".pct").textContent = `${Math.round(sc.rate * 100)}%`;
     const g = el.querySelector(".gauge");
     g.classList.toggle("ok", !!sc.pass);
-    if (passedBefore === false && sc.pass && sc.rate < 1) party(); // 100% は cheer が出す
-    passedBefore = !!sc.pass;
+    g.classList.toggle("full", sc.rate >= 1);
     g.setAttribute(
       "aria-label",
-      `達成度 ${Math.round(sc.rate * 100)}%。${msg}`,
+      `達成度 ${Math.round(sc.rate * 100)}%。${verdict(sc)}`,
     );
     g.querySelector("i").style.width = `${(sc.rate * 100).toFixed(1)}%`;
     g.querySelector(".mark").style.left = `${PASS * 100}%`;
@@ -719,14 +729,14 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     );
     const [px, py] = pt(top, PASS);
     const [ox, oy] = pt(top, 1);
-    g += `<text class="tick" x="${px + 8}" y="${py + 4}">任され始める ${Math.round(PASS * 100)}%</text>`;
-    g += `<text class="tick" x="${ox + 8}" y="${oy + 14}">到達 100%</text>`;
+    g += `<text class="tick" x="${px + 8}" y="${py + 4}">到達 ${Math.round(PASS * 100)}%</text>`;
+    g += `<text class="tick" x="${ox + 8}" y="${oy + 14}">達人 100%</text>`;
     document.getElementById("radar").innerHTML = g;
   }
   function paintResult() {
     const sc = scores();
     document.getElementById("rScore").innerHTML =
-      `<span>達成度 <b>${Math.round(sc.rate * 100)}%</b></span><span class="verdict ${sc.pass ? "ok" : "ng"}">${sc.rate >= 1 ? `${esc(CONF.phase)} に到達しています` : sc.pass ? "任され始める目安に達しています" : sc.rate >= PASS ? "未着手のスキルを埋めると目安に達します" : "まだ任され始める目安に届いていません"}</span>`;
+      `<span>達成度 <b>${Math.round(sc.rate * 100)}%</b></span><span class="verdict ${sc.pass ? "ok" : "ng"}">${esc(verdict(sc))}</span>`;
     radar(sc);
     document.getElementById("rNote").textContent =
       "橙の破線を越えた軸は、その方向の仕事を任され始めてよい水準です。";
@@ -758,7 +768,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     const lines = [
       `# ${CONF.phase} 自己診断`,
       "",
-      `達成度 ${Math.round(sc.rate * 100)}% / 任され始める目安 ${Math.round(PASS * 100)}% / ${sc.rate >= 1 ? "到達" : sc.pass ? "目安に達した" : "目安に未達"}`,
+      `達成度 ${Math.round(sc.rate * 100)}%。${verdict(sc)}`,
       "",
     ];
     sc.axes.forEach((a) =>
@@ -965,7 +975,6 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     );
     saveSelf();
     nodes.forEach(paint);
-    passedBefore = null; // 復元で目安を越えても祝わない
     tally();
     paintResult();
     result.scrollTop = 0;

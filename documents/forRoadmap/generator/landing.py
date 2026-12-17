@@ -194,7 +194,7 @@ def overview(md):
             chips = ''.join(f'<a class="tp" href="phase{n}.html#topic={quote(t)}">{html.escape(t)}</a>' for t in topics)
             parts.append(f'<div class="ov-row"><div class="ov-l"><a class="ov-band" href="phase{n}.html#band={quote(band)}">{html.escape(band)}</a></div>'
                          f'<div class="ov-r"><div class="ov-tps">{chips}</div></div></div>')
-    return ('<h2>全体マップ</h2><p>図の要素をクリックすると、そのロードマップが開く。</p>'
+    return ('<h2>全体マップ</h2><p>すべてをそろえる必要はない。各フェーズの6割ほどができれば、その仕事を任され始める。残りは、仕事で必要になったときに身に付ければよい。</p><p>図の要素をクリックすると、そのロードマップが開く。</p>'
             f'<div class="overview">{"".join(parts)}</div>')
 
 

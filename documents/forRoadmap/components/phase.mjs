@@ -177,10 +177,6 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
   map.appendChild(wires);
 
   function drawWires() {
-    if (matchMedia("(max-width: 860px)").matches) {
-      wires.innerHTML = "";
-      return;
-    }
     const mb = map.getBoundingClientRect();
     wires.setAttribute("width", mb.width);
     wires.setAttribute("height", mb.height);
@@ -196,6 +192,18 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
       };
     };
     const R = 12;
+    // 狭い画面ではトピックが縦1列に並び、中央に通した線は箱に隠れるので、左端に通す
+    if (matchMedia("(max-width: 860px)").matches) {
+      const x = 8;
+      const start = box(root.querySelector(".title-box"));
+      const goal = box(root.querySelector(".end span"));
+      const stubs = topicSeq.map((tp) => {
+        const c = box(tp);
+        return `M${x},${c.cy} L${c.l},${c.cy}`;
+      });
+      wires.innerHTML = `<path class="spine" d="M${start.l},${start.cy} L${x + R},${start.cy} Q${x},${start.cy} ${x},${start.cy + R} L${x},${goal.cy - R} Q${x},${goal.cy} ${x + R},${goal.cy} L${goal.l},${goal.cy} ${stubs.join(" ")}"/>`;
+      return;
+    }
     // 角を丸めた折れ線: 下へ → 横へ → 下へ
     const elbow = (x1, y1, x2, y2, ym) => {
       if (Math.abs(x2 - x1) < 2) return `M${x1},${y1} L${x2},${y2}`;

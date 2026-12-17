@@ -1654,7 +1654,7 @@
 
   @media (max-width: 860px) {
     .coachtip {
-      right: 0;
+      right: calc(-100% - 4px);
       width: auto;
       max-width: none;
     }
@@ -1668,7 +1668,9 @@
       padding-block: 14px;
     }
     .row .topic,
-    .row .grp,
+    .row.one .grp,
+    .row.two .grp.a,
+    .row.two .grp.b,
     .row.two.rev .grp.a,
     .row.two.rev .topic.a,
     .row.two.rev .topic.b,
@@ -1696,7 +1698,20 @@
     .grp.c2,
     .grp.c3,
     .grp.c4 {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* 縦の線を通す幅を左に空ける。線は drawWires が描く */
+    .map {
+      padding-left: 22px;
+    }
+    .band {
+      margin-left: -22px;
+    }
+    .row.two .topic.b {
+      margin-top: 18px;
+    }
+    .node {
+      padding-inline: 6px;
     }
     .band.rt {
       flex-direction: row;

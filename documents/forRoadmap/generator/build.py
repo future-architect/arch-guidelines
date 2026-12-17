@@ -1,0 +1,162 @@
+"""source/ の Markdown から、トップページと各フェーズのページを public/documents/forRoadmap/ に生成する。"""
+import json, re, html, pathlib
+here = pathlib.Path(__file__).resolve().parent
+OUT = here.parents[2] / 'public/documents/forRoadmap'
+
+PHASES = {
+    'phase1': dict(
+        src='phase1.md', phase='Phase 1', goal='自律的なエンジニア', key='arch-roadmap-p1',
+        title='エンジニアロードマップ Phase 1', end='Phase 2 ソフトウェアアーキテクトへ', next='phase2.html',
+        lede='AI と協働して担当領域を自走で完遂し、顧客と小さなチームから信頼される。',
+        layout=[
+            [['マインドセット', 'セルフマネジメント'], ['仕様の読み解き', 'チームでの協働']],
+            [['言語とフレームワーク'], ['機能設計'], ['RDB', 'バックエンド'], ['画面']],
+            [['テスト', 'トラブルシューティング']],
+            [['開発環境', '実行環境'], ['AIとの協働']],
+            [['顧客とのやり取り', 'メンバーマネジメント']],
+        ],
+        cols={'画面': 3, 'チームでの協働': 1, 'メンバーマネジメント': 1},
+        notes=[
+            '',
+            '',
+            '',
+            '',
+            '',
+        ]),
+    'phase2': dict(
+        src='phase2.md', phase='Phase 2', goal='ソフトウェアアーキテクト', key='arch-roadmap-p2',
+        title='ソフトウェアアーキテクトロードマップ Phase 2', end='Phase 3 シニアソフトウェアアーキテクトへ', next='phase3.html', prev='phase1.html', prev_label='Phase 1 自律的なエンジニア',
+        lede='チームを技術力で牽引し、サブシステムの成功に責任を持つ。',
+        layout=[
+            [['マインドセット'], ['設計原則', 'アプリケーションアーキテクチャ']],
+            [['Web API', 'システムI/F'], ['バッチ', '非同期'], ['データモデル', 'DB'], ['UI/UX', 'フロントエンド'], ['業務AI機能']],
+            [['認証認可', 'セキュリティ']],
+            [['テスト'], ['インフラ', 'IaC'], ['開発基盤'], ['AI駆動開発', '運用']],
+            [['チームマネジメント', '育成']],
+        ],
+        notes=[
+            '',
+            '',
+            '',
+            '',
+            '成果の単位を個人からチームへ広げる',
+        ]),
+    'phase3': dict(
+        src='phase3.md', phase='Phase 3', goal='シニアソフトウェアアーキテクト', key='arch-roadmap-p3',
+        title='シニアソフトウェアアーキテクトロードマップ Phase 3', prev='phase2.html', prev_label='Phase 2 ソフトウェアアーキテクト', end='到達点: ビジネス責任を負い、テクノロジーで組織を牽引するシニアソフトウェアアーキテクト',
+        lede='ビジネスに踏み込み、技術的判断に責任を持ち、プロジェクト全体を成功に導き、組織を牽引する。',
+        layout=[
+            [['マインドセット', 'アーキテクチャ判断']],
+            [['業務ドメイン', 'グランドデザイン'], ['機能要件', '非機能要件']],
+            [['アーキテクチャ統制', 'セキュリティ設計'], ['データマネジメント', 'AIアーキテクチャ'], ['移行と運用']],
+            [['プロジェクト計画', 'プロジェクト推進'], ['組織スケール', 'ソフトスキル'], ['技術ブランディング']],
+            [['提案', '契約']],
+        ],
+        cols={"マインドセット": 2},
+        notes=[
+            '',
+            '',
+            'システム全体の規模で扱う',
+            '',
+            '',
+        ]),
+}
+
+# 自己診断のレーダーは、フェーズ設計の図と同じ5軸で描く。軸はノードごとに axes.json で決める
+AXES = ["責任の範囲", "人と組織", "顧客とビジネス", "技術の判断", "扱う不確実性"]
+# 軸ごとの到達点。フェーズ設計の図のセルと同じ文言で、レーダーの外周 100% の意味として出す
+AXIS_GOAL = {
+ "phase1": {
+  "技術の判断": "決まった方式で作り確かめる",
+  "責任の範囲": "担当機能を自走で完遂する",
+  "人と組織": "小さなチームで協働する",
+  "顧客とビジネス": "担当者から信頼を得る",
+  "扱う不確実性": "仕様の不明点を潰して作る"
+ },
+ "phase2": {
+  "技術の判断": "サブシステムの方式を決める",
+  "責任の範囲": "サブシステムの成功に責任を持つ",
+  "人と組織": "チームを牽引し育てる",
+  "顧客とビジネス": "顧客と合意し調整する",
+  "扱う不確実性": "要件を構造に落とす"
+ },
+ "phase3": {
+  "技術の判断": "全体の構造を決め統制する",
+  "責任の範囲": "プロジェクト全体を成功に導く",
+  "人と組織": "複数チームと組織を動かす",
+  "顧客とビジネス": "提案・見積・契約を担う",
+  "扱う不確実性": "解く問題を定義する"
+ }
+}
+AXIS = json.loads((here / 'axes.json').read_text(encoding='utf-8'))
+# ロードマップの構成とは別に、性能とセキュリティのように横断の観点で絞り込むためのタグ。キーはトピック名か「トピック/ノード」
+TAGS = {
+ 'phase1': {
+  '性能': ['RDB/インデックス', 'RDB/実行計画', 'RDB/パーティショニング', 'バックエンド/バッチ処理', 'トラブルシューティング/原因調査', '言語とフレームワーク/同時実行の安全'],
+  'セキュリティ': ['言語とフレームワーク/SDKと認証情報', 'バックエンド/セキュアコーディング', 'バックエンド/シークレット管理', 'バックエンド/ログ', '実行環境/通信と権限', 'トラブルシューティング/利用ライブラリの調査', 'AIとの協働/実行時の権限', 'AIとの協働/外部との接続'],
+ },
+ 'phase2': {
+  '性能': ['バッチ/性能設計', 'DB/クエリチューニング', 'フロントエンド/表示性能', 'テスト/非機能テスト'],
+  'セキュリティ': ['認証認可', 'セキュリティ', 'インフラ/本番アクセス経路', 'インフラ/ネットワーク', 'AI駆動開発/エージェントの権限', '業務AI機能/ツールと権限'],
+ },
+ 'phase3': {
+  '性能': ['非機能要件/性能', 'アーキテクチャ判断/難所の見極め'],
+  'セキュリティ': ['非機能要件/セキュリティ', 'セキュリティ設計', 'AIアーキテクチャ/機密データの処理場所', 'データマネジメント/公開範囲と権限'],
+ },
+}
+
+def parse(path):
+    bands, persona = [], None
+    for l in path.read_text(encoding='utf-8').split('\n'):
+        if l.startswith('## '): bands.append({'name': l[3:].strip(), 'topics': []})
+        elif l.startswith('### '):
+            if not bands: persona = {'name': l[4:].strip(), 'desc': []}; continue
+            bands[-1]['topics'].append({'name': l[4:].strip(), 'nodes': []})
+        elif re.match(r'  - ', l):
+            if not bands: persona['desc'].append(l[4:].strip()); continue
+            m = re.fullmatch(r'(.+?) \{#(p\d-\d{3})\}', l[4:].strip())
+            assert m, ('ノードに {#pN-NNN} の ID が無い', l)
+            bands[-1]['topics'][-1]['nodes'].append({'id': m[2], 'name': m[1], 'desc': [], 'links': []})
+        elif re.match(r'      - ', l): bands[-1]['topics'][-1]['nodes'][-1]['desc'].append(l[8:].strip())
+        elif (m := re.match(r'      \* \[(.+?)\]\((https?://\S+)\)\s*$', l)):
+            bands[-1]['topics'][-1]['nodes'][-1]['links'].append({'title': m[1], 'url': m[2]})
+    return bands, persona
+
+from landing import build as build_landing, help_html
+HELP = help_html((here.parent / 'source/landing.md').read_text(encoding='utf-8'))
+tpl = (here / 'template.html').read_text(encoding='utf-8')
+assert tpl.count('__HELP__') == 1
+tpl = tpl.replace('__HELP__', HELP)
+OUT.mkdir(parents=True, exist_ok=True)
+build_landing(OUT)
+for name, c in PHASES.items():
+    bands, persona = parse(here.parent / 'source' / c['src'])
+    names = {t['name'] for b in bands for t in b['topics']}
+    laid = {n for rows in c['layout'] for r in rows for n in r}
+    assert names == laid, (name, names ^ laid)
+    lede = c['lede']
+    conf = {k: c[k] for k in ('phase', 'cols', 'key', 'end', 'next', 'prev', 'prev_label', 'layout', 'notes') if k in c}
+    conf['axes'] = AXES
+    conf['axisNode'] = AXIS[name]
+    conf['axisGoal'] = AXIS_GOAL[name]
+    tags = {}
+    for tag, keys in TAGS.get(name, {}).items():
+        ids = []
+        for k in keys:
+            t, _, n = k.partition('/')
+            hit = [nd['id'] for bd in bands for tp in bd['topics'] for nd in tp['nodes']
+                   if tp['name'] == t and (not n or nd['name'] == n)]
+            assert hit, (name, tag, k)
+            ids += hit
+        tags[tag] = ids
+    conf['tags'] = tags
+    ids = [nd['id'] for bd in bands for tp in bd['topics'] for nd in tp['nodes']]
+    assert len(ids) == len(set(ids)), (name, 'ID の重複', [i for i in ids if ids.count(i) > 1])
+    assert set(ids) == set(AXIS[name]), (name, 'axes.json とノードが食い違う', set(ids) ^ set(AXIS[name]))
+    assert set(AXIS[name].values()) <= set(AXES), (name, set(AXIS[name].values()) - set(AXES))
+    out = (tpl.replace('__DATA__', json.dumps(bands, ensure_ascii=False).replace('</', '<\\/'))
+              .replace('__CONF__', json.dumps(conf, ensure_ascii=False).replace('</', '<\\/'))
+              .replace('__TITLE__', c['title']).replace('__GOAL__', c['goal']).replace('__PHASE__', c['phase'])
+              .replace('__LEDE__', html.escape(lede)))
+    (OUT / f'{name}.html').write_text(out, encoding='utf-8')
+    print(name, len(bands), sum(len(b['topics']) for b in bands), sum(len(t['nodes']) for b in bands for t in b['topics']))

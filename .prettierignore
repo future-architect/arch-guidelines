@@ -1,3 +1,7 @@
 node_modules
 /docs/
 .textlintrc
+# 原稿は生成スクリプトが字下げの幅で読み分けるので、整形すると壊れる
+/documents/forRoadmap/source/
+/documents/forRoadmap/generator/template.html
+/public/documents/forRoadmap/

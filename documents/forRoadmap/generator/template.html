@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 中央の幹にトピックを縦に連ね、ノードを左右に振り分けて破線で結ぶ。クリックで右から説明と評価のパネル */
+:root {
+  --paper: #f8f7f2;
+  --ink: #1d1f24;
+  --muted: #62656d;
+  --topic: #f6d743;
+  --topic-ink: #1d1f24;
+  --node: #fcf1c6;
+  --node-hover: #f8e28a;
+  --wire: #2f6fd0;
+  --panel: #ffffff;
+  --rule: #d9d6cb;
+  --keep: #23864f;
+  --review: #c97a0d;
+  --drop: #c2362b;
+  --focus: #2f6fd0;
+  --f-display: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15171b; --ink: #e9e6dc; --muted: #9a9ca3; --topic: #e2c53a; --topic-ink: #15171b;
+    --node: #2b2a22; --node-hover: #3c3a2a; --wire: #6b9df0; --panel: #1d2026; --rule: #343740;
+    --keep: #4cc283; --review: #e8a33c; --drop: #ef6a5e; --focus: #6b9df0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15171b; --ink: #e9e6dc; --muted: #9a9ca3; --topic: #e2c53a; --topic-ink: #15171b;
+  --node: #2b2a22; --node-hover: #3c3a2a; --wire: #6b9df0; --panel: #1d2026; --rule: #343740;
+  --keep: #4cc283; --review: #e8a33c; --drop: #ef6a5e; --focus: #6b9df0; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bar h1 { font-family: var(--f-display); font-weight: 900; font-size: 17px; margin: 0; letter-spacing: .02em; }
+.bar h1 small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.home { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.home:hover, .home:focus-visible { color: var(--ink); text-decoration: underline; }
+/* 検索はあまり使わないので、右端に小さく置く */
+.tagbar { order: 2; margin-left: auto; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.tagbar .lbl { display: inline-flex; align-items: center; gap: 3px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--wire); color: var(--wire); background: transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.chip:hover { background: color-mix(in srgb, var(--wire) 12%, transparent); }
+.chip[aria-pressed="true"] { background: var(--wire); color: var(--paper); }
+.chip[aria-pressed="true"]::before { content: "✓"; }
+.chip b { font-family: var(--f-mono); font-weight: 500; opacity: .8; }
+.gauge-line { order: 4; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 14px; }
+.gauge-line .btn { flex: none; display: inline-flex; align-items: center; gap: 5px; border-color: transparent; background: transparent; color: var(--wire); font-weight: 700; }
+.gauge-line .btn:hover { background: color-mix(in srgb, var(--wire) 12%, transparent); }
+.tally { display: flex; gap: 10px; font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+.tally span { display: inline-flex; align-items: center; gap: 4px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.keep { background: var(--keep); } .dot.review { background: var(--review); } .dot.drop { background: var(--drop); }
+.btn { border: 1.5px solid var(--ink); background: var(--panel); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 500; }
+.btn:hover { background: var(--node); }
+.btn.on { background: var(--ink); color: var(--paper); }
+.btn.warn { border-color: var(--drop); color: var(--drop); }
+
+main { padding-block: 16px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.map { max-width: 1240px; margin: 0 auto; }
+
+.head { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 0; }
+.title-box { font-family: var(--f-display); font-weight: 900; font-size: 24px; padding: 6px 22px; border: 3px solid var(--ink); border-radius: 8px; background: var(--panel); }
+.lede { background: var(--paper); padding: 2px 6px; color: var(--muted); max-width: 52em; text-align: center; font-size: 12px; margin: 0; line-height: 1.5; text-wrap: balance; }
+
+.band { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding-block: 14px 2px; }
+.band::after { content: ""; flex: 1; border-top: 2px dotted var(--rule); }
+.band.rt { flex-direction: row-reverse; text-align: right; }
+.band-label { flex: none; font-family: var(--f-display); font-weight: 900; font-size: 13px; padding: 3px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); letter-spacing: .04em; }
+.band-label b { font-family: var(--f-mono); font-weight: 500; font-size: 11px; opacity: .7; margin-right: 8px; }
+.band-note { flex: 0 1 auto; max-width: 40em; font-size: 11.5px; color: var(--muted); background: var(--paper); padding-inline: 4px; }
+
+/* 1 トピックの行: トピック + 横に広い群。2 トピックの行: 群 + トピック + トピック + 群 */
+.row { position: relative; z-index: 2; display: grid; align-items: center; gap: 0 30px; padding-block: 14px; }
+.row.one { grid-template-columns: minmax(180px, max-content) minmax(0, 1fr); padding-inline: 2% 0; }
+.row.one.flip { grid-template-columns: minmax(0, 1fr) minmax(180px, max-content); padding-inline: 0 2%; }
+.row.one.flip .topic { grid-column: 2; grid-row: 1; }
+.row.one.flip .grp { grid-column: 1; grid-row: 1; }
+.row.two { grid-template-columns: minmax(0, 1fr) minmax(176px, max-content) minmax(176px, max-content) minmax(0, 1fr); gap: 0 26px; }
+.row.two .grp.a { justify-self: end; }
+.row.two .grp.b { justify-self: start; }
+.row.two.rev .grp.a { grid-column: 4; grid-row: 1; justify-self: start; }
+.row.two.rev .topic.a { grid-column: 3; grid-row: 1; }
+.row.two.rev .topic.b { grid-column: 2; grid-row: 1; }
+.row.two.rev .grp.b { grid-column: 1; grid-row: 1; justify-self: end; }
+.topic {
+  position: relative; z-index: 2; width: 100%; text-align: center;
+  font-family: var(--f-display); font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--topic-ink); white-space: nowrap;
+  background: var(--topic); border: 2px solid var(--ink); border-radius: 5px; padding: 7px 8px 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.topic small { display: block; font-family: var(--f-mono); font-size: 10px; font-weight: 500; opacity: .7; min-height: 17px; line-height: 17px; }
+/* トピックのボタンは配下のノードをまとめて付ける。マウスを載せたときだけ「n ノード」の位置に出す */
+.topic .quick { position: static; transform: none; justify-content: center; height: 17px; align-items: center; }
+.topic:hover .quick, .topic:focus-within .quick { display: flex; }
+.topic:hover small, .topic:focus-within small { display: none; }
+/* 一斉更新は配下が全部未選択のときだけ。ノードごとに付けた状態を誤って上書きしないため */
+.topic.locked .quick { display: none !important; }
+.topic.locked:hover small, .topic.locked:focus-within small { display: block; }
+.grp { position: relative; display: grid; gap: 4px; padding: 6px; border: 1.5px dashed var(--wire); border-radius: 8px; background: var(--paper); min-width: 0; max-width: 100%; }
+.grp.c1 { grid-template-columns: minmax(0, 196px); }
+.grp.c2 { grid-template-columns: repeat(2, minmax(0, 190px)); }
+.grp.c3 { grid-template-columns: repeat(3, minmax(0, 180px)); }
+.grp.c4 { grid-template-columns: repeat(4, minmax(0, 180px)); }
+.row.one .grp { justify-self: start; }
+.row.one.flip .grp { justify-self: end; }
+.node {
+  width: 100%; text-align: left; cursor: pointer;
+  background: var(--node); border: 1.5px solid var(--ink); border-radius: 4px; padding: 3px 7px;
+  font-size: 12px; font-weight: 500; line-height: 1.3; position: relative;
+  display: flex; align-items: center; gap: 6px; transition: background .12s, transform .12s;
+}
+.node:hover { background: var(--node-hover); transform: translateY(-1px); }
+.node .open { all: unset; flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.node .open:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+/* ノードを開かずに付けられるよう、マウスを載せたときだけ右端に出す */
+.quick { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); display: none; gap: 3px; }
+.node:hover .quick, .node:focus-within .quick { display: flex; }
+.quick button { font: inherit; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border: 1px solid var(--ink); border-radius: 3px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.quick button[aria-pressed="true"] { background: var(--keep); border-color: var(--keep); color: #fff; }
+.quick button[data-c="1"][aria-pressed="true"] { background: var(--review); border-color: var(--review); }
+.quick button[data-c="2"][aria-pressed="true"] { background: var(--muted); border-color: var(--muted); }
+.node .nm { flex: 1; min-width: 0; }
+.node .ai { font-family: var(--f-mono); font-size: 10px; font-weight: 500; padding: 0 5px; border-radius: 3px; background: var(--wire); color: var(--paper); flex: none; }
+.node .st { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; }
+.node[data-s="keep"] .st { background: var(--keep); border-color: var(--keep); }
+.node[data-s="review"] .st { background: var(--review); border-color: var(--review); }
+.node[data-s="drop"] .st { background: var(--drop); border-color: var(--drop); }
+.node[data-s="drop"] .nm { text-decoration: line-through; color: var(--muted); }
+.node.has-memo::after { content: "メモ"; font-size: 10px; font-weight: 700; color: var(--wire); }
+.node.dim { opacity: .25; }
+.node.hit { box-shadow: 0 0 0 3px var(--wire); }
+.node.cur { box-shadow: 0 0 0 3px var(--focus); }
+.map { position: relative; }
+svg.wires { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; overflow: visible; }
+svg.wires .spine { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg.wires .twig { fill: none; stroke: var(--wire); stroke-width: 1.8; stroke-dasharray: 6 5; }
+svg.wires .knot { fill: var(--wire); }
+.end { position: relative; z-index: 2; display: flex; justify-content: center; padding-top: 18px; }
+.end span { font-family: var(--f-display); font-weight: 900; font-size: 13px; padding: 5px 14px; border: 3px solid var(--ink); border-radius: 999px; background: var(--panel); }
+.end span:has(a) { background: var(--ink); padding: 0; }
+.end a { display: block; padding: 5px 16px; color: var(--paper); text-decoration: none; border-radius: 999px; }
+.prev { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none; background: var(--paper); padding: 0 6px; }
+.prev:hover, .prev:focus-visible { color: var(--ink); text-decoration: underline; }
+.end a:hover, .end a:focus-visible { background: var(--wire); }
+
+/* 説明パネル */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 40; }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(460px, 100vw);
+  background: var(--panel); border-left: 2px solid var(--ink); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.p-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.crumb { font-size: 12px; color: var(--muted); }
+.p-head h2 { grid-column: 1; margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 22px; text-wrap: balance; }
+.close { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.btn.x { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-color: transparent; background: transparent; color: var(--muted); border-radius: 50%; }
+.btn.x:hover { background: var(--node); color: var(--ink); }
+.p-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta .long { color: var(--review); font-weight: 500; }
+.desc { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; max-width: 65ch; }
+.desc li { line-height: 1.75; }
+.learn h3 { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.learn ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.learn a { color: var(--wire); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.eval h3 { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { border: 1.5px solid var(--ink); border-radius: 6px; padding: 6px 12px; background: var(--panel); cursor: pointer; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.seg button[aria-pressed="true"].keep { background: var(--keep); border-color: var(--keep); color: #fff; }
+.seg button[aria-pressed="true"].review { background: var(--review); border-color: var(--review); color: #fff; }
+.seg button[aria-pressed="true"].drop { background: var(--drop); border-color: var(--drop); color: #fff; }
+.seg kbd { font-family: var(--f-mono); font-size: 10px; opacity: .7; }
+textarea { width: 100%; min-height: 96px; resize: vertical; border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 10px; background: var(--paper); color: var(--ink); font: inherit; line-height: 1.6; }
+.p-foot { border-top: 1px solid var(--rule); padding: 10px 20px; display: flex; justify-content: space-between; gap: 8px; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px; z-index: 60; font-size: 13px; }
+.confirm { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; }
+.more { position: relative; order: 3; }
+.more summary { list-style: none; display: inline-flex; align-items: center; padding: 6px 8px; border-color: transparent; background: transparent; }
+.more summary:hover { background: var(--node); }
+.burger { position: relative; display: block; width: 16px; height: 12px; overflow: hidden; }
+.burger i { position: absolute; left: 0; width: 16px; height: 2px; border-radius: 999px; background: currentColor; transition: transform .3s ease; }
+.burger i:nth-child(1) { top: 0; } .burger i:nth-child(2) { top: 5px; } .burger i:nth-child(3) { top: 10px; }
+.more[open] .burger i:nth-child(1) { transform: translateY(5px) rotate(-135deg); }
+.more[open] .burger i:nth-child(2) { transform: translateX(18px); }
+.more[open] .burger i:nth-child(3) { transform: translateY(-5px) rotate(135deg); }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { background: var(--node); }
+.more .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; padding: 4px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 18px rgb(0 0 0 / .15); white-space: nowrap; }
+.more .menu #sReset { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--drop); padding: 7px 12px; border-radius: 4px; }
+.more .menu #sReset:hover { background: var(--node); }
+.more .menu .confirm { padding: 4px 6px; }
+.more .menu .mi { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 7px 12px; border-radius: 4px; font-size: 12px; }
+.more .menu .mi:hover { background: var(--node); }
+dialog.help { max-width: 700px; width: calc(100% - 32px); max-height: calc(100% - 48px); border: 1.5px solid var(--ink); border-radius: 10px; background: var(--panel); color: var(--ink); padding: 0; }
+dialog.help::backdrop { background: rgb(0 0 0 / .35); }
+.help .h-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 14px 32px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+.help .h-head h2 { margin: 0; font-size: 17px; }
+.help .h-body { padding: 8px 32px 28px; font-size: 14px; line-height: 1.85; }
+.help h3 { font-size: 15px; margin: 24px 0 8px; }
+.help p { margin: 0 0 12px; }
+.help ol, .help ul { margin: 0 0 14px; padding-left: 1.5em; }
+.help li { margin: 6px 0; }
+.help li > ul { margin: 4px 0 8px; }
+.help li > ul li { margin: 2px 0; }
+
+/* 1つも付けていない間だけ、最初のノードの操作を出したまま吹き出しで指す。ホバーしないと学習・推測に気付けないため */
+body.fresh .node.coach .quick { display: flex; }
+body.fresh .node.coach { outline: 2px solid var(--wire); outline-offset: 3px; }
+.coachtip { display: none; position: absolute; z-index: 20; left: 0; top: calc(100% + 10px); width: max-content; max-width: 300px; background: var(--wire); color: #fff; font-size: 12px; line-height: 1.6; padding: 7px 11px; border-radius: 7px; box-shadow: 0 4px 12px rgb(0 0 0 / .2); pointer-events: none; }
+.coachtip::before { content: ""; position: absolute; left: 14px; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--wire); }
+body.fresh .node.coach .coachtip { display: block; }
+
+/* 自己診断 */
+/* 完了のチェック。押すとチェックが弾み、取り消し線が引かれてノードが沈む */
+.chk { flex: none; width: 16px; height: 16px; margin-left: -2px; border: 1.5px solid var(--muted); border-radius: 4px; background: var(--panel); cursor: pointer; padding: 0;
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 900; line-height: 1; color: transparent; transition: background .15s, border-color .15s, color .15s; }
+.chk:hover { border-color: var(--keep); color: color-mix(in srgb, var(--keep) 45%, transparent); }
+.node[data-c="1"] .chk { border-color: var(--review); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--review) 35%, transparent); }
+.node[data-c="2"] .chk { border-color: var(--muted); background: linear-gradient(135deg, color-mix(in srgb, var(--muted) 60%, transparent) 50%, var(--panel) 50%); }
+.node[data-c="3"] .chk { background: var(--keep); border-color: var(--keep); color: #fff; }
+.node .nm { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .35s ease, color .35s; }
+.node[data-c="3"] .nm { background-size: 100% 1.5px; color: var(--muted); }
+.node { transition: background .12s, transform .12s, opacity .35s; }
+/* できる（推測）は黄色からグレーへ変え、ひと目で区別できるようにする。できる（確信）はさらに沈める */
+.node[data-c="2"] { background: color-mix(in srgb, var(--muted) 18%, var(--paper)); border-color: color-mix(in srgb, var(--muted) 70%, var(--ink)); }
+.node[data-c="3"] { opacity: .55; }
+.node[data-c="3"]:hover, .node[data-c="3"]:focus-within { opacity: 1; }
+.node.pop .chk { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+/* 初見で全体が騒がしくならないよう、未着手は通常色のまま。手を付けたトピックから落ち着いた色へ沈め、残りが自然に目立つようにする */
+.topic[data-state="touched"] { background: color-mix(in srgb, var(--topic) 45%, var(--paper)); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 40%, transparent); }
+.topic[data-state="done"] { background: color-mix(in srgb, var(--topic) 18%, var(--paper)); color: var(--muted); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, transparent); border-color: color-mix(in srgb, var(--ink) 50%, transparent); }
+.topic { transition: background .3s, color .3s; }
+/* 完了の表し方はノードと同じ取り消し線にそろえる */
+.topic .tn { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .35s ease; }
+.topic[data-state="done"] .tn { background-size: 100% 1.5px; }
+.topic.lit { animation: lit .6s ease; }
+@keyframes lit { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+/* 達成度のゲージ。目安を越えるまでは橙、越えると緑に変わる */
+.gauge-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 0; flex-basis: 320px; }
+.gauge-row .pct { font-family: var(--f-display); font-weight: 900; font-size: 18px; min-width: 4.2em; }
+.gauge { position: relative; flex: 1; height: 12px; border-radius: 999px; background: var(--rule); }
+.gauge i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--review); transition: width .45s ease, background .3s; }
+.gauge.ok i { background: var(--keep); }
+.gauge .mark { position: absolute; top: -5px; width: 2px; height: 22px; background: var(--ink); }
+.gauge .mark span { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; color: var(--muted); }
+.gauge.ok .mark span { color: var(--keep); }
+.gauge-row .cnt { color: var(--muted); font-family: var(--f-mono); }
+@media (prefers-reduced-motion: reduce) { .node.pop .chk, .topic.lit { animation: none; } }
+/* 主線は画面のノードやトピックと同じ var(--ink) にそろえ、ダークモードでも縁取りが背景に沈まないようにする */
+.party { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1000; }
+.party .popper { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; transform-origin: 20% 80%; animation: popper-shoot 2.2s cubic-bezier(.22,1,.36,1) forwards;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M16 104 L58 24 Q84 26 96 62 Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg filter='drop-shadow(4px 4px 0 %231d1f24)'%3E%3Cpath d='M16 104 L58 24 Q84 26 96 62 Z' fill='%23ffde00'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M25 65 L65 105 L78 92 L38 52 Z' fill='%23ff2a85'/%3E%3Cpath d='M42 42 L88 88 L102 74 L56 28 Z' fill='%2300d2ff'/%3E%3C/g%3E%3Cpath d='M16 104 L58 24 Q84 26 96 62 Z' fill='none' stroke='%231d1f24' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M58 24 Q84 26 96 62 Q70 58 58 24 Z' fill='%231d1f24'/%3E%3Cpath d='M30 84 L54 38' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"); }
+.party .popper.right, .party .rays.right { scale: -1 1; }
+@keyframes popper-shoot { 0% { transform: scale(0) rotate(-15deg); opacity: 0; } 10% { transform: scale(1.22) rotate(4deg); opacity: 1; } 18% { transform: translate(-14px, 14px) scale(.92) rotate(-6deg); opacity: 1; } 28%, 80% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(-10px, 10px) scale(.7); opacity: 0; } }
+.party .rays { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; opacity: 0; animation: rays-flash .45s cubic-bezier(.16,1,.3,1) .08s forwards;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%231d1f24' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='22' y1='32' x2='8' y2='12'/%3E%3Cline x1='45' y1='25' x2='48' y2='4'/%3E%3Cline x1='66' y1='36' x2='86' y2='20'/%3E%3Cline x1='74' y1='58' x2='96' y2='56'/%3E%3Cline x1='66' y1='78' x2='84' y2='92'/%3E%3C/g%3E%3Cg stroke='%23ffde00' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='22' y1='32' x2='8' y2='12'/%3E%3Cline x1='45' y1='25' x2='48' y2='4'/%3E%3Cline x1='66' y1='36' x2='86' y2='20'/%3E%3Cline x1='74' y1='58' x2='96' y2='56'/%3E%3Cline x1='66' y1='78' x2='84' y2='92'/%3E%3C/g%3E%3C/svg%3E"); }
+@keyframes rays-flash { 0% { transform: scale(.35); opacity: 1; } 65% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+.party .cf { position: absolute; width: var(--w, 12px); height: var(--h, 12px); opacity: 0;
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(2px 2px 0 var(--ink));
+  animation: cf-fly var(--t) cubic-bezier(.15,.85,.3,1) var(--d) forwards, cf-spin var(--spin, .75s) linear var(--d) infinite; }
+.party .cf.rect { border-radius: 2px; }
+.party .cf.star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.party .cf.spark { clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%); }
+.party .cf.tri { clip-path: polygon(50% 4%, 0% 96%, 100% 96%); }
+@keyframes cf-fly { 0% { translate: 0 0; opacity: 1; } 36% { translate: calc(var(--dx) * .62) var(--up); opacity: 1; } 90% { opacity: 1; } 100% { translate: var(--dx) 108vh; opacity: 0; } }
+@keyframes cf-spin { 0% { transform: rotate(0deg) scaleY(1); } 50% { transform: rotate(180deg) scaleY(.35); } 100% { transform: rotate(360deg) scaleY(1); } }
+/* 上昇は translate、揺れは transform、膨らみは scale と別のプロパティに分け、三つのアニメーションが打ち消し合わないようにする */
+.party .bl { position: absolute; bottom: -150px; width: var(--w, 48px); height: calc(var(--w, 48px) * 1.18); border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: var(--bg); border: 2.5px solid var(--ink);
+  box-shadow: inset -7px -8px 0 rgb(0 0 0 / .18), 4px 4px 0 var(--ink);
+  animation: bl-rise var(--t) cubic-bezier(.22,.61,.36,1) var(--d) forwards, bl-sway var(--sway, 1.8s) ease-in-out var(--d) infinite alternate, bl-pop .45s cubic-bezier(.34,1.56,.64,1) var(--d) both; }
+.party .bl::before { content: ""; position: absolute; top: 16%; left: 18%; width: 22%; height: 32%; background: #fff; border-radius: 50%; transform: rotate(-28deg); }
+.party .bl::after { content: ""; position: absolute; left: 50%; top: 100%; width: 24px; height: 76px; translate: -50% 0; background: var(--ink); mask: no-repeat center top / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='84' viewBox='0 0 24 84'%3E%3Cpath d='M7 0 L17 0 L12 8 Z' fill='%231d1f24'/%3E%3Cpath d='M12 7 Q19 21 12 35 T12 63 T12 82' fill='none' stroke='%231d1f24' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@keyframes bl-pop { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes bl-rise { 0% { translate: 0 0; } 100% { translate: var(--dx) calc(-100vh - 280px); } }
+@keyframes bl-sway { 0% { transform: rotate(-7deg); } 100% { transform: rotate(7deg); } }
+/* 最初の一歩と 10%・30%。目安に達したときの演出より控えめに、チェックした場所から浮かべる */
+.party .step { position: absolute; width: 0; height: 0; animation: step-rise 3s cubic-bezier(.3,.5,.4,1) forwards; }
+.party .step .sign { position: absolute; left: 0; top: 0; translate: -50% -50%; white-space: nowrap; padding: 5px 14px; border: 2.5px solid var(--ink); border-radius: 8px; background: var(--panel); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: var(--f-display); font-weight: 900; font-size: 15px; }
+.party .step .bl::after { height: calc(76px + var(--up)); mask-size: 100% 100%; }
+.party .step .bl { bottom: calc(78px + var(--up)); transform-origin: 50% 250%; animation: bl-sway var(--sway) ease-in-out infinite alternate, bl-pop .45s cubic-bezier(.34,1.56,.64,1) var(--d) both; }
+@keyframes step-rise { 0% { translate: 0 0; scale: .3; opacity: 0; } 12% { translate: 0 -12px; scale: 1; opacity: 1; } 75% { opacity: 1; } 100% { translate: 0 calc(-1 * var(--rise)); opacity: 0; } }
+/* 全項目の到達。光の筋を背に文字を画面の中央へ出す */
+.party .grand { position: absolute; left: 50%; top: 42%; width: 0; height: 0; animation: grand-out .6s ease 5.4s forwards; }
+.party.front { z-index: 1001; }
+.party .grand.ray::before { content: ""; position: absolute; width: 150vmax; height: 150vmax; left: -75vmax; top: -75vmax; border-radius: 50%; background: repeating-conic-gradient(#ffde00 0 10deg, transparent 10deg 20deg); -webkit-mask: radial-gradient(#000, transparent 62%); mask: radial-gradient(#000, transparent 62%); opacity: .6; animation: grand-burst .7s cubic-bezier(.16,1,.3,1) both, grand-turn 24s linear infinite; }
+.party .grand .sign { position: absolute; translate: -50% -50%; width: max-content; max-width: 92vw; text-align: center; padding: 20px 38px; border: 4px solid var(--ink); border-radius: 16px; background: #ffde00; color: #1d1f24; box-shadow: 8px 8px 0 var(--ink); font-family: var(--f-display); font-weight: 900; font-size: clamp(24px, 5.2vw, 56px); line-height: 1.35; animation: grand-in .7s cubic-bezier(.3,1.7,.5,1) .12s both; }
+.party .grand small { display: block; font-size: .42em; }
+@keyframes grand-in { 0% { scale: 0; rotate: -12deg; } 100% { scale: 1; rotate: -2deg; } }
+@keyframes grand-burst { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes grand-turn { to { rotate: 360deg; } }
+@keyframes grand-out { to { opacity: 0; } }
+.topic.jump, .band-label.jump { animation: jump 1.2s ease 2; }
+.band { scroll-margin-top: 140px; }
+@keyframes jump { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 0 6px var(--wire); } }
+.seg button[aria-pressed="true"].c1 { background: var(--review); border-color: var(--review); color: #fff; }
+.seg button[aria-pressed="true"].c2 { background: var(--muted); border-color: var(--muted); color: #fff; }
+.seg button[aria-pressed="true"].c3 { background: var(--keep); border-color: var(--keep); color: #fff; }
+.hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+ul.hint { margin-top: 10px; padding-left: 1.2em; }
+ul.hint li + li { margin-top: 4px; }
+.result { position: fixed; z-index: 55; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.result h2 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 20px; }
+.r-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.r-score { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; }
+.r-score b { font-family: var(--f-display); font-size: 34px; font-weight: 900; }
+.verdict { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #fff; }
+.verdict.ok { background: var(--keep); } .verdict.ng { background: var(--review); }
+.radar { flex: none; width: 100%; height: auto; max-width: 720px; align-self: center; }
+.radar .ring { fill: none; stroke: var(--rule); }
+.radar .pass { fill: none; stroke: var(--review); stroke-dasharray: 5 4; stroke-width: 1.5; }
+.radar .spoke { stroke: var(--rule); }
+.radar .area { fill: color-mix(in srgb, var(--keep) 28%, transparent); stroke: var(--keep); stroke-width: 2; }
+.radar .pt { fill: var(--keep); }
+.radar text { fill: var(--ink); font-size: 11px; }
+.radar text.ax { font-size: 14px; font-weight: 700; }
+.radar text.axv { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.radar .axv, .radar .axok { font-weight: 500; }
+.radar .axok { fill: var(--keep); font-weight: 700; }
+.radar text.goal { font-size: 11.5px; fill: var(--muted); }
+.radar text.tick { fill: var(--muted); font-size: 9.5px; }
+.r-list { margin: 0; padding-left: 1.2em; font-size: 13px; line-height: 1.7; }
+.r-list .zero { color: var(--drop); font-weight: 700; }
+.r-note { font-size: 12px; color: var(--muted); margin: 0; }
+.r-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.r-load { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.help .h-body.r-load { padding-top: 20px; gap: 10px; }
+dialog.ask { max-width: 420px; padding: 20px 24px; font-size: 14px; line-height: 1.8; }
+.r-load textarea { font-size: 12px; min-height: 180px; }
+.r-err { margin: 0; font-size: 12px; color: var(--drop); }
+.saves h3 { margin: 0 0 4px; font-size: 13px; }
+.saves ul { list-style: none; margin: 0; padding: 0; }
+.saves { width: 100%; }
+.saved { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--keep) 12%, var(--panel)); }
+.saved .ok { color: var(--keep); font-weight: 700; }
+.saved.in { animation: saved-in .4s ease-out; }
+@keyframes saved-in { from { opacity: 0; transform: translateY(-10px); } }
+#rSave { min-width: 10.5em; transition: background .2s, border-color .2s; }
+#rSave.done { background: var(--keep); border-color: var(--keep); color: #fff; }
+#rSave.pop { animation: save-pop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes save-pop { 0% { transform: scale(.92); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .saved.in, #rSave.pop { animation: none; } }
+.r-load h3 { margin: 0; font-size: 13px; }
+.saves li { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+.saves .sn { flex: 1 1 10em; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.saves .sn button { all: unset; cursor: pointer; }
+.saves .sn button::after { content: "✎"; margin-left: 6px; font-weight: 400; color: var(--muted); }
+.saves .sn button:hover { text-decoration: underline; }
+.saves .sn button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.saves .sn input { font: inherit; width: 100%; padding: 3px 8px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.saves .sm { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .row.one, .row.one.flip, .row.two, .row.two.rev { grid-template-columns: 1fr; gap: 10px; padding-inline: 0; padding-block: 14px; }
+  .row .topic, .row .grp, .row.two.rev .grp.a, .row.two.rev .topic.a, .row.two.rev .topic.b, .row.two.rev .grp.b, .row.one.flip .topic, .row.one.flip .grp { grid-column: 1; grid-row: auto; justify-self: stretch; }
+  .row.two .topic.a, .row.two.rev .topic.a { order: 1; } .row.two .grp.a { order: 2; } .row.two .topic.b { order: 3; } .row.two .grp.b { order: 4; }
+  .grp.c1, .grp.c2, .grp.c3, .grp.c4 { grid-template-columns: minmax(0, 1fr); }
+  .band.rt { flex-direction: row; text-align: left; }
+  .band { flex-wrap: wrap; }
+  .title-box { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="home" href="./">← トップ</a>
+    <h1>__GOAL__<small>__PHASE__ ロードマップ</small></h1>
+    <span class="tagbar" id="tagbar"></span>
+    <details class="more" id="more">
+      <summary class="btn" aria-label="その他の操作"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <div class="menu"><button class="mi" id="helpOpen" type="button">使い方</button><button class="mi" id="loadOpen" type="button">診断結果を復元</button><span id="sResetWrap"><button class="btn warn" id="sReset" type="button">診断をリセット</button></span></div>
+    </details>
+    <div class="gauge-line">
+      <div class="gauge-row" id="tally" aria-live="polite"></div>
+      <button class="btn" id="showResult" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9.5 6.9-3.6 11.1H6.1L2.5 8.9z"/><path d="M12 7l4.8 3.5-1.8 5.6H9l-1.8-5.6z" fill="currentColor" fill-opacity=".25"/></svg>レーダーチャートを見る</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="map" id="map">
+    <div class="head">
+      <div class="title-box">__GOAL__</div>
+      <p class="lede">__LEDE__</p>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden aria-labelledby="pTitle" role="dialog">
+  <div class="p-head">
+    <div class="crumb" id="pCrumb"></div>
+    <button class="btn close x" id="pClose" type="button" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="pTitle"></h2>
+  </div>
+  <div class="p-body">
+    <div class="meta" id="pMeta"></div>
+    <ul class="desc" id="pDesc"></ul>
+    <div class="learn" id="pLearn" hidden><h3>学ぶ</h3><ul id="pLinks"></ul></div>
+    <div class="eval">
+      <h3>自己診断</h3>
+      <div class="seg" id="pSelf">
+        <button type="button" class="c3" data-c="3"><span>できる（確信）</span><kbd>1</kbd></button>
+        <button type="button" class="c2" data-c="2"><span>できる（推測）</span><kbd>2</kbd></button>
+        <button type="button" class="c1" data-c="1"><span>学習中</span><kbd>3</kbd></button>
+      </div>
+      <ul class="hint">
+        <li>できる（確信） 1点: 何をどう進めるか、だれに何を聞くかを自分で決め、必要な人を巻き込んでやり遂げた。経験がなくても、いまの案件に当てはめた進め方と判断の勘所を説明文を見ずに言えればよい</li>
+        <li>できる（推測） 0.5点: 任されれば進められる見込みはあるが、進め方に不安が残る</li>
+        <li>学習中 0点: いま身に付けている途中。手順を指示されればできる。指示されたとおりにやり終えたものも含む</li>
+      </ul>
+    </div>
+  </div>
+  <div class="p-foot">
+    <button class="btn" id="pPrev" type="button">← 前の項目</button>
+    <button class="btn" id="pNext" type="button">次の項目 →</button>
+  </div>
+</aside>
+<dialog class="help" id="help" aria-labelledby="hTitle"><div class="h-head"><h2 id="hTitle">使い方</h2><button class="btn x" type="button" id="helpClose" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="h-body">__HELP__</div></dialog>
+<dialog class="help" id="loadDlg" aria-labelledby="lTitle"><div class="h-head"><h2 id="lTitle">診断結果を復元</h2><button class="btn x" type="button" id="loadClose" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="h-body r-load">
+    <div class="saves" id="rSaves" hidden><h3>保存した診断</h3><ul id="rSaveList"></ul></div>
+    <h3>コピーした診断結果</h3>
+    <textarea id="rText" aria-label="コピーした診断結果" placeholder="コピーした診断結果を貼り付ける"></textarea>
+    <p class="r-err" id="rErr" role="alert" hidden></p>
+    <button class="btn" id="rLoadRun" type="button">復元する</button>
+  </div>
+</dialog>
+<dialog class="help ask" id="askDlg" aria-labelledby="askText">
+  <p id="askText">復元すると、今の診断と置き換わります。今の診断は「復元前の診断」として保存するので、後から戻せます。</p>
+  <div class="r-acts"><button class="btn on" id="askYes" type="button">保存して復元する</button><button class="btn" id="askNo" type="button">やめる</button></div>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+<div class="scrim" id="rScrim" hidden></div>
+<section class="result" id="result" hidden role="dialog" aria-labelledby="rTitle">
+  <div class="r-head"><h2 id="rTitle">診断結果</h2><button class="btn x" id="rClose" type="button" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="r-score" id="rScore"></div>
+  <svg class="radar" id="radar" viewBox="0 0 720 520" role="img" aria-label="5軸ごとの達成度"></svg>
+  <p class="r-note" id="rNote"></p>
+  <div class="r-acts">
+    <button class="btn" id="rCopy" type="button">診断結果をコピー</button>
+    <button class="btn" id="rSave" type="button">診断結果を保存</button>
+  </div>
+  <div class="saves saved" id="rSaved" hidden><span class="ok" role="status"></span><span class="sn"></span><span role="group"></span></div>
+</section>
+
+<script>
+const DATA = __DATA__;
+const CONF = __CONF__;
+const KEY = CONF.key;
+
+// 値は 1=学習中(0点) 2=できる（推測）(0.5点) 3=できる（確信）(1点)
+const SKEY = KEY + '-self';
+const POINT = { 1: 0, 2: 0.5, 3: 1 };
+// 観点タグで絞ると、そのタグのノードだけを残して他を沈める。最初の tally より前に宣言しておく
+let activeTag = null;
+const TAGS = CONF.tags || {};
+const PASS = CONF.pass || 0.6; // そのフェーズの仕事を任され始める目安。ノードはすべて MUST なので到達は 100%。トピックが丸ごと 0 のうちは目安に達したとしない
+let self = {};
+try {
+  self = JSON.parse(localStorage.getItem(SKEY) || '{}') || {};
+} catch (e) { self = {}; }
+function saveSelf() { try { localStorage.setItem(SKEY, JSON.stringify(self)); } catch (e) {} }
+
+const nodes = [];
+const map = document.getElementById('map');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// 似たトピックは同じ行に寄せ、行ごとに幹を左右へ振る
+const LAYOUT = CONF.layout;
+const NOTES = CONF.notes;
+const topicSeq = []; // 幹がたどる順のトピック要素
+
+function nodeButton(band, t, n) {
+  const id = n.id;
+  const el = document.createElement('div');
+  el.className = 'node';
+  const ai = /AI/.test(n.name) && !/AI/.test(t.name) ? '<span class="ai">AI</span>' : '';
+  el.innerHTML = `<button type="button" class="chk" aria-label="${esc(n.name)}: できる（確信）" aria-pressed="false">✓</button>` +
+    `<button type="button" class="open"><span class="nm">${esc(n.name)}</span>${ai}</button>` +
+    `<span class="quick"><button type="button" data-c="2" title="できる（推測）" aria-label="${esc(n.name)}: できる（推測）">推測</button><button type="button" data-c="1" title="学習中" aria-label="${esc(n.name)}: 学習中">学習</button></span>`;
+  const rec = { id, band: band.name, topic: t.name, node: n, el, idx: nodes.length };
+  el.querySelector('.open').addEventListener('click', () => open(rec.idx));
+  el.querySelector('.chk').addEventListener('click', e => { e.stopPropagation(); toggleSelf(rec, 3); if (e.detail) e.currentTarget.blur(); });
+  el.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleSelf(rec, Number(b.dataset.c)); if (e.detail) b.blur(); }));
+  el.querySelector('.chk').title = 'できる（確信）にする';
+  if (!nodes.length) {
+    el.classList.add('coach');
+    el.insertAdjacentHTML('beforeend', '<span class="coachtip">□ を押すと「できる（確信）」。右の「推測」「学習」で途中の状態を付けられる</span>');
+  }
+  nodes.push(rec);
+  return el;
+}
+function group(band, t, cols, cls) {
+  const g = document.createElement('div');
+  g.className = `grp c${cols} ${cls}`;
+  t.nodes.forEach(n => g.appendChild(nodeButton(band, t, n)));
+  return g;
+}
+function topicBox(band, t, cls) {
+  const tp = document.createElement('div'); tp.className = `topic ${cls}`;
+  tp.innerHTML = `<span class="tn">${esc(t.name)}</span><small>${t.nodes.length} 項目</small>` +
+    `<span class="quick"><button type="button" data-c="3" title="すべてできる（確信）" aria-label="${esc(t.name)}の項目をすべてできる（確信）">確信</button><button type="button" data-c="2" title="すべてできる（推測）" aria-label="${esc(t.name)}の項目をすべてできる（推測）">推測</button><button type="button" data-c="1" title="すべて学習中" aria-label="${esc(t.name)}の項目をすべて学習中">学習</button></span>`;
+  tp.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', e => {
+    setTopic(band.name, t.name, Number(b.dataset.c)); if (e.detail) b.blur();
+  }));
+  tp.dataset.band = band.name; tp.dataset.topic = t.name;
+  return tp;
+}
+
+let side = 'C'; // 幹の現在位置
+DATA.forEach((band, bi) => {
+  const byName = Object.fromEntries(band.topics.map(t => [t.name, t]));
+  const rows = LAYOUT[bi] || band.topics.map(t => [t.name]);
+  const b = document.createElement('div');
+  b.className = 'band' + (side === 'R' ? ' rt' : '');
+  b.dataset.band = band.name;
+  b.innerHTML = `<span class="band-label"><b>${bi + 1}.</b>${esc(band.name)}</span><span class="band-note">${esc(NOTES[bi] || '')}</span>`;
+  map.appendChild(b);
+  rows.forEach(names => {
+    const ts = names.map(n => byName[n]);
+    const row = document.createElement('section');
+    if (ts.length === 1) {
+      const t = ts[0];
+      const flip = side === 'L'; // 前の行と反対側へ振る
+      row.className = 'row one' + (flip ? ' flip' : '');
+      const cols = (CONF.cols || {})[t.name] || (t.nodes.length >= 8 ? 4 : t.nodes.length >= 5 ? 3 : t.nodes.length >= 3 ? 2 : 1);
+      const tp = topicBox(band, t, '');
+      row.append(tp, group(band, t, cols, ''));
+      topicSeq.push(tp);
+      side = flip ? 'R' : 'L';
+    } else {
+      const rev = side === 'R';
+      row.className = 'row two' + (rev ? ' rev' : '');
+      const [a, c] = ts;
+      const ta = topicBox(band, a, 'a'), tb = topicBox(band, c, 'b');
+      const cw = t => (CONF.cols || {})[t.name] || (t.nodes.length >= 4 ? 2 : 1); // 群を2列に畳んで行の高さを抑える
+      row.append(group(band, a, cw(a), 'a'), ta, tb, group(band, c, cw(c), 'b'));
+      topicSeq.push(ta, tb);
+      side = rev ? 'L' : 'R';
+    }
+    map.appendChild(row);
+  });
+});
+if (CONF.prev) document.querySelector('.title-box').insertAdjacentHTML('beforebegin', `<a class="prev" href="${esc(CONF.prev)}">← ${esc(CONF.prev_label)}</a>`);
+const end = document.createElement('div'); end.className = 'end'; end.innerHTML = CONF.next ? `<span><a href="${esc(CONF.next)}">${esc(CONF.end)} →</a></span>` : `<span>${esc(CONF.end)}</span>`;
+map.appendChild(end);
+const svgNS = 'http://www.w3.org/2000/svg';
+const wires = document.createElementNS(svgNS, 'svg');
+wires.setAttribute('class', 'wires'); wires.setAttribute('aria-hidden', 'true');
+map.appendChild(wires);
+
+function drawWires() {
+  if (matchMedia('(max-width: 860px)').matches) { wires.innerHTML = ''; return; }
+  const mb = map.getBoundingClientRect();
+  wires.setAttribute('width', mb.width); wires.setAttribute('height', mb.height);
+  const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - mb.left, r: r.right - mb.left, t: r.top - mb.top, b: r.bottom - mb.top, cx: (r.left + r.right) / 2 - mb.left, cy: (r.top + r.bottom) / 2 - mb.top }; };
+  const R = 12;
+  // 角を丸めた折れ線: 下へ → 横へ → 下へ
+  const elbow = (x1, y1, x2, y2, ym) => {
+    if (Math.abs(x2 - x1) < 2) return `M${x1},${y1} L${x2},${y2}`;
+    const dx = Math.sign(x2 - x1), r = Math.min(R, Math.abs(x2 - x1) / 2);
+    return `M${x1},${y1} L${x1},${ym - r} Q${x1},${ym} ${x1 + dx * r},${ym} L${x2 - dx * r},${ym} Q${x2},${ym} ${x2},${ym + r} L${x2},${y2}`;
+  };
+  let spine = '', twigs = '', knots = '';
+  const title = box(document.querySelector('.title-box'));
+  let prev = { x: title.cx, y: title.b, el: null };
+  topicSeq.forEach(tp => {
+    const c = box(tp);
+    const sameRow = prev.el && prev.el.parentElement === tp.parentElement;
+    if (sameRow) {
+      const p = box(prev.el);
+      spine += p.cx < c.cx ? `M${p.r},${p.cy} L${c.l},${c.cy} ` : `M${p.l},${p.cy} L${c.r},${c.cy} `;
+    } else {
+      // 横移動は行の上の余白で行い、ノード群を横切らない
+      spine += elbow(prev.x, prev.y, c.cx, c.t, box(tp.parentElement).t + 7) + ' ';
+    }
+    prev = { x: c.cx, y: c.b, el: tp };
+  });
+  const e = box(document.querySelector('.end span'));
+  spine += elbow(prev.x, prev.y, e.cx, e.t, e.t - 24);
+  // トピックから群への枝
+  document.querySelectorAll('.row').forEach(row => {
+    row.querySelectorAll('.topic').forEach(tp => {
+      const cls = tp.classList.contains('b') ? '.grp.b' : tp.classList.contains('a') ? '.grp.a' : '.grp';
+      const g = box(row.querySelector(cls)), t = box(tp);
+      const right = g.cx > t.cx;
+      const x1 = right ? t.r : t.l, x2 = right ? g.l : g.r, mx = (x1 + x2) / 2;
+      twigs += `M${x1},${t.cy} C${mx},${t.cy} ${mx},${g.cy} ${x2},${g.cy} `;
+      knots += `<circle class="knot" cx="${x2}" cy="${g.cy}" r="4"/>`;
+    });
+  });
+  wires.innerHTML = `<path class="twig" d="${twigs}"/><path class="spine" d="${spine}"/>${knots}`;
+}
+
+function paint(rec) {
+  if (self[rec.id]) rec.el.dataset.c = self[rec.id]; else delete rec.el.dataset.c;
+  rec.el.querySelectorAll('.quick button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[rec.id])));
+  rec.el.querySelector('.chk').setAttribute('aria-pressed', String(self[rec.id] === 3));
+}
+function celebrate(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 700); }
+// すでに全ノードがその状態なら外し、そうでなければ全ノードをその状態にする
+function setTopic(band, topic, c) {
+  const recs = nodes.filter(r => r.band === band && r.topic === topic);
+  if (recs.some(r => self[r.id])) return;
+  const all = recs.every(r => self[r.id] === c);
+  const was = progress();
+  recs.forEach(r => { if (all) delete self[r.id]; else self[r.id] = c; paint(r); });
+  saveSelf(); tally(); cheer(recs[0].el, was);
+  if (cur >= 0 && !panel.hidden && recs.includes(nodes[cur])) open(cur);
+}
+function paintTopics() {
+  document.querySelectorAll('.topic').forEach(tp => {
+    const recs = nodes.filter(r => r.band === tp.dataset.band && r.topic === tp.dataset.topic);
+    tp.querySelectorAll('.quick button').forEach(b => b.setAttribute('aria-pressed', String(recs.every(r => self[r.id] === Number(b.dataset.c)))));
+    const state = recs.every(r => self[r.id] === 3) ? 'done' : recs.some(r => POINT[self[r.id]]) ? 'lit' : 'empty';
+    const before = tp.dataset.state;
+    tp.dataset.state = state === 'lit' ? 'touched' : state;
+    tp.classList.toggle('locked', recs.some(r => self[r.id]));
+    const done = recs.filter(r => self[r.id] === 3).length;
+    // 初見で数字が並ばないよう、手を付けるまでは「n ノード」のままにする
+    const small = tp.querySelector('small');
+    small.textContent = state === 'empty' && !done ? `${recs.length} 項目` : `${done} / ${recs.length}`;
+    small.title = `できる（確信）: ${recs.length} 項目中 ${done}`;
+    if (before && before !== tp.dataset.state && tp.dataset.state !== 'empty') celebrate(tp, 'lit');
+  });
+}
+function toggleSelf(rec, c) {
+  const was = progress();
+  if (self[rec.id] === c) delete self[rec.id]; else self[rec.id] = c;
+  if (self[rec.id] === 3) celebrate(rec.el, 'pop');
+  saveSelf(); paint(rec); tally(); cheer(rec.el, was);
+  if (cur === rec.idx && !panel.hidden) document.querySelectorAll('#pSelf button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[rec.id])));
+}
+// 開いた時点ですでに目安を越えている人には出さず、この画面で越えた瞬間だけ祝う
+let passedBefore = null;
+function party() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div');
+  box.className = 'party'; box.setAttribute('aria-hidden', 'true');
+  const vivid = ['#ffde00', '#ff2a85', '#00d2ff', '#00e676', '#ff6d00', '#b347ff'];
+  const pick = () => vivid[Math.floor(Math.random() * vivid.length)];
+  const shapes = ['rect', 'rect', 'star', 'spark', 'tri'];
+  [['left', '56px', 1], ['right', 'calc(100vw - 56px)', -1]].forEach(([side, x, dir]) => {
+    const y = 74;
+    const popper = document.createElement('i');
+    popper.className = `popper ${side}`;
+    popper.style.cssText = `left:${x};top:${y}vh`;
+    const rays = document.createElement('i');
+    rays.className = `rays ${side}`;
+    rays.style.cssText = `left:calc(${x} + ${dir * 34}px);top:calc(${y}vh - 34px)`;
+    box.append(popper, rays);
+    for (let i = 0; i < 42; i++) {
+      const c = document.createElement('i');
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const ribbon = shape === 'rect' && Math.random() < .45;
+      const w = ribbon ? 6 : 11 + Math.random() * 7;
+      const h = ribbon ? 20 + Math.random() * 10 : w;
+      c.className = `cf ${shape}`;
+      c.style.cssText = `left:calc(${x} + ${dir * 26}px);top:calc(${y}vh - 26px);background:${pick()};--w:${w}px;--h:${h}px;--dx:${dir * (16 + Math.random() * 54)}vw;--up:${-38 - Math.random() * 38}vh;--t:${2.2 + Math.random() * 1.4}s;--d:${.08 + Math.random() * .22}s;--spin:${.55 + Math.random() * .6}s`;
+      box.appendChild(c);
+    }
+  });
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i');
+    b.className = 'bl';
+    b.style.cssText = `left:${5 + Math.random() * 90}vw;--w:${40 + Math.random() * 20}px;--bg:${vivid[i % vivid.length]};--dx:${(Math.random() - .5) * 22}vw;--t:${3.8 + Math.random() * 2}s;--d:${Math.random() * .9}s;--sway:${1.4 + Math.random()}s`;
+    box.appendChild(b);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 7500);
+}
+// 中心からの横位置、幅、色、遅れ、揺れの周期、奥の列で高くする分。紐の先が枠に収まる範囲に集める
+const BALLOONS = [[0, 46, '#ffde00', .05, 1.7, 0], [-38, 40, '#ff2a85', .12, 1.5, 0], [38, 40, '#00d2ff', .2, 1.3, 0], [-20, 38, '#00e676', .26, 1.6, 38], [20, 38, '#ff6d00', .3, 1.4, 38], [-48, 36, '#b347ff', .36, 1.5, 48], [48, 36, '#ff2a85', .4, 1.7, 48], [-24, 36, '#00d2ff', .46, 1.4, 86], [24, 36, '#ffde00', .5, 1.6, 86]];
+function floatUp(el, text, count) {
+  const at = el.getBoundingClientRect();
+  const x = Math.min(Math.max(at.left + at.width / 2, 90), innerWidth - 90), y = at.top;
+  const box = document.createElement('div');
+  box.className = 'party'; box.setAttribute('aria-hidden', 'true');
+  const step = document.createElement('div');
+  step.className = 'step';
+  step.style.cssText = `left:${x}px;top:${y}px;--rise:${Math.min(Math.max(y - 130, 90), 260)}px`;
+  // 奥の列から先に並べて、手前の風船を上に描く
+  step.innerHTML = BALLOONS.slice(0, count).reverse()
+    .map(([cx, w, bg, d, sway, up]) => `<i class="bl" style="left:${cx - w / 2}px;--up:${up}px;--w:${w}px;--bg:${bg};--d:${d}s;--sway:${sway}s"></i>`).join('') + `<span class="sign">${text}</span>`;
+  box.appendChild(step);
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 3200);
+}
+function grandParty() {
+  const layer = (cls, html) => {
+    const box = document.createElement('div');
+    box.className = cls; box.setAttribute('aria-hidden', 'true'); box.innerHTML = html;
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 6100);
+  };
+  layer('party', '<div class="grand ray"></div>');
+  layer('party front', `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(document.querySelector('.title-box').textContent)}</small>全て到達しました！</span></div>`);
+  [0, 900, 1800].forEach(ms => setTimeout(party, ms));
+}
+const cheered = new Set(); // 付け外しを繰り返しても、開いている間は節目ごとに1回だけ出す
+const progress = () => { const sc = scores(); return { any: nodes.some(r => self[r.id]), pct: Math.round(sc.rate * 100), pass: !!sc.pass, rate: sc.rate, all: sc.rate >= 1 }; };
+function cheer(el, was) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const now = progress();
+  // 一括チェックで節目をまとめて越えたら、一番上の節目だけを祝う
+  const hit = [
+    ['all', !was.all && now.all, grandParty],
+    ['pass', !was.pass && now.pass, () => {}], // 紙吹雪は tally が出す
+    // 四捨五入した値で見ると、59.5% で風船、直後の1件で紙吹雪と続けて出てしまう
+    ['60', was.rate < PASS && now.rate >= PASS, () => floatUp(el, `${Math.round(PASS * 100)}% 到達！`, 9)],
+    ['30', was.pct < 30 && now.pct >= 30, () => floatUp(el, '30% 到達！', 7)],
+    ['10', was.pct < 10 && now.pct >= 10, () => floatUp(el, '10% 到達！', 5)],
+    ['first', !was.any && now.any, () => floatUp(el, '最初の一歩！', 3)],
+  ].find(([, crossed]) => crossed);
+  if (!hit || cheered.has(hit[0])) return;
+  cheered.add(hit[0]); hit[2]();
+}
+function scores() {
+  const topics = [];
+  nodes.forEach(r => {
+    let t = topics[topics.length - 1];
+    if (!t || t.name !== r.topic || t.band !== r.band) topics.push(t = { band: r.band, name: r.topic, got: 0, max: 0 });
+    t.max += 1; t.got += POINT[self[r.id]] || 0;
+  });
+  const got = topics.reduce((a, t) => a + t.got, 0), max = topics.reduce((a, t) => a + t.max, 0);
+  const zero = topics.filter(t => t.got === 0);
+  const axes = CONF.axes.map(name => ({ name, got: 0, max: 0 }));
+  nodes.forEach(r => {
+    const a = axes.find(x => x.name === CONF.axisNode[r.id]);
+    if (a) { a.max += 1; a.got += POINT[self[r.id]] || 0; }
+  });
+  return { topics, axes, rate: max ? got / max : 0, zero, pass: max && got / max >= PASS && !zero.length };
+}
+function tally() {
+  if (typeof paintTopics === 'function') paintTopics();
+  if (typeof paintTagbar === 'function' && document.getElementById('tagbar')) paintTagbar();
+  const sc = scores();
+  const done = nodes.filter(r => self[r.id] === 3).length;
+  const msg = sc.rate >= 1 ? `${CONF.phase} に到達` : sc.pass ? '任され始める目安に到達 ✓' : sc.rate >= PASS ? '未着手のスキルを埋めると目安に到達' : `任され始める目安 ${Math.round(PASS * 100)}%`;
+  const el = document.getElementById('tally');
+  if (!el.firstChild) el.innerHTML = '<span class="pct"></span><div class="gauge" role="img"><i></i><b class="mark"><span></span></b></div><span class="cnt"></span>';
+  el.querySelector('.pct').textContent = `${Math.round(sc.rate * 100)}%`;
+  const g = el.querySelector('.gauge');
+  g.classList.toggle('ok', !!sc.pass);
+  if (passedBefore === false && sc.pass && sc.rate < 1) party(); // 100% は cheer が出す
+  passedBefore = !!sc.pass;
+  g.setAttribute('aria-label', `達成度 ${Math.round(sc.rate * 100)}%。${msg}`);
+  g.querySelector('i').style.width = `${(sc.rate * 100).toFixed(1)}%`;
+  g.querySelector('.mark').style.left = `${PASS * 100}%`;
+  g.querySelector('.mark span').textContent = msg;
+  el.querySelector('.cnt').textContent = `できる（確信） ${done} / ${nodes.length}`;
+  document.body.classList.toggle('fresh', !nodes.some(r => self[r.id]));
+}
+nodes.forEach(paint); tally();
+
+// 検索と絞り込み
+function paintTagbar() {
+  const bar = document.getElementById('tagbar');
+  const names = Object.keys(TAGS);
+  if (!names.length) { bar.hidden = true; return; }
+  bar.innerHTML = '<span class="lbl"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>絞り込み</span>' + names.map(t => {
+    const ids = TAGS[t], done = ids.filter(id => self[id] === 3).length;
+    return `<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${activeTag === t}">${esc(t)}<b>${done}/${ids.length}</b></button>`;
+  }).join('');
+  bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    activeTag = activeTag === b.dataset.tag ? null : b.dataset.tag; paintTagbar(); filter();
+  }));
+}
+function filter() {
+  const inTag = activeTag ? new Set(TAGS[activeTag]) : null;
+  nodes.forEach(r => {
+    const match = !inTag || inTag.has(r.id);
+    r.el.classList.toggle('dim', !match);
+    r.el.classList.toggle('hit', !!inTag && match);
+  });
+}
+// パネル
+const panel = document.getElementById('panel'), scrim = document.getElementById('scrim');
+let cur = -1;
+function open(i) {
+  if (cur >= 0) nodes[cur].el.classList.remove('cur');
+  cur = (i + nodes.length) % nodes.length;
+  const r = nodes[cur];
+  r.el.classList.add('cur');
+  r.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  document.getElementById('pCrumb').textContent = `${r.band} › ${r.topic}`;
+  document.getElementById('pTitle').textContent = r.node.name;
+  document.getElementById('pMeta').textContent = `${cur + 1} / ${nodes.length}`;
+  document.getElementById('pDesc').innerHTML = r.node.desc.map(d => `<li>${esc(d)}</li>`).join('') || '<li>説明なし</li>';
+  const links = r.node.links || [];
+  document.getElementById('pLearn').hidden = !links.length;
+  document.getElementById('pLinks').innerHTML = links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a></li>`).join('');
+  document.querySelectorAll('#pSelf button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[r.id])));
+  panel.hidden = false; scrim.hidden = false;
+}
+function close() {
+  panel.hidden = true; scrim.hidden = true;
+  if (cur >= 0) { nodes[cur].el.classList.remove('cur'); nodes[cur].el.querySelector('.open').focus({ preventScroll: true }); }
+}
+function setSelf(c) {
+  if (cur < 0) return;
+  toggleSelf(nodes[cur], c);
+  document.querySelectorAll('#pSelf button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[nodes[cur].id])));
+}
+document.querySelectorAll('#pSelf button').forEach(b => b.addEventListener('click', () => setSelf(Number(b.dataset.c))));
+document.getElementById('pClose').addEventListener('click', close);
+scrim.addEventListener('click', close);
+document.getElementById('pPrev').addEventListener('click', () => open(cur - 1));
+document.getElementById('pNext').addEventListener('click', () => open(cur + 1));
+document.addEventListener('keydown', e => {
+  if (panel.hidden) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowRight' || e.key === 'j') open(cur + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'k') open(cur - 1);
+  else if (e.key === '1' || e.key === '2' || e.key === '3') setSelf(4 - Number(e.key)); // 保存値は 3=確信 だが、キーは画面の並び順に合わせる
+});
+
+// 結果のコピー
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);
+}
+// 診断結果
+const rSaved = document.getElementById('rSaved');
+const result = document.getElementById('result'), rScrim = document.getElementById('rScrim');
+// 図の並びを上下に反転し、頂点を真上に置く。真上が顧客とビジネスになる
+function radar(sc) {
+  const W = 720, H = 520, cx = W / 2, cy = H / 2 + 14, R = 150, ax = sc.axes, n = ax.length;
+  const rate = a => a.max ? a.got / a.max : 0;
+  const pt = (i, v) => { const t = -Math.PI / 2 + Math.PI / n + i * 2 * Math.PI / n; return [cx + Math.cos(t) * R * v, cy - Math.sin(t) * R * v]; };
+  const poly = f => ax.map((a, i) => pt(i, f(a)).map(x => x.toFixed(1)).join(',')).join(' ');
+  let g = '';
+  [0.2, 0.4, 0.6, 0.8, 1].forEach(v => { g += `<polygon class="ring" points="${poly(() => v)}"/>`; });
+  g += `<polygon class="pass" points="${poly(() => PASS)}"/>`;
+  ax.forEach((a, i) => { const [x, y] = pt(i, 1); g += `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; });
+  g += `<polygon class="area" points="${poly(rate)}"/>`;
+  ax.forEach((a, i) => {
+    const [x, y] = pt(i, rate(a)); g += `<circle class="pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`;
+    const [lx, ly] = pt(i, 1.2);
+    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
+    const ok = rate(a) >= PASS;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly - 10).toFixed(1)}" text-anchor="${anchor}" class="ax">${esc(a.name)} <tspan class="${ok ? 'axok' : 'axv'}">${Math.round(rate(a) * 100)}%${ok ? ' ✓' : ''}</tspan></text>`;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" text-anchor="${anchor}" class="goal">${esc((CONF.axisGoal || {})[a.name] || '')}</text>`;
+  });
+  // 破線と外周が何を表すかを、真上の軸の脇に書く
+  const top = ax.findIndex((a, i) => pt(i, 1)[1] === Math.min(...ax.map((b, j) => pt(j, 1)[1])));
+  const [px, py] = pt(top, PASS), [ox, oy] = pt(top, 1);
+  g += `<text class="tick" x="${px + 8}" y="${py + 4}">任され始める ${Math.round(PASS * 100)}%</text>`;
+  g += `<text class="tick" x="${ox + 8}" y="${oy + 14}">到達 100%</text>`;
+  document.getElementById('radar').innerHTML = g;
+}
+function paintResult() {
+  const sc = scores();
+  document.getElementById('rScore').innerHTML =
+    `<span>達成度 <b>${Math.round(sc.rate * 100)}%</b></span><span class="verdict ${sc.pass ? 'ok' : 'ng'}">${sc.rate >= 1 ? `${esc(CONF.phase)} に到達しています` : sc.pass ? '任され始める目安に達しています' : sc.rate >= PASS ? '未着手のスキルを埋めると目安に達します' : 'まだ任され始める目安に届いていません'}</span>`;
+  radar(sc);
+  document.getElementById('rNote').textContent = '橙の破線を越えた軸は、その方向の仕事を任され始めてよい水準です。';
+}
+function showResult() {
+  rSaved.hidden = true; saveIdle();
+  paintResult();
+  result.hidden = false; rScrim.hidden = false;
+  document.getElementById('rClose').focus();
+}
+function hideResult() { result.hidden = true; rScrim.hidden = true; }
+document.getElementById('showResult').addEventListener('click', showResult);
+document.getElementById('rClose').addEventListener('click', hideResult);
+rScrim.addEventListener('click', hideResult);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.isComposing && !result.hidden) hideResult(); });
+document.getElementById('rCopy').addEventListener('click', () => {
+  const sc = scores();
+  const lines = [`# ${CONF.phase} 自己診断`, '', `達成度 ${Math.round(sc.rate * 100)}% / 任され始める目安 ${Math.round(PASS * 100)}% / ${sc.rate >= 1 ? '到達' : sc.pass ? '目安に達した' : '目安に未達'}`, ''];
+  sc.axes.forEach(a => lines.push(`- ${a.name}: ${a.max ? Math.round(a.got / a.max * 100) : 0}%`));
+  lines.push('');
+  const LABEL = { 3: 'できる（確信）', 2: 'できる（推測）', 1: '学習中', 0: '未着手' };
+  // 100% のトピックは全ノードができる（確信）なので、内訳を省いて短くする
+  sc.topics.forEach(t => {
+    lines.push(`- ${t.band} / ${t.name}: ${Math.round(t.got / t.max * 100)}%`);
+    if (t.got === t.max) return;
+    const ns = nodes.filter(r => r.band === t.band && r.topic === t.name);
+    [3, 2, 1, 0].forEach(c => {
+      const hit = ns.filter(r => (self[r.id] || 0) === c).map(r => r.node.name);
+      if (hit.length) lines.push(`  - ${LABEL[c]}: ${hit.join('、')}`);
+    });
+  });
+  lines.push('', dataLine());
+  navigator.clipboard.writeText(lines.join('\n')).then(() => toast('診断結果をコピーしました'), () => toast('コピーできませんでした'));
+});
+
+// 診断の復元。ノード名は改名で変わるので、コピーの末尾に ID の番号を載せて復元に使う
+const PREFIX = nodes[0].id.split('-')[0];
+function dataLine() {
+  const parts = [3, 2, 1].map(c => {
+    const nums = nodes.filter(r => self[r.id] === c).map(r => Number(r.id.split('-')[1])).sort((a, b) => a - b);
+    const runs = [];
+    nums.forEach(n => { const l = runs[runs.length - 1]; if (l && l[1] === n - 1) l[1] = n; else runs.push([n, n]); });
+    return runs.length ? ` ${c}=${runs.map(([a, b]) => a === b ? a : `${a}-${b}`).join(',')}` : '';
+  });
+  return `復元用データ: ${PREFIX}${parts.join('')}`;
+}
+function parseResult(text) {
+  const data = text.match(/復元用データ: *(p\d)((?: +[123]=[\d,-]+)*)/);
+  const head = text.match(/(Phase \d) 自己診断/);
+  const phase = data ? `Phase ${data[1].slice(1)}` : head && head[1];
+  if (!phase) return { error: '診断結果として読み取れませんでした。「診断結果をコピー」でコピーした全文を貼り付けてください' };
+  if (phase !== CONF.phase) return { error: `${phase} の診断結果です。${phase} のページで復元してください` };
+  const got = {};
+  let missed = 0;
+  if (data) {
+    const known = new Set(nodes.map(r => r.id));
+    data[2].trim().split(/ +/).filter(Boolean).forEach(part => {
+      const [c, list] = part.split('=');
+      list.split(',').filter(Boolean).forEach(run => {
+        const [a, b = a] = run.split('-').map(Number);
+        for (let n = a; n <= Math.min(b, 999); n++) {
+          const id = `${PREFIX}-${String(n).padStart(3, '0')}`;
+          if (known.has(id)) got[id] = Number(c); else missed++;
+        }
+      });
+    });
+    return { got, missed };
+  }
+  // 末尾の復元用データが欠けた文面は、スキル名とノード名で引く
+  const STATE = { 'できる（確信）': 3, 'できる（推測）': 2, '学習中': 1 };
+  let recs = null, seen = 0;
+  text.split(/\r?\n/).forEach(l => {
+    const t = l.match(/ \/ (.+): (\d+)%\s*$/);
+    if (t) {
+      recs = nodes.filter(r => r.topic === t[1]);
+      if (recs.length) seen++; else missed++;
+      if (t[2] === '100') recs.forEach(r => { got[r.id] = 3; });
+      return;
+    }
+    const m = l.match(/(できる（確信）|できる（推測）|学習中): (.+)$/);
+    if (!m || !recs || !recs.length) return;
+    m[2].trim().split('、').forEach(name => {
+      const r = recs.find(x => x.node.name === name);
+      if (r) got[r.id] = STATE[m[1]]; else missed++;
+    });
+  });
+  return seen ? { got, missed } : { error: 'スキルごとの結果が見つかりません。コピーした全文を貼り付けてください' };
+}
+
+const SAVES = KEY + '-saves';
+function readSaves() { try { const v = JSON.parse(localStorage.getItem(SAVES) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function writeSaves(list) {
+  try { localStorage.setItem(SAVES, JSON.stringify(list)); return true; } catch (e) { toast('ブラウザに保存できませんでした'); return false; }
+}
+const marks = s => nodes.filter(r => s[r.id]).map(r => r.id + s[r.id]).join();
+const stamp = at => new Date(at).toLocaleString('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+// 名前は後から変えられて重複もするので、保存した時刻 at を識別子にする
+function addSave(name) {
+  const list = readSaves();
+  let at = Date.now();
+  while (list.some(s => s.at === at)) at++;
+  return writeSaves([{ name, at, self: { ...self } }, ...list]) ? at : 0;
+}
+// 復元は今の診断を置き換えるので、どこにも保存されていなければ先に残して戻せるようにする
+function unsaved(next) {
+  const now = marks(self);
+  return now && now !== marks(next) && !readSaves().some(s => marks(s.self) === now);
+}
+const askDlg = document.getElementById('askDlg');
+let pending = null;
+function askLoad(next, missed) {
+  pending = () => { if (load(next, missed)) { loadDlg.close(); showResult(); } };
+  if (unsaved(next)) { askDlg.showModal(); document.getElementById('askNo').focus(); } else pending();
+}
+document.getElementById('askYes').addEventListener('click', () => { askDlg.close(); pending(); });
+document.getElementById('askNo').addEventListener('click', () => askDlg.close());
+function load(next, missed = 0) {
+  const keep = unsaved(next);
+  if (keep) {
+    if (!addSave(`復元前の診断 ${stamp(Date.now())}`)) return false;
+  }
+  const known = new Set(nodes.map(r => r.id));
+  self = Object.fromEntries(Object.entries(next).filter(([id]) => known.has(id)));
+  saveSelf(); nodes.forEach(paint);
+  passedBefore = null; // 復元で目安を越えても祝わない
+  tally(); paintResult();
+  result.scrollTop = 0;
+  toast('診断を復元しました' + (missed ? `。今のロードマップに無い ${missed} 件は除きました` : keep ? '。直前の診断も保存してあります' : ''));
+  return true;
+}
+function nameCell(s, cell, acts, edit) {
+  const show = () => {
+    cell.innerHTML = `<button type="button" title="名前を変える">${esc(s.name)}</button>`;
+    cell.firstChild.addEventListener('click', () => nameCell(s, cell, acts, true));
+    acts.setAttribute('aria-label', s.name);
+  };
+  if (!edit) { show(); return; }
+  cell.innerHTML = '<input type="text" maxlength="60" aria-label="診断の名前">';
+  const box = cell.firstChild;
+  box.value = s.name;
+  let done = false;
+  const finish = commit => {
+    if (done) return;
+    done = true;
+    const name = box.value.trim();
+    if (commit && name && name !== s.name && writeSaves(readSaves().map(x => x.at === s.at ? { ...x, name } : x))) s.name = name;
+    show();
+  };
+  // 一覧ごと描き直すと、入力の直後に押したボタンが消えて効かなくなるので、この欄だけを戻す
+  box.addEventListener('blur', () => finish(true));
+  box.addEventListener('keydown', e => {
+    if (e.isComposing || (e.key !== 'Enter' && e.key !== 'Escape')) return;
+    e.preventDefault(); e.stopPropagation();
+    finish(e.key === 'Enter'); cell.firstChild.focus();
+  });
+  box.focus(); box.select();
+}
+function paintSaves() {
+  const list = readSaves(), ul = document.getElementById('rSaveList');
+  document.getElementById('rSaves').hidden = !list.length;
+  ul.innerHTML = '';
+  list.forEach(s => {
+    const rate = nodes.reduce((a, r) => a + (POINT[s.self[r.id]] || 0), 0) / nodes.length;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="sn"></span><span class="sm">達成度 ${Math.round(rate * 100)}%${s.name.includes(stamp(s.at)) ? '' : `　${stamp(s.at)}`}</span><span class="confirm" role="group"><button class="btn" type="button">復元する</button><button class="btn warn" type="button">削除</button></span>`;
+    const acts = li.querySelector('.confirm'), [bLoad, bDel] = acts.querySelectorAll('button');
+    bLoad.addEventListener('click', () => askLoad(s.self));
+    bDel.addEventListener('click', () => {
+      acts.innerHTML = '削除しますか? <button class="btn warn" type="button">削除する</button><button class="btn" type="button">やめる</button>';
+      const [yes, no] = acts.querySelectorAll('button');
+      yes.addEventListener('click', () => { writeSaves(readSaves().filter(x => x.at !== s.at)); paintSaves(); });
+      no.addEventListener('click', () => paintSaves());
+      no.focus();
+    });
+    ul.appendChild(li);
+    nameCell(s, li.querySelector('.sn'), acts);
+  });
+}
+const rSave = document.getElementById('rSave');
+function saveIdle() { clearTimeout(saveIdle.t); rSave.classList.remove('done'); rSave.textContent = '診断結果を保存'; }
+rSave.addEventListener('click', () => {
+  const at = addSave(stamp(Date.now()));
+  if (!at) return;
+  rSave.textContent = '✓ 保存しました'; rSave.classList.add('done'); celebrate(rSave, 'pop');
+  clearTimeout(saveIdle.t); saveIdle.t = setTimeout(saveIdle, 2000);
+  rSaved.hidden = false; celebrate(rSaved, 'in');
+  rSaved.querySelector('.ok').textContent = '✓ 保存しました';
+  nameCell(readSaves().find(s => s.at === at), rSaved.querySelector('.sn'), rSaved.lastElementChild, true);
+});
+const loadDlg = document.getElementById('loadDlg'), rText = document.getElementById('rText'), rErr = document.getElementById('rErr');
+document.getElementById('loadOpen').addEventListener('click', () => {
+  more.open = false; sRestore();
+  rText.value = ''; rErr.hidden = true; paintSaves();
+  loadDlg.showModal(); rText.focus();
+});
+document.getElementById('loadClose').addEventListener('click', () => loadDlg.close());
+loadDlg.addEventListener('click', e => { if (e.target === loadDlg) loadDlg.close(); });
+document.getElementById('rLoadRun').addEventListener('click', () => {
+  const r = parseResult(rText.value);
+  rErr.hidden = !r.error; rErr.textContent = r.error || '';
+  if (!r.error) askLoad(r.got, r.missed);
+});
+
+const sResetWrap = document.getElementById('sResetWrap');
+function bindSReset() {
+  document.getElementById('sReset').addEventListener('click', () => {
+    sResetWrap.innerHTML = '<span class="confirm">診断を消しますか? <button class="btn warn" id="sYes" type="button">消す</button><button class="btn" id="sNo" type="button">やめる</button></span>';
+    document.getElementById('sYes').addEventListener('click', () => { self = {}; saveSelf(); nodes.forEach(paint); tally(); sRestore(); more.open = false; toast('診断を消しました'); });
+    document.getElementById('sNo').addEventListener('click', sRestore);
+  });
+}
+function sRestore() { sResetWrap.innerHTML = '<button class="btn warn" id="sReset" type="button">診断をリセット</button>'; bindSReset(); }
+bindSReset();
+const help = document.getElementById('help');
+document.getElementById('helpOpen').addEventListener('click', () => { more.open = false; help.showModal(); });
+document.getElementById('helpClose').addEventListener('click', () => help.close());
+help.addEventListener('click', e => { if (e.target === help) help.close(); });
+const more = document.getElementById('more');
+// 確認表示へ差し替えると押したボタンが DOM から外れ contains で判定できないため、経路で見る
+document.addEventListener('click', e => { if (more.open && !e.composedPath().includes(more)) { more.open = false; sRestore(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && more.open) { more.open = false; sRestore(); more.querySelector('summary').focus(); } });
+nodes.forEach(paint); tally();
+
+// トップページから #topic=名前 か #band=名前 で来たとき、そこを見せる
+function jumpToTopic() {
+  const m = location.hash.match(/^#(topic|band)=(.+)$/);
+  if (!m) return;
+  const name = decodeURIComponent(m[2]);
+  const hit = m[1] === 'topic' ? topicSeq.find(t => t.dataset.topic === name)
+    : [...document.querySelectorAll('.band')].find(b => b.dataset.band === name);
+  if (!hit) return;
+  hit.scrollIntoView({ block: m[1] === 'topic' ? 'center' : 'start' });
+  const el = m[1] === 'topic' ? hit : hit.querySelector('.band-label');
+  el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump');
+  setTimeout(() => el.classList.remove('jump'), 2500);
+}
+addEventListener('hashchange', jumpToTopic);
+addEventListener('resize', drawWires);
+drawWires();
+// フォントが入ると行の高さが変わるので、位置合わせはその後に行う
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawWires(); jumpToTopic(); }); else jumpToTopic();
+</script>

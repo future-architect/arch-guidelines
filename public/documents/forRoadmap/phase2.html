@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ソフトウェアアーキテクトロードマップ Phase 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: 中央の幹にトピックを縦に連ね、ノードを左右に振り分けて破線で結ぶ。クリックで右から説明と評価のパネル */
+:root {
+  --paper: #f8f7f2;
+  --ink: #1d1f24;
+  --muted: #62656d;
+  --topic: #f6d743;
+  --topic-ink: #1d1f24;
+  --node: #fcf1c6;
+  --node-hover: #f8e28a;
+  --wire: #2f6fd0;
+  --panel: #ffffff;
+  --rule: #d9d6cb;
+  --keep: #23864f;
+  --review: #c97a0d;
+  --drop: #c2362b;
+  --focus: #2f6fd0;
+  --f-display: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15171b; --ink: #e9e6dc; --muted: #9a9ca3; --topic: #e2c53a; --topic-ink: #15171b;
+    --node: #2b2a22; --node-hover: #3c3a2a; --wire: #6b9df0; --panel: #1d2026; --rule: #343740;
+    --keep: #4cc283; --review: #e8a33c; --drop: #ef6a5e; --focus: #6b9df0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15171b; --ink: #e9e6dc; --muted: #9a9ca3; --topic: #e2c53a; --topic-ink: #15171b;
+  --node: #2b2a22; --node-hover: #3c3a2a; --wire: #6b9df0; --panel: #1d2026; --rule: #343740;
+  --keep: #4cc283; --review: #e8a33c; --drop: #ef6a5e; --focus: #6b9df0; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bar h1 { font-family: var(--f-display); font-weight: 900; font-size: 17px; margin: 0; letter-spacing: .02em; }
+.bar h1 small { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.home { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.home:hover, .home:focus-visible { color: var(--ink); text-decoration: underline; }
+/* 検索はあまり使わないので、右端に小さく置く */
+.tagbar { order: 2; margin-left: auto; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.tagbar .lbl { display: inline-flex; align-items: center; gap: 3px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--wire); color: var(--wire); background: transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.chip:hover { background: color-mix(in srgb, var(--wire) 12%, transparent); }
+.chip[aria-pressed="true"] { background: var(--wire); color: var(--paper); }
+.chip[aria-pressed="true"]::before { content: "✓"; }
+.chip b { font-family: var(--f-mono); font-weight: 500; opacity: .8; }
+.gauge-line { order: 4; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 14px; }
+.gauge-line .btn { flex: none; display: inline-flex; align-items: center; gap: 5px; border-color: transparent; background: transparent; color: var(--wire); font-weight: 700; }
+.gauge-line .btn:hover { background: color-mix(in srgb, var(--wire) 12%, transparent); }
+.tally { display: flex; gap: 10px; font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+.tally span { display: inline-flex; align-items: center; gap: 4px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot.keep { background: var(--keep); } .dot.review { background: var(--review); } .dot.drop { background: var(--drop); }
+.btn { border: 1.5px solid var(--ink); background: var(--panel); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 500; }
+.btn:hover { background: var(--node); }
+.btn.on { background: var(--ink); color: var(--paper); }
+.btn.warn { border-color: var(--drop); color: var(--drop); }
+
+main { padding-block: 16px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.map { max-width: 1240px; margin: 0 auto; }
+
+.head { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 0; }
+.title-box { font-family: var(--f-display); font-weight: 900; font-size: 24px; padding: 6px 22px; border: 3px solid var(--ink); border-radius: 8px; background: var(--panel); }
+.lede { background: var(--paper); padding: 2px 6px; color: var(--muted); max-width: 52em; text-align: center; font-size: 12px; margin: 0; line-height: 1.5; text-wrap: balance; }
+
+.band { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding-block: 14px 2px; }
+.band::after { content: ""; flex: 1; border-top: 2px dotted var(--rule); }
+.band.rt { flex-direction: row-reverse; text-align: right; }
+.band-label { flex: none; font-family: var(--f-display); font-weight: 900; font-size: 13px; padding: 3px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); letter-spacing: .04em; }
+.band-label b { font-family: var(--f-mono); font-weight: 500; font-size: 11px; opacity: .7; margin-right: 8px; }
+.band-note { flex: 0 1 auto; max-width: 40em; font-size: 11.5px; color: var(--muted); background: var(--paper); padding-inline: 4px; }
+
+/* 1 トピックの行: トピック + 横に広い群。2 トピックの行: 群 + トピック + トピック + 群 */
+.row { position: relative; z-index: 2; display: grid; align-items: center; gap: 0 30px; padding-block: 14px; }
+.row.one { grid-template-columns: minmax(180px, max-content) minmax(0, 1fr); padding-inline: 2% 0; }
+.row.one.flip { grid-template-columns: minmax(0, 1fr) minmax(180px, max-content); padding-inline: 0 2%; }
+.row.one.flip .topic { grid-column: 2; grid-row: 1; }
+.row.one.flip .grp { grid-column: 1; grid-row: 1; }
+.row.two { grid-template-columns: minmax(0, 1fr) minmax(176px, max-content) minmax(176px, max-content) minmax(0, 1fr); gap: 0 26px; }
+.row.two .grp.a { justify-self: end; }
+.row.two .grp.b { justify-self: start; }
+.row.two.rev .grp.a { grid-column: 4; grid-row: 1; justify-self: start; }
+.row.two.rev .topic.a { grid-column: 3; grid-row: 1; }
+.row.two.rev .topic.b { grid-column: 2; grid-row: 1; }
+.row.two.rev .grp.b { grid-column: 1; grid-row: 1; justify-self: end; }
+.topic {
+  position: relative; z-index: 2; width: 100%; text-align: center;
+  font-family: var(--f-display); font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--topic-ink); white-space: nowrap;
+  background: var(--topic); border: 2px solid var(--ink); border-radius: 5px; padding: 7px 8px 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.topic small { display: block; font-family: var(--f-mono); font-size: 10px; font-weight: 500; opacity: .7; min-height: 17px; line-height: 17px; }
+/* トピックのボタンは配下のノードをまとめて付ける。マウスを載せたときだけ「n ノード」の位置に出す */
+.topic .quick { position: static; transform: none; justify-content: center; height: 17px; align-items: center; }
+.topic:hover .quick, .topic:focus-within .quick { display: flex; }
+.topic:hover small, .topic:focus-within small { display: none; }
+/* 一斉更新は配下が全部未選択のときだけ。ノードごとに付けた状態を誤って上書きしないため */
+.topic.locked .quick { display: none !important; }
+.topic.locked:hover small, .topic.locked:focus-within small { display: block; }
+.grp { position: relative; display: grid; gap: 4px; padding: 6px; border: 1.5px dashed var(--wire); border-radius: 8px; background: var(--paper); min-width: 0; max-width: 100%; }
+.grp.c1 { grid-template-columns: minmax(0, 196px); }
+.grp.c2 { grid-template-columns: repeat(2, minmax(0, 190px)); }
+.grp.c3 { grid-template-columns: repeat(3, minmax(0, 180px)); }
+.grp.c4 { grid-template-columns: repeat(4, minmax(0, 180px)); }
+.row.one .grp { justify-self: start; }
+.row.one.flip .grp { justify-self: end; }
+.node {
+  width: 100%; text-align: left; cursor: pointer;
+  background: var(--node); border: 1.5px solid var(--ink); border-radius: 4px; padding: 3px 7px;
+  font-size: 12px; font-weight: 500; line-height: 1.3; position: relative;
+  display: flex; align-items: center; gap: 6px; transition: background .12s, transform .12s;
+}
+.node:hover { background: var(--node-hover); transform: translateY(-1px); }
+.node .open { all: unset; flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.node .open:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+/* ノードを開かずに付けられるよう、マウスを載せたときだけ右端に出す */
+.quick { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); display: none; gap: 3px; }
+.node:hover .quick, .node:focus-within .quick { display: flex; }
+.quick button { font: inherit; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border: 1px solid var(--ink); border-radius: 3px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.quick button[aria-pressed="true"] { background: var(--keep); border-color: var(--keep); color: #fff; }
+.quick button[data-c="1"][aria-pressed="true"] { background: var(--review); border-color: var(--review); }
+.quick button[data-c="2"][aria-pressed="true"] { background: var(--muted); border-color: var(--muted); }
+.node .nm { flex: 1; min-width: 0; }
+.node .ai { font-family: var(--f-mono); font-size: 10px; font-weight: 500; padding: 0 5px; border-radius: 3px; background: var(--wire); color: var(--paper); flex: none; }
+.node .st { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; }
+.node[data-s="keep"] .st { background: var(--keep); border-color: var(--keep); }
+.node[data-s="review"] .st { background: var(--review); border-color: var(--review); }
+.node[data-s="drop"] .st { background: var(--drop); border-color: var(--drop); }
+.node[data-s="drop"] .nm { text-decoration: line-through; color: var(--muted); }
+.node.has-memo::after { content: "メモ"; font-size: 10px; font-weight: 700; color: var(--wire); }
+.node.dim { opacity: .25; }
+.node.hit { box-shadow: 0 0 0 3px var(--wire); }
+.node.cur { box-shadow: 0 0 0 3px var(--focus); }
+.map { position: relative; }
+svg.wires { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; overflow: visible; }
+svg.wires .spine { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg.wires .twig { fill: none; stroke: var(--wire); stroke-width: 1.8; stroke-dasharray: 6 5; }
+svg.wires .knot { fill: var(--wire); }
+.end { position: relative; z-index: 2; display: flex; justify-content: center; padding-top: 18px; }
+.end span { font-family: var(--f-display); font-weight: 900; font-size: 13px; padding: 5px 14px; border: 3px solid var(--ink); border-radius: 999px; background: var(--panel); }
+.end span:has(a) { background: var(--ink); padding: 0; }
+.end a { display: block; padding: 5px 16px; color: var(--paper); text-decoration: none; border-radius: 999px; }
+.prev { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: none; background: var(--paper); padding: 0 6px; }
+.prev:hover, .prev:focus-visible { color: var(--ink); text-decoration: underline; }
+.end a:hover, .end a:focus-visible { background: var(--wire); }
+
+/* 説明パネル */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 40; }
+.panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(460px, 100vw);
+  background: var(--panel); border-left: 2px solid var(--ink); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px);
+}
+.p-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.crumb { font-size: 12px; color: var(--muted); }
+.p-head h2 { grid-column: 1; margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 22px; text-wrap: balance; }
+.close { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.btn.x { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-color: transparent; background: transparent; color: var(--muted); border-radius: 50%; }
+.btn.x:hover { background: var(--node); color: var(--ink); }
+.p-body { padding: 16px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+.meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta .long { color: var(--review); font-weight: 500; }
+.desc { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; max-width: 65ch; }
+.desc li { line-height: 1.75; }
+.learn h3 { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.learn ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.learn a { color: var(--wire); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.eval h3 { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { border: 1.5px solid var(--ink); border-radius: 6px; padding: 6px 12px; background: var(--panel); cursor: pointer; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.seg button[aria-pressed="true"].keep { background: var(--keep); border-color: var(--keep); color: #fff; }
+.seg button[aria-pressed="true"].review { background: var(--review); border-color: var(--review); color: #fff; }
+.seg button[aria-pressed="true"].drop { background: var(--drop); border-color: var(--drop); color: #fff; }
+.seg kbd { font-family: var(--f-mono); font-size: 10px; opacity: .7; }
+textarea { width: 100%; min-height: 96px; resize: vertical; border: 1.5px solid var(--ink); border-radius: 6px; padding: 8px 10px; background: var(--paper); color: var(--ink); font: inherit; line-height: 1.6; }
+.p-foot { border-top: 1px solid var(--rule); padding: 10px 20px; display: flex; justify-content: space-between; gap: 8px; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 6px; z-index: 60; font-size: 13px; }
+.confirm { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; }
+.more { position: relative; order: 3; }
+.more summary { list-style: none; display: inline-flex; align-items: center; padding: 6px 8px; border-color: transparent; background: transparent; }
+.more summary:hover { background: var(--node); }
+.burger { position: relative; display: block; width: 16px; height: 12px; overflow: hidden; }
+.burger i { position: absolute; left: 0; width: 16px; height: 2px; border-radius: 999px; background: currentColor; transition: transform .3s ease; }
+.burger i:nth-child(1) { top: 0; } .burger i:nth-child(2) { top: 5px; } .burger i:nth-child(3) { top: 10px; }
+.more[open] .burger i:nth-child(1) { transform: translateY(5px) rotate(-135deg); }
+.more[open] .burger i:nth-child(2) { transform: translateX(18px); }
+.more[open] .burger i:nth-child(3) { transform: translateY(-5px) rotate(135deg); }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { background: var(--node); }
+.more .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; padding: 4px; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 18px rgb(0 0 0 / .15); white-space: nowrap; }
+.more .menu #sReset { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--drop); padding: 7px 12px; border-radius: 4px; }
+.more .menu #sReset:hover { background: var(--node); }
+.more .menu .confirm { padding: 4px 6px; }
+.more .menu .mi { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 7px 12px; border-radius: 4px; font-size: 12px; }
+.more .menu .mi:hover { background: var(--node); }
+dialog.help { max-width: 700px; width: calc(100% - 32px); max-height: calc(100% - 48px); border: 1.5px solid var(--ink); border-radius: 10px; background: var(--panel); color: var(--ink); padding: 0; }
+dialog.help::backdrop { background: rgb(0 0 0 / .35); }
+.help .h-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 14px 32px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+.help .h-head h2 { margin: 0; font-size: 17px; }
+.help .h-body { padding: 8px 32px 28px; font-size: 14px; line-height: 1.85; }
+.help h3 { font-size: 15px; margin: 24px 0 8px; }
+.help p { margin: 0 0 12px; }
+.help ol, .help ul { margin: 0 0 14px; padding-left: 1.5em; }
+.help li { margin: 6px 0; }
+.help li > ul { margin: 4px 0 8px; }
+.help li > ul li { margin: 2px 0; }
+
+/* 1つも付けていない間だけ、最初のノードの操作を出したまま吹き出しで指す。ホバーしないと学習・推測に気付けないため */
+body.fresh .node.coach .quick { display: flex; }
+body.fresh .node.coach { outline: 2px solid var(--wire); outline-offset: 3px; }
+.coachtip { display: none; position: absolute; z-index: 20; left: 0; top: calc(100% + 10px); width: max-content; max-width: 300px; background: var(--wire); color: #fff; font-size: 12px; line-height: 1.6; padding: 7px 11px; border-radius: 7px; box-shadow: 0 4px 12px rgb(0 0 0 / .2); pointer-events: none; }
+.coachtip::before { content: ""; position: absolute; left: 14px; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--wire); }
+body.fresh .node.coach .coachtip { display: block; }
+
+/* 自己診断 */
+/* 完了のチェック。押すとチェックが弾み、取り消し線が引かれてノードが沈む */
+.chk { flex: none; width: 16px; height: 16px; margin-left: -2px; border: 1.5px solid var(--muted); border-radius: 4px; background: var(--panel); cursor: pointer; padding: 0;
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 900; line-height: 1; color: transparent; transition: background .15s, border-color .15s, color .15s; }
+.chk:hover { border-color: var(--keep); color: color-mix(in srgb, var(--keep) 45%, transparent); }
+.node[data-c="1"] .chk { border-color: var(--review); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--review) 35%, transparent); }
+.node[data-c="2"] .chk { border-color: var(--muted); background: linear-gradient(135deg, color-mix(in srgb, var(--muted) 60%, transparent) 50%, var(--panel) 50%); }
+.node[data-c="3"] .chk { background: var(--keep); border-color: var(--keep); color: #fff; }
+.node .nm { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .35s ease, color .35s; }
+.node[data-c="3"] .nm { background-size: 100% 1.5px; color: var(--muted); }
+.node { transition: background .12s, transform .12s, opacity .35s; }
+/* できる（推測）は黄色からグレーへ変え、ひと目で区別できるようにする。できる（確信）はさらに沈める */
+.node[data-c="2"] { background: color-mix(in srgb, var(--muted) 18%, var(--paper)); border-color: color-mix(in srgb, var(--muted) 70%, var(--ink)); }
+.node[data-c="3"] { opacity: .55; }
+.node[data-c="3"]:hover, .node[data-c="3"]:focus-within { opacity: 1; }
+.node.pop .chk { animation: pop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+/* 初見で全体が騒がしくならないよう、未着手は通常色のまま。手を付けたトピックから落ち着いた色へ沈め、残りが自然に目立つようにする */
+.topic[data-state="touched"] { background: color-mix(in srgb, var(--topic) 45%, var(--paper)); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 40%, transparent); }
+.topic[data-state="done"] { background: color-mix(in srgb, var(--topic) 18%, var(--paper)); color: var(--muted); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, transparent); border-color: color-mix(in srgb, var(--ink) 50%, transparent); }
+.topic { transition: background .3s, color .3s; }
+/* 完了の表し方はノードと同じ取り消し線にそろえる */
+.topic .tn { background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .35s ease; }
+.topic[data-state="done"] .tn { background-size: 100% 1.5px; }
+.topic.lit { animation: lit .6s ease; }
+@keyframes lit { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+/* 達成度のゲージ。目安を越えるまでは橙、越えると緑に変わる */
+.gauge-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; font-size: 12px; font-variant-numeric: tabular-nums; min-width: 0; flex-basis: 320px; }
+.gauge-row .pct { font-family: var(--f-display); font-weight: 900; font-size: 18px; min-width: 4.2em; }
+.gauge { position: relative; flex: 1; height: 12px; border-radius: 999px; background: var(--rule); }
+.gauge i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--review); transition: width .45s ease, background .3s; }
+.gauge.ok i { background: var(--keep); }
+.gauge .mark { position: absolute; top: -5px; width: 2px; height: 22px; background: var(--ink); }
+.gauge .mark span { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; color: var(--muted); }
+.gauge.ok .mark span { color: var(--keep); }
+.gauge-row .cnt { color: var(--muted); font-family: var(--f-mono); }
+@media (prefers-reduced-motion: reduce) { .node.pop .chk, .topic.lit { animation: none; } }
+/* 主線は画面のノードやトピックと同じ var(--ink) にそろえ、ダークモードでも縁取りが背景に沈まないようにする */
+.party { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1000; }
+.party .popper { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; transform-origin: 20% 80%; animation: popper-shoot 2.2s cubic-bezier(.22,1,.36,1) forwards;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Cpath d='M16 104 L58 24 Q84 26 96 62 Z'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg filter='drop-shadow(4px 4px 0 %231d1f24)'%3E%3Cpath d='M16 104 L58 24 Q84 26 96 62 Z' fill='%23ffde00'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M25 65 L65 105 L78 92 L38 52 Z' fill='%23ff2a85'/%3E%3Cpath d='M42 42 L88 88 L102 74 L56 28 Z' fill='%2300d2ff'/%3E%3C/g%3E%3Cpath d='M16 104 L58 24 Q84 26 96 62 Z' fill='none' stroke='%231d1f24' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M58 24 Q84 26 96 62 Q70 58 58 24 Z' fill='%231d1f24'/%3E%3Cpath d='M30 84 L54 38' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"); }
+.party .popper.right, .party .rays.right { scale: -1 1; }
+@keyframes popper-shoot { 0% { transform: scale(0) rotate(-15deg); opacity: 0; } 10% { transform: scale(1.22) rotate(4deg); opacity: 1; } 18% { transform: translate(-14px, 14px) scale(.92) rotate(-6deg); opacity: 1; } 28%, 80% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(-10px, 10px) scale(.7); opacity: 0; } }
+.party .rays { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; opacity: 0; animation: rays-flash .45s cubic-bezier(.16,1,.3,1) .08s forwards;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%231d1f24' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='22' y1='32' x2='8' y2='12'/%3E%3Cline x1='45' y1='25' x2='48' y2='4'/%3E%3Cline x1='66' y1='36' x2='86' y2='20'/%3E%3Cline x1='74' y1='58' x2='96' y2='56'/%3E%3Cline x1='66' y1='78' x2='84' y2='92'/%3E%3C/g%3E%3Cg stroke='%23ffde00' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='22' y1='32' x2='8' y2='12'/%3E%3Cline x1='45' y1='25' x2='48' y2='4'/%3E%3Cline x1='66' y1='36' x2='86' y2='20'/%3E%3Cline x1='74' y1='58' x2='96' y2='56'/%3E%3Cline x1='66' y1='78' x2='84' y2='92'/%3E%3C/g%3E%3C/svg%3E"); }
+@keyframes rays-flash { 0% { transform: scale(.35); opacity: 1; } 65% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+.party .cf { position: absolute; width: var(--w, 12px); height: var(--h, 12px); opacity: 0;
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(2px 2px 0 var(--ink));
+  animation: cf-fly var(--t) cubic-bezier(.15,.85,.3,1) var(--d) forwards, cf-spin var(--spin, .75s) linear var(--d) infinite; }
+.party .cf.rect { border-radius: 2px; }
+.party .cf.star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.party .cf.spark { clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%); }
+.party .cf.tri { clip-path: polygon(50% 4%, 0% 96%, 100% 96%); }
+@keyframes cf-fly { 0% { translate: 0 0; opacity: 1; } 36% { translate: calc(var(--dx) * .62) var(--up); opacity: 1; } 90% { opacity: 1; } 100% { translate: var(--dx) 108vh; opacity: 0; } }
+@keyframes cf-spin { 0% { transform: rotate(0deg) scaleY(1); } 50% { transform: rotate(180deg) scaleY(.35); } 100% { transform: rotate(360deg) scaleY(1); } }
+/* 上昇は translate、揺れは transform、膨らみは scale と別のプロパティに分け、三つのアニメーションが打ち消し合わないようにする */
+.party .bl { position: absolute; bottom: -150px; width: var(--w, 48px); height: calc(var(--w, 48px) * 1.18); border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: var(--bg); border: 2.5px solid var(--ink);
+  box-shadow: inset -7px -8px 0 rgb(0 0 0 / .18), 4px 4px 0 var(--ink);
+  animation: bl-rise var(--t) cubic-bezier(.22,.61,.36,1) var(--d) forwards, bl-sway var(--sway, 1.8s) ease-in-out var(--d) infinite alternate, bl-pop .45s cubic-bezier(.34,1.56,.64,1) var(--d) both; }
+.party .bl::before { content: ""; position: absolute; top: 16%; left: 18%; width: 22%; height: 32%; background: #fff; border-radius: 50%; transform: rotate(-28deg); }
+.party .bl::after { content: ""; position: absolute; left: 50%; top: 100%; width: 24px; height: 76px; translate: -50% 0; background: var(--ink); mask: no-repeat center top / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='84' viewBox='0 0 24 84'%3E%3Cpath d='M7 0 L17 0 L12 8 Z' fill='%231d1f24'/%3E%3Cpath d='M12 7 Q19 21 12 35 T12 63 T12 82' fill='none' stroke='%231d1f24' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@keyframes bl-pop { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes bl-rise { 0% { translate: 0 0; } 100% { translate: var(--dx) calc(-100vh - 280px); } }
+@keyframes bl-sway { 0% { transform: rotate(-7deg); } 100% { transform: rotate(7deg); } }
+/* 最初の一歩と 10%・30%。目安に達したときの演出より控えめに、チェックした場所から浮かべる */
+.party .step { position: absolute; width: 0; height: 0; animation: step-rise 3s cubic-bezier(.3,.5,.4,1) forwards; }
+.party .step .sign { position: absolute; left: 0; top: 0; translate: -50% -50%; white-space: nowrap; padding: 5px 14px; border: 2.5px solid var(--ink); border-radius: 8px; background: var(--panel); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); font-family: var(--f-display); font-weight: 900; font-size: 15px; }
+.party .step .bl::after { height: calc(76px + var(--up)); mask-size: 100% 100%; }
+.party .step .bl { bottom: calc(78px + var(--up)); transform-origin: 50% 250%; animation: bl-sway var(--sway) ease-in-out infinite alternate, bl-pop .45s cubic-bezier(.34,1.56,.64,1) var(--d) both; }
+@keyframes step-rise { 0% { translate: 0 0; scale: .3; opacity: 0; } 12% { translate: 0 -12px; scale: 1; opacity: 1; } 75% { opacity: 1; } 100% { translate: 0 calc(-1 * var(--rise)); opacity: 0; } }
+/* 全項目の到達。光の筋を背に文字を画面の中央へ出す */
+.party .grand { position: absolute; left: 50%; top: 42%; width: 0; height: 0; animation: grand-out .6s ease 5.4s forwards; }
+.party.front { z-index: 1001; }
+.party .grand.ray::before { content: ""; position: absolute; width: 150vmax; height: 150vmax; left: -75vmax; top: -75vmax; border-radius: 50%; background: repeating-conic-gradient(#ffde00 0 10deg, transparent 10deg 20deg); -webkit-mask: radial-gradient(#000, transparent 62%); mask: radial-gradient(#000, transparent 62%); opacity: .6; animation: grand-burst .7s cubic-bezier(.16,1,.3,1) both, grand-turn 24s linear infinite; }
+.party .grand .sign { position: absolute; translate: -50% -50%; width: max-content; max-width: 92vw; text-align: center; padding: 20px 38px; border: 4px solid var(--ink); border-radius: 16px; background: #ffde00; color: #1d1f24; box-shadow: 8px 8px 0 var(--ink); font-family: var(--f-display); font-weight: 900; font-size: clamp(24px, 5.2vw, 56px); line-height: 1.35; animation: grand-in .7s cubic-bezier(.3,1.7,.5,1) .12s both; }
+.party .grand small { display: block; font-size: .42em; }
+@keyframes grand-in { 0% { scale: 0; rotate: -12deg; } 100% { scale: 1; rotate: -2deg; } }
+@keyframes grand-burst { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes grand-turn { to { rotate: 360deg; } }
+@keyframes grand-out { to { opacity: 0; } }
+.topic.jump, .band-label.jump { animation: jump 1.2s ease 2; }
+.band { scroll-margin-top: 140px; }
+@keyframes jump { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 0 6px var(--wire); } }
+.seg button[aria-pressed="true"].c1 { background: var(--review); border-color: var(--review); color: #fff; }
+.seg button[aria-pressed="true"].c2 { background: var(--muted); border-color: var(--muted); color: #fff; }
+.seg button[aria-pressed="true"].c3 { background: var(--keep); border-color: var(--keep); color: #fff; }
+.hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+ul.hint { margin-top: 10px; padding-left: 1.2em; }
+ul.hint li + li { margin-top: 4px; }
+.result { position: fixed; z-index: 55; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto;
+  background: var(--panel); border: 2px solid var(--ink); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.result h2 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 20px; }
+.r-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.r-score { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; }
+.r-score b { font-family: var(--f-display); font-size: 34px; font-weight: 900; }
+.verdict { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #fff; }
+.verdict.ok { background: var(--keep); } .verdict.ng { background: var(--review); }
+.radar { flex: none; width: 100%; height: auto; max-width: 720px; align-self: center; }
+.radar .ring { fill: none; stroke: var(--rule); }
+.radar .pass { fill: none; stroke: var(--review); stroke-dasharray: 5 4; stroke-width: 1.5; }
+.radar .spoke { stroke: var(--rule); }
+.radar .area { fill: color-mix(in srgb, var(--keep) 28%, transparent); stroke: var(--keep); stroke-width: 2; }
+.radar .pt { fill: var(--keep); }
+.radar text { fill: var(--ink); font-size: 11px; }
+.radar text.ax { font-size: 14px; font-weight: 700; }
+.radar text.axv { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.radar .axv, .radar .axok { font-weight: 500; }
+.radar .axok { fill: var(--keep); font-weight: 700; }
+.radar text.goal { font-size: 11.5px; fill: var(--muted); }
+.radar text.tick { fill: var(--muted); font-size: 9.5px; }
+.r-list { margin: 0; padding-left: 1.2em; font-size: 13px; line-height: 1.7; }
+.r-list .zero { color: var(--drop); font-weight: 700; }
+.r-note { font-size: 12px; color: var(--muted); margin: 0; }
+.r-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.r-load { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.help .h-body.r-load { padding-top: 20px; gap: 10px; }
+dialog.ask { max-width: 420px; padding: 20px 24px; font-size: 14px; line-height: 1.8; }
+.r-load textarea { font-size: 12px; min-height: 180px; }
+.r-err { margin: 0; font-size: 12px; color: var(--drop); }
+.saves h3 { margin: 0 0 4px; font-size: 13px; }
+.saves ul { list-style: none; margin: 0; padding: 0; }
+.saves { width: 100%; }
+.saved { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--keep) 12%, var(--panel)); }
+.saved .ok { color: var(--keep); font-weight: 700; }
+.saved.in { animation: saved-in .4s ease-out; }
+@keyframes saved-in { from { opacity: 0; transform: translateY(-10px); } }
+#rSave { min-width: 10.5em; transition: background .2s, border-color .2s; }
+#rSave.done { background: var(--keep); border-color: var(--keep); color: #fff; }
+#rSave.pop { animation: save-pop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes save-pop { 0% { transform: scale(.92); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .saved.in, #rSave.pop { animation: none; } }
+.r-load h3 { margin: 0; font-size: 13px; }
+.saves li { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+.saves .sn { flex: 1 1 10em; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.saves .sn button { all: unset; cursor: pointer; }
+.saves .sn button::after { content: "✎"; margin-left: 6px; font-weight: 400; color: var(--muted); }
+.saves .sn button:hover { text-decoration: underline; }
+.saves .sn button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.saves .sn input { font: inherit; width: 100%; padding: 3px 8px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.saves .sm { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .row.one, .row.one.flip, .row.two, .row.two.rev { grid-template-columns: 1fr; gap: 10px; padding-inline: 0; padding-block: 14px; }
+  .row .topic, .row .grp, .row.two.rev .grp.a, .row.two.rev .topic.a, .row.two.rev .topic.b, .row.two.rev .grp.b, .row.one.flip .topic, .row.one.flip .grp { grid-column: 1; grid-row: auto; justify-self: stretch; }
+  .row.two .topic.a, .row.two.rev .topic.a { order: 1; } .row.two .grp.a { order: 2; } .row.two .topic.b { order: 3; } .row.two .grp.b { order: 4; }
+  .grp.c1, .grp.c2, .grp.c3, .grp.c4 { grid-template-columns: minmax(0, 1fr); }
+  .band.rt { flex-direction: row; text-align: left; }
+  .band { flex-wrap: wrap; }
+  .title-box { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="home" href="./">← トップ</a>
+    <h1>ソフトウェアアーキテクト<small>Phase 2 ロードマップ</small></h1>
+    <span class="tagbar" id="tagbar"></span>
+    <details class="more" id="more">
+      <summary class="btn" aria-label="その他の操作"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <div class="menu"><button class="mi" id="helpOpen" type="button">使い方</button><button class="mi" id="loadOpen" type="button">診断結果を復元</button><span id="sResetWrap"><button class="btn warn" id="sReset" type="button">診断をリセット</button></span></div>
+    </details>
+    <div class="gauge-line">
+      <div class="gauge-row" id="tally" aria-live="polite"></div>
+      <button class="btn" id="showResult" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9.5 6.9-3.6 11.1H6.1L2.5 8.9z"/><path d="M12 7l4.8 3.5-1.8 5.6H9l-1.8-5.6z" fill="currentColor" fill-opacity=".25"/></svg>レーダーチャートを見る</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="map" id="map">
+    <div class="head">
+      <div class="title-box">ソフトウェアアーキテクト</div>
+      <p class="lede">チームを技術力で牽引し、サブシステムの成功に責任を持つ。</p>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden aria-labelledby="pTitle" role="dialog">
+  <div class="p-head">
+    <div class="crumb" id="pCrumb"></div>
+    <button class="btn close x" id="pClose" type="button" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="pTitle"></h2>
+  </div>
+  <div class="p-body">
+    <div class="meta" id="pMeta"></div>
+    <ul class="desc" id="pDesc"></ul>
+    <div class="learn" id="pLearn" hidden><h3>学ぶ</h3><ul id="pLinks"></ul></div>
+    <div class="eval">
+      <h3>自己診断</h3>
+      <div class="seg" id="pSelf">
+        <button type="button" class="c3" data-c="3"><span>できる（確信）</span><kbd>1</kbd></button>
+        <button type="button" class="c2" data-c="2"><span>できる（推測）</span><kbd>2</kbd></button>
+        <button type="button" class="c1" data-c="1"><span>学習中</span><kbd>3</kbd></button>
+      </div>
+      <ul class="hint">
+        <li>できる（確信） 1点: 何をどう進めるか、だれに何を聞くかを自分で決め、必要な人を巻き込んでやり遂げた。経験がなくても、いまの案件に当てはめた進め方と判断の勘所を説明文を見ずに言えればよい</li>
+        <li>できる（推測） 0.5点: 任されれば進められる見込みはあるが、進め方に不安が残る</li>
+        <li>学習中 0点: いま身に付けている途中。手順を指示されればできる。指示されたとおりにやり終えたものも含む</li>
+      </ul>
+    </div>
+  </div>
+  <div class="p-foot">
+    <button class="btn" id="pPrev" type="button">← 前の項目</button>
+    <button class="btn" id="pNext" type="button">次の項目 →</button>
+  </div>
+</aside>
+<dialog class="help" id="help" aria-labelledby="hTitle"><div class="h-head"><h2 id="hTitle">使い方</h2><button class="btn x" type="button" id="helpClose" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="h-body"><ol><li>項目ごとに、次の3つの状態のどれかを付ける<ul><li>できる（確信）: 何をどう進めるか、だれに何を聞くかを自分で決め、必要な人を巻き込んでやり遂げた。経験がなくても、いまの案件に当てはめた進め方と判断の勘所を説明文を見ずに言えればよい</li><li>できる（推測）: 任されれば進められる見込みはあるが、進め方に不安が残る</li><li>学習中: いま身に付けている途中。手順を指示されればできる。指示されたとおりにやり終えたものも含む</li></ul></li><li>画面上部のゲージで達成度を、「レーダーチャートを見る」で5つの軸の偏りを確かめる</li></ol></div></dialog>
+<dialog class="help" id="loadDlg" aria-labelledby="lTitle"><div class="h-head"><h2 id="lTitle">診断結果を復元</h2><button class="btn x" type="button" id="loadClose" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="h-body r-load">
+    <div class="saves" id="rSaves" hidden><h3>保存した診断</h3><ul id="rSaveList"></ul></div>
+    <h3>コピーした診断結果</h3>
+    <textarea id="rText" aria-label="コピーした診断結果" placeholder="コピーした診断結果を貼り付ける"></textarea>
+    <p class="r-err" id="rErr" role="alert" hidden></p>
+    <button class="btn" id="rLoadRun" type="button">復元する</button>
+  </div>
+</dialog>
+<dialog class="help ask" id="askDlg" aria-labelledby="askText">
+  <p id="askText">復元すると、今の診断と置き換わります。今の診断は「復元前の診断」として保存するので、後から戻せます。</p>
+  <div class="r-acts"><button class="btn on" id="askYes" type="button">保存して復元する</button><button class="btn" id="askNo" type="button">やめる</button></div>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+<div class="scrim" id="rScrim" hidden></div>
+<section class="result" id="result" hidden role="dialog" aria-labelledby="rTitle">
+  <div class="r-head"><h2 id="rTitle">診断結果</h2><button class="btn x" id="rClose" type="button" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="r-score" id="rScore"></div>
+  <svg class="radar" id="radar" viewBox="0 0 720 520" role="img" aria-label="5軸ごとの達成度"></svg>
+  <p class="r-note" id="rNote"></p>
+  <div class="r-acts">
+    <button class="btn" id="rCopy" type="button">診断結果をコピー</button>
+    <button class="btn" id="rSave" type="button">診断結果を保存</button>
+  </div>
+  <div class="saves saved" id="rSaved" hidden><span class="ok" role="status"></span><span class="sn"></span><span role="group"></span></div>
+</section>
+
+<script>
+const DATA = [{"name": "土台", "topics": [{"name": "マインドセット", "nodes": [{"id": "p2-001", "name": "非機能への責任", "desc": ["機能を作って終わりにしない。性能・可用性・運用性・セキュリティを、設計・レビューの初期から持ち込む"], "links": [{"title": "非機能はなぜ必要なのか", "url": "https://future-architect.github.io/articles/20261030a/"}]}, {"id": "p2-002", "name": "技術的負債への感度", "desc": ["負債は見つけ次第、触る機会に少しずつ直す。来たときよりきれいにして帰るボーイスカウトの法則で、計画を待たずに日々の変更の中で返す", "直すかどうかは触る頻度で決める。ほとんど触らない箇所の負債は、無理に直さず放置するのも手", "日々の変更で返せない規模の負債は、困っていること、直す費用、放置したときの費用を添えてテーマとして起票し、顧客と合意してサブシステムの計画に組み込む", "AI は既存コードの書き方を手本に増殖させる。負債を放置したコードベースでは、負債が AI によって複製される"], "links": []}, {"id": "p2-003", "name": "不確実性への耐性", "desc": ["決まらないことを、だれかに決めてもらうのを待つ他責にしない。何が決まれば進めるか、だれにどの材料を渡せば決まるかを考え、自分から決まる状態を作りにいく", "要件や前提が固まらない中でも、仮説を立てて具体のタスクに噛み砕き、止まらず前進させる。仮置きした前提は明記し、決まったら直す範囲を示しておく"], "links": []}, {"id": "p2-004", "name": "領域の説明責任", "desc": ["実行の責任から説明の責任へ移る。担当するサブシステムや技術領域で起きたことを、原因が他チームや顧客側にあっても、自分の言葉で説明できる状態に保つ", "説明に要る情報は待たずに取りに行き、悪い知らせほど早く上げる。PM・顧客・対向チームとの認識のずれは、小さいうちに確かめて潰す。その事項をだれが決めるかを確かめ、合意は記録に残す", "説明の範囲は担当領域の UI/UX・フロントエンド・API・データ・インフラ・AI の全レイヤーに及ぶ。AI があれば未経験のレイヤーでも書けてしまうが、書かせて終わりにせず、原理を理解してレビューできる水準まで自分で学ぶ"], "links": []}, {"id": "p2-005", "name": "個人からチームへ", "desc": ["成果の単位を個人からチームへ移す。自分が書いた方が速い、を卒業し、メンバーの成長をチームの成長と捉える", "自分でやれば 90 点の仕事も、80 点でよしとして任せる。渡すときは、プロジェクトの何に効き本人の成長の何につながるかという意味と、完了の定義を添え、足りない分はレビューで補う"], "links": []}]}, {"name": "設計原則", "nodes": [{"id": "p2-006", "name": "単純さの維持", "desc": ["読む・保守するコストを増やさない。例えば KISS・YAGNI、驚き最小の原則。AI で書くコストが下がっても、読む・保守するコストは下がらない", "業務システムでの現れ方: 一つの案件でしか使わない汎用ワークフロー基盤、「将来の他社展開に備えた」設定化。レビューでは「その拡張点を使う 2 件目の要件が、いま確定しているか」で測る", "項目名、コード体系、画面の作法の「普通」は、顧客の既存システムと全社標準が決める。一般に正しい形より、保守を引き継ぐ組織が見慣れた形を優先し、外すときは理由を ADR に残す", "トレードオフ: 確定した要件と MUST の非機能要件は、YAGNI を理由に削らない。単純さは「作らない」理由であって、「決まったことを作らない」理由ではない"], "links": [{"title": "アーキテクチャ原則ガイドライン: アーキテクチャで個性を出そうとしない", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#アーキテクチャで個性を出そうとしない"}]}, {"id": "p2-007", "name": "変更の局所化", "desc": ["仕様が変わったとき、直す場所を1か所に絞る。例えば SoC・SRP などの関心の分離、高凝集・疎結合、DRY は、いずれもこのための原則。どの原則をどこまで守るかはプロジェクトの規約として明文化し、指示ファイルとレビュー観点に載せる", "業務システムでの現れ方: 同じ業務ルールが画面・バッチ・I/F に重複する、複数の機能が同じテーブルを直接更新する、区分値の分岐が各所に散る。レビューでは「この業務ルールが変わったら何か所直すか」で測る", "トレードオフ: 共通化しすぎると、変更理由の違うものが1か所に縛られる。見た目が同じでも、部門ごと・契約ごとに別々に変わる計算は、WET・AHA に従い共通化しない。共通化は、同じ理由で変わることが3件目で確かめられてから行う"], "links": [{"title": "アーキテクチャ原則ガイドライン: DRY（Don’t Repeat Yourself）", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#dry-don-t-repeat-yourself"}, {"title": "アーキテクチャ原則ガイドライン: ETC（Easier To Change）", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#etc-easier-to-change"}]}, {"id": "p2-008", "name": "堅牢性", "desc": ["異常は早く検知して止め、被害の範囲を絞る。例えば Fail Fast、最小権限、フェイルセーフ", "設定の欠落、想定外の区分値、件数の不一致のように前提が崩れた状態は、黙って既定値で進めずに止める。誤ったデータが後続システムへ流れる方が、止まるより高くつく", "トレードオフ: ポステルの法則のように受け取りに寛容な設計は連携を壊れにくくするが、異常を内側へ通す。他ベンダーから届くデータは、契約上の仕様があっても境界で検証し、寛容に受けるのは表記ゆれのような業務上無害な差に限る", "トレードオフ: 止めることは可用性を下げる。夜間バッチで1件の異常を見つけたとき、全体を止めるか、その1件を退避して続けるかは、業務影響と翌朝の再実行時間を踏まえて顧客と決める"], "links": []}, {"id": "p2-009", "name": "責務の境界", "desc": ["どこが何を保証するかを決め、重ねず漏らさない。例えば契約による設計、情報隠蔽、小さなインターフェースに深い機能を持たせる Deep Module", "入力チェックは API・ファイル取込・画面などの境界で一度行い、内側は前提を信頼する。不変条件は DB の制約で守る。AI は各層に同じ検証を重ねて書きやすいので、どこで何を保証するかを規約にする", "トレードオフ: DIP や自前のラッパーなどの抽象の層は差し替えに強い分、層の数だけ読むコストが増える。抽象を置くのは、他ベンダーの対向システム、更改予定の外部サービス、AI モデル・プロバイダーのように差し替えが現実に起きる境界に絞り、同じチームが持つ内側には置かない"], "links": []}, {"id": "p2-010", "name": "予測可能性", "desc": ["何度実行しても、どの順で届いても、同じ結果になるようにする。例えば SSoT、冪等性、イミュータビリティ、参照透過性", "SSoT はデータ項目・業務ルール・コード値の単位で決める。顧客マスタのように既存システムに正がある項目を自システムで更新させず、複製は正からの同期として扱う", "API のリトライ、バッチの再実行、メッセージの再配信、AI エージェントのツール呼び出しのように再実行され得る更新は冪等にする。確定した伝票・明細は上書きせず、訂正は取消と再登録の赤黒で表す", "トレードオフ: 正を1か所に絞るほど、参照のたびに問い合わせが要る。性能のために複製・非正規化するなら、どちらが正か、どの遅れまで許すかを決めてから行う"], "links": []}]}, {"name": "アプリケーションアーキテクチャ", "nodes": [{"id": "p2-011", "name": "設定と規約", "desc": ["変わり得る値や振る舞いを、コード・設定・マスタのどこに持たせるかを決める", "フレームワークの規約には乗る。共通部品は、設定なしで安全に動き、外したいときだけ上書きできる形にする", "税率・締め日・上限額・区分値のように制度や運用で変わる値は、コードではなくマスタ・設定に出す。一方、何でも設定にすると、組み合わせのテストと顧客への説明ができなくなる。設定にするのは、変更する人と手続きが決まっている値に限る"], "links": [{"title": "アーキテクチャ原則ガイドライン: 設定と規約", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#設定と規約"}]}, {"id": "p2-012", "name": "業務ロジックの書き方", "desc": ["アプリ層の業務ロジックをどんな形のコードに組むかを決める。候補は、例えばトランザクションスクリプト、Active Record、テーブルモジュール、ドメインモデル。既定はトランザクションスクリプトで、1 ユースケースを 1 つの処理として上から読める形にし、SQL を見える形で書く。業務システムの処理の大半は「入力チェック → 参照 → 計算 → 更新」で、この形だと調査と改修が速い", "ドメインモデルを選ぶのは、料金計算、引当、与信のように、同じ計算・判定ルールが多数のユースケースから使われ、かつルール自体が頻繁に変わる領域に限る。その場合も領域を区切り、全体へ広げない", "AI は依頼しなくてもクラス階層やリポジトリ層を足す。決めた型と層の数を指示書とアーキテクチャテストで固定する"], "links": [{"title": "ドメイン駆動設計の源流のPofEAAを読んでみる", "url": "https://future-architect.github.io/articles/20220610a/"}]}, {"id": "p2-013", "name": "レイヤー構成", "desc": ["アプリケーションをどんな層に分け、どの層がどの層に依存してよいかを決める。答えの候補は、例えばレイヤード、MVC、クリーンアーキテクチャ、ヘキサゴナル", "目的は依存関係の統制。層をまたぐ依存と逆流を防ぎ、変更の影響範囲を読めるようにする。違反はアーキテクチャテストで機械的に検出する", "形から入らない。MVC 程度の構造で始め、依存の逆流や外部の差し替えといった課題を一つずつ解いた結果として、クリーンアーキテクチャに近い形になるのが望ましい。名前のついた構成を目標に層を足さない"], "links": []}, {"id": "p2-014", "name": "モジュール分割", "desc": ["サブシステムを、どこで分けたモジュールの集まりにするかを決める。答えの候補は、例えば境界づけられたコンテキスト、機能別、データのオーナー別", "同じ言葉が部門によって別の単位・別の時点を指す箇所が境界になる。「顧客」が営業では商談先、経理では請求先、物流では納入先を指す。一つのテーブル・一つの定義へ無理に統合せず、文脈ごとに分けて対応づける", "境界の候補は、業務の締めの単位とデータのオーナーから拾う。組織図どおりに切ると、組織改編のたびに崩れる", "モジュールごとに更新してよいテーブルを決め、他モジュールのテーブルを直接更新しない。この規律があれば後から分割でき、マイクロサービスやデータ基盤の権限、AI エージェントの参照範囲の境界にもそのまま使える"], "links": []}, {"id": "p2-109", "name": "非機能の割り付け", "desc": ["要件定義で合意した非機能要件を、サブシステムの処理ごとの目標値に割り付けてから設計に入る。例えば照会の応答 1 秒なら画面・API・DB・対向呼び出しの持ち時間に分け、バッチの門限はジョブネットの各ジョブの所要時間に、稼働率は構成要素ごとの冗長化と計画停止の枠に分ける。割り付けた値を設計レビューと非機能テストの合否基準にする", "割り付けて満たせないと分かった要件は、方式で無理に吸収せず、根拠の数値と代わりの案を添えて要件を決めた側へ戻す。例えば対向の応答が遅く持ち時間が残らない、データ量の見込みでは門限に収まらない場合である。黙って作り込まず、黙って下げない", "数値が決まっていない項目は、現行の実績値か同種システムの値で仮置きし、仮置きであることを記録して合意を取りに行く"], "links": []}]}]}, {"name": "方式設計", "topics": [{"name": "Web API", "nodes": [{"id": "p2-019", "name": "方式選定", "desc": ["画面向け API とシステム間連携は、REST と OpenAPI を既定とする。相手を選ばず、顧客・他ベンダーと仕様書で合意しやすい。GraphQL は画面ごとに取得項目が大きく異なりフロントエンド主導で変えたい場合、gRPC は自チーム内のサービス間で性能と型が要る場合に検討する", "対向が他社の場合は、相手が扱える方式が上限になる。既存システムや他社の対向が「すべて POST・常に 200 で業務エラーはボディのコード」の流儀なら、新規の API へは持ち込まず、境界で変換する", "顧客のプロキシや WAF が PUT / PATCH / DELETE、大きなヘッダー・ボディを通さないことがある。使うメソッドとサイズ上限は、顧客のネットワーク経路で早期に疎通させて確かめる"], "links": [{"title": "Web API設計ガイドライン: アーキテクチャ選定フロー", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#アーキテクチャ選定フロー"}, {"title": "Web API設計ガイドライン: 全てPOSTメソッドに統一する設計判断", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#全てpostメソッドに統一する設計判断"}]}, {"id": "p2-018", "name": "仕様の正", "desc": ["OpenAPI 等で API を先に定義し、コード生成・ドキュメント・モックサーバーを一つの定義から出す。スキーマは人にも AI にも曖昧さのない仕様になる", "他社が対向の場合、I/F 仕様書は Excel などの顧客様式の文書での提出を求められる。OpenAPI を正とし、文書は生成する。相手がコード生成を使わない前提で、項目定義・サンプル電文・エラー時の振る舞いが文書だけで伝わるようにする"], "links": [{"title": "OpenAPI Specification 規約", "url": "https://future-architect.github.io/coding-standards/documents/forOpenAPISpecification/"}]}, {"id": "p2-015", "name": "リソース設計", "desc": ["サービスとして何を提供すべきかから API の形を決める。RDB のテーブル構造をそのまま写した CRUD API にしない", "だれのための API かを決めてから形を決める。利用者が単一の UI なら UI に寄せ、他システムや AI エージェントも呼ぶなら中立に設計する", "一覧はページネーションをオフセット方式かカーソル方式かで決め、件数の上限を定める"], "links": []}, {"id": "p2-016", "name": "エラー設計", "desc": ["エラーを、利用者が直せる入力誤り・業務ルール違反、時間を置けば直る競合・一時的な障害、開発・運用が対応する不具合・設定に分け、ステータスコードと業務エラーコードの体系をサブシステムで統一する。形式は RFC 9457 の Problem Details に寄せる。4xx と 5xx を取り違えると、監視の通知と、対向との障害切り分けの両方が狂う", "他システムが呼ぶ更新系 API では、再送してよい条件を I/F 仕様に書く。再送されうる更新は PUT か冪等キー付きの POST にし、二重に届いても結果が変わらないようにする", "更新競合はバージョン番号と 409 Conflict による楽観ロックで検知する。レート制限は I/F 仕様の上限値として合意し、超過時に 429 と再試行までの時間を返すと決める"], "links": [{"title": "Web API設計ガイドライン: エラーについて", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#エラーについて"}, {"title": "RFC 7807 から RFC 9457 で Web API のエラー表現で変わったこと", "url": "https://future-architect.github.io/articles/20260611a/"}]}, {"id": "p2-017", "name": "ファイルアップロード", "desc": ["小さいファイルは Base64 で JSON に埋め、大きいファイルは署名付き URL でストレージと直接やり取りさせ、メタデータは別 API で登録する。署名付き URL は、漏れればだれでもアクセスできる前提で有効期限を短くする", "顧客の社内網からは、プロキシやファイアウォールの許可先にストレージのドメインが入っていないと、署名付き URL に届かない。経路を確かめたうえで、許可申請か API 経由の中継かを選ぶ", "受け取ったファイルはウイルスチェックを通してから利用可能にする。拡張子・サイズ・件数の上限を仕様として決める"], "links": [{"title": "Web API設計ガイドライン: ファイル連携", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#ファイル連携"}, {"title": "署名付きURLを利用したファイルアップロードWeb API設計の勘所", "url": "https://future-architect.github.io/articles/20240705a/"}]}, {"id": "p2-020", "name": "ライフサイクル管理", "desc": ["公開から廃止までの、バージョンの出し方と後方互換性のポリシーを決める。まず項目や任意パラメータの追加のように互換性を壊さない変更で済ませ、バージョンを増やさない。壊す変更が必要なときだけ新バージョンを出す。利用者が自チームのフロントエンドだけなら同時リリースでバージョンレスにできる", "項目の削除・改名、型や桁の変更、任意から必須への変更、区分値の追加のように何が互換を壊すかを、API・I/F ファイル・メッセージで共通の基準にする。区分値の追加は、受信側の分岐に想定外の値として届く", "他システム・他社が利用者の場合、相手の改修は予算と年度計画に乗るため、旧バージョンとの並行提供は年単位になりうる。廃止の予告期間と通知方法を I/F 仕様として合意する"], "links": [{"title": "Web API設計ガイドライン: APIバージョニング", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#apiバージョニング"}]}]}, {"name": "システムI/F", "nodes": [{"id": "p2-025", "name": "連携方式", "desc": ["ファイル連携、Web API、メッセージング、CDC、DB リンクといった方式は、データ鮮度の要件と、結合の強さ・障害波及の性質で比べる。機密情報は、連携しない・マスキングするを先に検討する", "方式は対向の制約で決まることが多い。対向が出せる形式と時刻、対向側の改修費用と時期、顧客のファイル転送基盤・連携基盤の利用ルールを先に確認する。理想の方式との差は自システム側の取込で吸収し、SOAP や固定長ファイルといった既存側の方式にはこちらが合わせる", "全銀フォーマットや EDI などの業界標準の手順・フォーマットや、パッケージ・SaaS の標準 I/F があれば、それを既定にする。足りない項目は業務と確かめ、標準側の改定に追随する費用を保守の範囲に入れる", "既存システムのコード体系・区分値・桁・文字コードは、境界に置く腐敗防止層で吸収し、新システムのデータモデルに持ち込まない。変換表のオーナーと変更手続きを決める"], "links": [{"title": "I/F設計ガイドライン: 統合パターン", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#integration-patterns"}, {"title": "アーキテクチャ原則ガイドライン: 連携パターンを知る（Enterprise Integration Patterns）", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#連携パターンを知る-enterprise-integration-patterns"}]}, {"id": "p2-026", "name": "責任分界点", "desc": ["取りに来る Pull か届ける Push か、どちらが担うかを、システムの重要度・変更頻度・運用体制から決める。依存の向きは変更影響の向きになる", "欠損の検知、再送の実施、リトライの主導権をどちらが持つか、連携用ストレージを配信側・集信側・ハブのどれが持つかを決める。社内連携と他社連携では取れる構図が違う", "名称、方向、方式、頻度、対向の担当、仕様の合意状況を並べた I/F の一覧を持ち、合意後の変更は双方の変更管理に載せる"], "links": [{"title": "I/F設計ガイドライン: オブジェクトストレージの所有", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#object-storage-ownership"}, {"title": "I/F設計ガイドライン: 監視", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#監視"}]}, {"id": "p2-021", "name": "ファイル定義", "desc": ["文字コードと BOM の有無、改行、区切り、ヘッダー・トレーラ、NULL 表現、ソート順を項目定義書に書き、対向と合意する。障害調査のため、主キー・更新日時・更新番号を項目に含める", "既存システムとの連携では、Shift_JIS・EBCDIC、外字、全角・半角、固定長の桁あふれ、ゼロ埋め・符号付き数値の表現を確認する。外字、機種依存文字、人名の異体字のような変換できない文字の扱いは技術では決まらないため、業務と合意する", "定義書だけで合意せず、対向から実データのサンプルを早期にもらって取り込む。定義書と実データの食い違いは、接続試験より前に見つける", "顧客のファイル転送基盤・回線には、1 ファイルのサイズ上限、転送できる時間帯、帯域の制限がある。分割の単位と再送の単位を対向と決め、所要時間は本番の経路で実測する"], "links": [{"title": "I/F設計ガイドライン: 連携ファイル仕様", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#連携ファイル仕様"}]}, {"id": "p2-022", "name": "取込パイプライン", "desc": ["ファイル → ステージングの Raw → 本テーブルと段階を分ける。Raw は受領データをそのまま保持し、形式チェックとマスタ存在チェックを通したものだけを反映する", "二重配信を前提に、MERGE や処理済みステータスで冪等にする。ファイルの処理順序と、エラー時に止めるか飛ばすかを業務と合意する"], "links": []}, {"id": "p2-023", "name": "全件 vs 差分", "desc": ["全件連携はリフレッシュにより不整合が自動解消される堅牢さ、差分連携は転送量・処理時間の軽さを取る", "差分連携を選ぶなら、定期的なチェックサム比較や差異検出時の全件比較といった整合性チェックと、削除区分つきのレコードや取消データといった削除・訂正の伝え方を対向と決める。伝える手段がないと、配信側で消えたデータが受信側に残り続ける"], "links": [{"title": "I/F設計ガイドライン: 差分連携", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#差分連携"}]}, {"id": "p2-024", "name": "運用設計", "desc": ["受信・配信状況のステータス管理テーブルを設け、どのファイルがどこまで処理されたかを追跡可能にする", "受け渡しの完了を判定できるようにする: 配信側は一時名で書いて改名するか完了通知ファイルを置き、集信側はそれを確かめてから取り込む。トレーラの件数・合計金額が実データと合わないファイルは一件も反映せず、対向へ連絡する", "締め時刻までに届かないことを検知する。0 件でも空ファイルを配信するかを対向と決め、「データなし」と「未着」を区別できるようにする", "再送・誤送信への備え: 配信ファイルの保持期限と、補正データの再送や取消のマイナス伝票といった取込後に誤りが発覚した際の補正方法を運用として設計する"], "links": [{"title": "I/F設計ガイドライン: ファイル集信の完了を示す操作", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#ファイル集信の完了を示す操作"}, {"title": "I/F設計ガイドライン: 運用", "url": "https://future-architect.github.io/arch-guidelines/documents/forIF/if_guidelines.html#運用"}]}]}, {"name": "バッチ", "nodes": [{"id": "p2-033", "name": "オンライン vs バッチ", "desc": ["業務が結果をいつ必要とするかで決める。締め・集計・大量の一括更新・対向への定時連携はバッチ、利用者が結果を待つ処理はオンライン。「夜間バッチで翌朝反映」を現行踏襲で決めず、即時性が要る業務だけをオンラインやサイクルバッチへ切り出す", "夜間バッチの時間枠は、オンライン停止時間、対向の門限、バックアップの時間帯で決まる。オンライン時間の延長や 24 時間化の要望はこの枠を削るため、オンライン中に動かせるバッチかを方式として決める"], "links": []}, {"id": "p2-027", "name": "業務日付", "desc": ["システムの「今日」をサーバー時刻から取らず、業務日付としてデータで管理する。リカバリ・リランで過去日付のまま動かせる", "業務日付の切り替えは、オンラインとバッチ、機能グループごとに分けて行えるようにする"], "links": [{"title": "バッチ設計ガイドライン: 日替わり", "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html#日替わり"}]}, {"id": "p2-028", "name": "性能設計", "desc": ["大量データの投入では、データストアの性能を引き出す手段を検討する。例えば、データストア専用のバルクロード、インデックスや制約を外して投入し後で作り直す、ログを取らない投入、パーティションの入れ替え", "採用の是非は、得られる速度と失うものを比べて決める。失うものは、投入中のオンラインの参照・更新、途中で落ちたときの戻し方、外した制約で通る不正データ、バックアップやレプリカへの反映。所要時間は、インデックスの再作成と統計情報の更新まで含め、データ量の伸びを見込んで見積もる", "並列化はジョブ単位から行う。長時間処理は進捗をログに出し、外から残り時間を把握できるようにする"], "links": []}, {"id": "p2-029", "name": "ジョブスケジューラ", "desc": ["ジョブ間の依存・スケジュール・リトライは、アプリではなくジョブ管理の仕組みに寄せる。顧客に全社標準のジョブ管理製品と運用部門の監視体制がある場合は、まずそれに乗る前提で検討する", "別のエンジンを持ち込むなら、起動・監視・再実行をだれがどの画面で行うかを運用部門と合意する。標準のジョブ管理から起動だけ受け、内部の依存制御は自前のエンジンで行う分担もある"], "links": [{"title": "バッチ設計ガイドライン: ワークフローエンジン導入パターン", "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html#workflow-engine-adoption-patterns"}]}, {"id": "p2-030", "name": "ジョブネット設計", "desc": ["先行後続は、ジョブ単位ではなくデータ単位の依存から導く: どのテーブル・ファイルを、どの処理が読み、どの処理が書くか。対向との授受ファイルと、オンラインが更新するテーブルも同じ図に載せ、同じテーブルを複数のジョブが更新していないかを確かめる。ジョブ定義・SQL から生成できる部分は生成する", "実行時間帯は締め時刻から逆算し、タイムチャートで余裕と影響範囲を見えるようにする。障害対応できる体制がある時間帯に起動する。月次処理は週次で空振り実行して事前に確かめる", "実行時間の実績を監視して門限超過の予兆を捉える。異常終了だけでなく「起動しなかった」「いつまでも終わらない」も検知対象にする"], "links": []}, {"id": "p2-031", "name": "排他制御", "desc": ["バッチが更新する範囲をオンラインからどう守るかを、方式として決める: 締めフラグや業務日付で対象業務の入力の受付を止める、オンラインと競合しないよう小さな単位でコミットする、作業用テーブルで作って最後に切り替える。「夜間はオンラインが止まっている」前提は、稼働時間の延長で崩れる", "締め後に届いた入力・訂正を、翌日扱いにするか締めを解除して再実行するかを業務と決める", "利用者が画面から起動する随時バッチは、二重起動の防止、実行状況の照会、夜間ジョブとの競合を設計する"], "links": [{"title": "バッチ設計ガイドライン: オンラインとの排他制御", "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html#オンラインとの排他制御"}]}, {"id": "p2-032", "name": "リカバリ設計", "desc": ["ジョブごとに再実行の型を決めて一覧にする: 洗い替えや MERGE でそのまま最初から流せる / 処理済みを飛ばして途中から再開する / 再実行の前にデータの補正が要る。3 つめを減らすのが設計の仕事", "夜間に再実行するのは顧客の運用部門であることが多い。再実行してよい条件、回数、だめならだれへ連絡するかを書き、判断なしに実行できる手順にしてエラーアクションリストへ載せる。開発者が調べないと再実行できないジョブは、門限に間に合わない", "対向へ送信済みのファイル・メッセージがあるジョブは、再実行で二重送信になる。再送してよいか、取消をどう伝えるかを I/F 仕様で決めておく"], "links": [{"title": "バッチ設計ガイドライン: 冪等性", "url": "https://future-architect.github.io/arch-guidelines/documents/forBatch/batch_guidelines.html#冪等性"}]}]}, {"name": "非同期", "nodes": [{"id": "p2-038", "name": "同期 vs 非同期", "desc": ["基本は同期で設計する。非同期はエラー処理・順序・整合性・観測の全てが難しくなるため、負荷平準化、長時間処理の切り離し、対向の可用性への非依存といった必要性が明確な場面に限って採用する。非同期から非同期への連鎖は、処理を追えなくなるため避ける", "非同期にすると結果整合になる。整合するまでの遅延を業務が許容できるかを確かめる"], "links": [{"title": "非同期設計ガイドライン: 非同期化の判断基準", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#非同期化の判断基準"}, {"title": "非同期設計ガイドライン: 非同期から非同期の呼び出し", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#非同期から非同期の呼び出し"}]}, {"id": "p2-034", "name": "メッセージ設計", "desc": ["既定は 1 対 1 のキュー。Pub/Sub は、同じ出来事を受け取る相手が複数あり、今後も増える見込みがある場合に選ぶ。購読者が 1 つしかない Pub/Sub は、追跡の手間だけが増える", "メッセージは受注確定や出荷完了のような業務の出来事の単位で切り、テーブルの更新 1 件ごとに流さない。本体にキーだけ載せて受信側が取りに行くか、必要な項目を載せるかは、受信側が発行元へ問い合わせずに処理できるかで決める", "顧客に全社のメッセージング基盤・連携基盤がある場合はそこへ乗る前提で検討し、キューの申請手続き、滞留時の再投入をだれが行うかを運用部門と決める"], "links": []}, {"id": "p2-035", "name": "ステータス管理", "desc": ["非同期では呼び出し元が「どこまで進んだか」を知る手段がなくなる。受付 ID を発行し、受付・処理中・完了・失敗の状態をデータとして管理して照会できるようにする。失敗をポーリング、コールバック、通知のどれで呼び出し元へ伝えるかまで決める", "DB 更新とメッセージ送信は原子にならない。送信漏れは、ステータス管理テーブルで検知するか、トランザクションアウトボックスで防ぐ"], "links": [{"title": "非同期設計ガイドライン: 非同期処理ステータス設計", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#非同期処理ステータス設計"}, {"title": "非同期設計ガイドライン: メッセージ送信の信頼性", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#メッセージ送信の信頼性"}]}, {"id": "p2-036", "name": "重複と失敗の扱い", "desc": ["At Least Once 配信を前提に、ペイロードに一意な処理 ID を持たせ、処理済み判定で二重実行を防ぐ。可視性タイムアウトが処理時間より短いと処理中に二重配信され、長すぎると障害時の再処理が遅れる", "復旧可能なエラーはバックオフ付きで再試行し、復旧不可能なエラーは再試行せずデッドレターキューへ送る。デッドレターキューに落ちた後の原因調査と再投入の手順を決める", "キューの滞留数、最古メッセージの滞留時間、デッドレターキューの件数を監視する。保持期限切れでメッセージが消える前に気づけるようにする"], "links": [{"title": "非同期設計ガイドライン: 重複排除と冪等性", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#重複排除と冪等性"}, {"title": "非同期設計ガイドライン: DLQ", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#dlq"}]}, {"id": "p2-037", "name": "順序保証", "desc": ["順序が要るかは業務で決める。多くは同じ伝票・同じ顧客の中での順序で足りる。広げるほど並列度が落ちるため、保証する単位を業務キーに絞る。更新番号を載せて受信側で古いものを捨てる方式も比べる", "エラーになったメッセージを後続が追い抜いてよいか、止めるかを業務と合意する"], "links": [{"title": "非同期設計ガイドライン: 順序保証", "url": "https://future-architect.github.io/arch-guidelines/documents/forAsync/async_guidelines.html#順序保証"}]}]}, {"name": "データモデル", "nodes": [{"id": "p2-039", "name": "エンティティと関係", "desc": ["主要エンティティと関係を表す概念データモデルと ERD を、レビューできる成果物として書く。業務データは RDB を既定とし、別のデータストアは RDB で満たせない要件があるときに限って足す", "主要な参照・更新のユースケースを ERD に当て、「この構造で満たせるか」を確かめる", "顧客に命名規約、ドメイン定義、全社共通コード、DBA による設計審査といった全社のデータ標準がある場合は、それを出発点にする"], "links": []}, {"id": "p2-040", "name": "キーとコード体系", "desc": ["社員番号、商品コード、組織コードのような業務コードは再採番・統廃合で変わる前提で、主キーはシステム採番とし、業務コードは一意制約つきの属性として持つ。対向システムのコードや、自システムと食い違う全社共通コードは対応表で持ち、自システムの主キーにしない", "区分値・コード値はコード定義として一元管理し、画面・帳票・I/F で同じ定義を使う。現行システムの区分値をそのまま引き継ぐかは、移行と対向連携の変換コストを見て決める"], "links": [{"title": "PostgreSQL設計ガイドライン: ナチュラルキー / サロゲートキー", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#ナチュラルキー-サロゲートキー"}, {"title": "PostgreSQL設計ガイドライン: 区分値", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#区分値"}]}, {"id": "p2-041", "name": "制約", "desc": ["PK・UK・FK・CHECK・NOT NULL を設計として定義する。画面・バッチ・I/F・データ補正のどの経路から更新されても効くのは、DB の制約だけ", "外部キー制約は論理設計では必ず定義し、実テーブルに適用するかはデータ品質と運用・移行・テストの負担のトレードオフで判断する"], "links": [{"title": "PostgreSQL設計ガイドライン: 制約", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#制約"}]}, {"id": "p2-042", "name": "履歴と変更追跡", "desc": ["全テーブルに共通項目を置く: 登録・更新の日時、更新した利用者、画面・バッチ・I/F・データ補正・AI エージェントのどれで更新したかを識別できる機能 ID、楽観ロック用のバージョン番号。値は共通部品で設定する。「いつ、だれが、どの処理で変えたか」が障害調査と監査の前提になる", "適用期間は開始日・終了日で持ち、期間の重複を排他制約で防ぐ。取引時点のマスタ値は、現在値と区別してトランザクション側に写して持つ", "論理削除は安易に使わない。一意制約と外部キーが効かなくなり、全クエリに削除フラグの条件が要る。付け忘れると消えたはずのデータが見え、AI が書くクエリでは特に漏れやすい。退職日のように業務の意味を持つ項目で表すか、物理削除とアーカイブで済ませる", "退職者・廃止部署・廃番商品のように無効になったマスタの扱い: 新規の選択肢からは外しつつ、過去データからの参照は壊さない。「選べる」と「表示できる」を分けて設計する"], "links": [{"title": "PostgreSQL設計ガイドライン: 適用期間付きデータ", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#適用期間付きデータ"}, {"title": "PostgreSQL設計ガイドライン: 論理削除", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#論理削除"}]}]}, {"name": "DB", "nodes": [{"id": "p2-043", "name": "クエリチューニング", "desc": ["検索パターンからインデックスを設計し、実行計画を読んでボトルネックを特定する。遅いクエリを観測する仕組みを先に整える", "実行計画はデータ量と分布で変わる。開発環境の少量データで速くても本番で遅くなるため、本番相当の件数・偏りのデータで確かめる。本番の実行計画・統計情報の取得は顧客の運用部門・DBA 経由になることが多く、取得の手順を稼働前に決める", "キャッシュで速くするのは、クエリとインデックスで解けないと確かめてからにする。AI は性能改善でキャッシュを安易に提案しがちである。採るなら、マスタや権限の更新がいつ反映されるか、複数台のサーバー間で内容がずれないかを決め、無効化の契機を設計する"], "links": []}, {"id": "p2-044", "name": "保存期間と改廃", "desc": ["保存期間は、法定の保存年数と顧客の規程からテーブルごとに決め、業務部門の承認を取る。期限を過ぎたデータを削除するか照会用のアーカイブへ移すかも決める", "パーティションの切り離し・削除で改廃を速くし、検索のスキャン量も抑える。DELETE で改廃する場合は、夜間の時間枠に収まるかを本番相当の件数で確かめる"], "links": [{"title": "PostgreSQL設計ガイドライン: 改廃", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#改廃"}]}, {"id": "p2-045", "name": "スキーママイグレーション", "desc": ["スキーマ変更ごとのロック影響を理解し、無停止でやれる変更とメンテナンスウィンドウが要る変更を区別する。アプリと DB は同時には切り替わらない前提で、列の追加のように旧版のアプリが動き続ける変更を先に入れ、削除・改名は後のリリースに分ける", "スキーマの版は、例えば Flyway、Liquibase、sqldef、Atlas のようなマイグレーションツールで管理し、どの環境にどの版が当たっているかを追えるようにする。本番 DB の変更は、顧客の DBA・運用部門の作業になることが多い。ツールで自動適用できるか、DDL と手順書を渡すかを立ち上げ時に確かめる。後者でも、適用する DDL はツールが出力したものと同一にし、適用済みの版を照合できるようにする", "データパッチによる本番データの補正も同じ経路に載せる: 補正 SQL のレビュー、対象件数の事前確認、補正前の値の退避、顧客の承認"], "links": [{"title": "PostgreSQL設計ガイドライン: スキーママイグレーション", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#スキーママイグレーション"}]}, {"id": "p2-110", "name": "データ移行", "desc": ["担当するサブシステムのデータを、新しいデータモデルへ変換して投入する仕組みを作る。現行データは定義どおりに入っていない前提で、設計より前に実データを調べ、コード値外・必須項目の欠損・重複・桁あふれ・外字の件数を変換仕様に反映する。変換できない行を落とすか、初期値で補うか、業務部門に直してもらうかを決められるよう、エラーの一覧を出す", "移行処理は何度でもやり直せる作りにする。リハーサルのたびに消して入れ直せること、途中で止まっても再開できること、本番相当の件数で所要時間を実測して切替の時間枠に収まるかを示すことを求める。投入の速め方はバッチの性能設計と同じ考え方で選ぶ", "結果の確かめ方を移行処理と一緒に作る。件数・金額の合計とキー単位の突合を自動で出し、差異を説明できる形で業務部門に渡す"], "links": []}]}, {"name": "UI/UX", "nodes": [{"id": "p2-046", "name": "部品の共通化", "desc": ["一から作らず既製のコンポーネントライブラリを土台にし、色・余白・タイポグラフィのデザイントークンと部品をチームで共有する。画面で直値を書かず、デザイナー・開発者・AI が同じ部品で画面を組み立てる", "共通部品と画面固有のコンポーネントの境界を決める。共通部品の変更は全画面の再確認になる", "Figma 等のデザインデータを画面の見た目の正とする場合、納品物の画面設計書へ出力する範囲を決め、ライセンスと所有者の移管を含め、契約終了後に顧客・保守組織が開けるかを確かめる"], "links": []}, {"id": "p2-047", "name": "アクセシビリティ", "desc": ["a11y の水準を要件として確かめ、設計・レビューの観点に織り込む。公共・大企業の案件では JIS X 8341-3 等への準拠が要件になることがある", "キーボード操作と読み上げへの対応は共通部品で担保し、画面ごとの実装に任せない。正しいタグを選べば、多くは追加実装なしで成立する"], "links": []}, {"id": "p2-048", "name": "一括入出力", "desc": ["Excel・CSV の出力と一括取込は、利用者が手元で加工する前提の機能として設計する", "取込はエラー行の示し方、全件取消か部分反映か、件数の上限を決める。大量出力は非同期にして完了を通知する。文字コード・先頭ゼロの欠落など Excel で開いたときの事故を想定する"], "links": []}, {"id": "p2-049", "name": "業務画面の型", "desc": ["一覧・検索・明細入力・承認・AI の下書きの確認といった業務 UI の型をサブシステムで決め、画面ごとに作り方を変えない。入力チェックを入力時と送信時のどちらで行うかと、エラーの表示位置も型としてそろえる。メッセージは画面ごとに書かず、コード付きの一覧で管理して同じ事象を同じ言い方で示し、画面の表記は用語集の業務用語にそろえる。AI に画面を作らせると、文言は特にぶれやすい", "業務システムの利用者は同じ操作を一日に何百回も繰り返し、現行システムの操作に習熟している。見た目の新しさより、キーボードだけで完結する操作、タブ順、初期値といった入力効率を優先し、現行と比べて手数が増える箇所を拾う。顧客に全社のデザインガイドラインや利用者が併用する既存システムがあれば、用語・ボタン配置・操作の作法をそちらに合わせる", "更新の事故を型で防ぐ: 更新系の操作の確認、二重送信の防止、複数タブでの同一データの編集、ブラウザの戻る操作、別の利用者が先に更新していた場合の見せ方", "AI の出力を出す型では、AI が作った下書きであることと根拠を示し、利用者が直してから確定する動線にする。採用・修正・却下を記録して評価データと監査の材料にし、確認を省いて一括で確定できる操作は作らない"], "links": []}, {"id": "p2-050", "name": "画面の合意", "desc": ["動くモックで顧客と合意し、紙の画面設計書より早く認識のずれを見つける。見た目が完成していても裏側は未実装であることを明示する", "合意した内容は項目、操作、遷移、受入基準として仕様に書き戻して承認を取り、動く画面そのものを合意の証跡にしない。見せると増える要望は採否を決めて記録し、「見せてもらったのに入っていない」にしない", "要望どおりに作ると工数、操作性、保守を損なう箇所は、業務の目的を聞き直し、共通部品や画面の型に沿った代わりの案で合意する。要望をそのまま受けて作り込まない"], "links": []}]}, {"name": "フロントエンド", "nodes": [{"id": "p2-051", "name": "状態の置き場所", "desc": ["状態は、サーバーから取得したデータと画面内の状態を分け、寿命と共有の要否で URL、ブラウザのストレージ、メモリのどこに置くかを決める", "承認依頼の通知メールや問い合わせ対応で、明細画面の URL を貼って渡す使い方が多い。明細・検索結果は URL で直接開けるようにし、未ログイン時は認証後に元の URL へ戻す", "URL は顧客のプロキシとアクセスログ、ブラウザの履歴に残る。氏名や口座番号のように個人を特定できる値や認証情報・セッション ID は載せず、システム採番の ID を使う"], "links": []}, {"id": "p2-052", "name": "表示性能", "desc": ["顧客の標準端末と回線で測ってから改善する。VDI、低スペックの貸与端末、拠点の細い回線、プロキシ経由では、開発者の端末と体感が大きく違う", "大量行の一覧は、仮想スクロールかサーバー側ページングかを設計段階で選ぶ"], "links": []}, {"id": "p2-053", "name": "レンダリング方式", "desc": ["ログイン後に使う業務画面は検索エンジン対策が不要で、SPA を静的配信し API を呼ぶ構成で足りることが多い。SSR はサーバーの運用・監視・スケールの対象を増やすため、初期表示の要件や公開ページがある場合に限って検討する", "社内利用の業務画面は、閉域・社内網からの到達経路が先に決まる。CDN が顧客のプロキシの許可先に入るかを確かめてから配信方式を選ぶ。リリース後に古い画面を開いたままの利用者に、再読込を促すか API の互換で支えるかも決める"], "links": []}]}, {"name": "業務AI機能", "nodes": [{"id": "p2-058", "name": "スコープ設計", "desc": ["その処理に AI が要るかをまず問う。決定的なルールや SQL で書ける処理は置き換えない。下書き・要約・分類・検索の補助は向き、金額計算・確定処理・法的判断は人かルールに残す", "手順をコードで固定するか AI に任せるかを決める。決まっている流れはコードで固定して要所だけ AI に判断させるワークフロー型にし、手順ごと任せる自律型は、手順を事前に決められない処理に限る", "エージェントをどの粒度で作るかを決める。業務全体を1つに任せず、受付・照合・起票のように業務の単位で分けると、渡す文脈と権限を絞れて評価もしやすい。分けすぎると受け渡しの設計と障害の切り分けが増えるため、モジュールの境界に合わせて切る", "トレードオフ: 外部への送信・データ更新・金額の確定の前に人の確認を挟むほど安全だが、件数が増えると承認は形だけになる。確信の低い項目・前回と違う項目を目立たせ、全件を見られない量なら、抜き取りの割合と遡って確認する範囲を業務と決める"], "links": []}, {"id": "p2-054", "name": "入力コンテキスト設計", "desc": ["役割・制約・出力形式・例を明示し、出力は構造化出力で受けて後続処理に渡す。業務用語・コード値・判断基準はプロンプトに直接書かず、用語集とデシジョンテーブルの業務ルールから組み込む。仕様書とプロンプトの二か所を直す構造にしない", "何を根拠に答えさせるかを決める。答えの候補は、例えば RAG による文書検索と、定義済みのクエリ・API。回答には出典を示し、元の文書のアクセス権を検索結果に引き継ぎ、文書の改訂・廃止に索引を追随させる。文書のオーナーは業務部門に置く", "基幹の構造化データは、基幹 DB に直接 SQL を投げさせず、参照用のビュー・マートに読み取り専用の権限と行数・実行時間の上限を付ける。売上や在庫数のように定義の決まった指標は定義済みのクエリ・API を呼ばせる"], "links": []}, {"id": "p2-055", "name": "ツールと権限", "desc": ["AI に操作させるツールは、既存の Web API をそのまま並べず、誤用しにくい粒度・名前・説明で設計し直し、参照系と更新系を分ける。API のない既存システムを画面操作や DB の直接更新で触らせず、既存の取込 I/F や登録処理を通して、入力チェックと承認フローを効かせる", "「だれの権限で」動くかを決める。利用者の代理なら利用者の権限を超えない。起票者は指示した利用者として記録し、専用 ID での起票による自己承認の抜け道を作らない。承認・確定の操作はツールに含めない", "プロンプトインジェクションを前提にする。外部から来た文書・メールの中の指示に従わせず、AI の出力で危険な操作が直接実行されない構成にする。対策の中心は検知ではなく被害の限定で、取引先のメール、添付ファイル、Web など外部から届く文書を読むエージェントに、更新系のツールと社外への送信手段を同時に持たせない。マスタにないコードや範囲外の金額のように業務上あり得ない出力は、既存の入力チェックで弾く"], "links": [{"title": "AI暴走を防ごう！AIエージェントのガードレールの作り方を考えてみよう", "url": "https://future-architect.github.io/articles/20251117a/"}]}, {"id": "p2-056", "name": "費用と障害", "desc": ["トークン費用・応答時間・エラー率を利用者・機能単位で監視し、上限を設ける。費用を顧客の契約で負担するか自社で再請求するかと、上限に達したときに停止するか縮退するかを稼働前に合意する", "AI サービスの障害・レート制限・モデル廃止に備え、リトライ・フォールバック・機能縮退の方針を決める", "大量に AI を呼ぶバッチは、レート制限と応答時間から所要時間を見積もり、門限に収まる件数を上限にする。失敗時は処理済みを飛ばして再開し、費用を二重にかけない"], "links": []}, {"id": "p2-057", "name": "評価設計", "desc": ["評価の方法と合格ラインを、作る前に業務担当者と決める。評価できない処理は、AI に任せる範囲に入れない", "評価は二層で持つ。出力の正しさは、入力と期待される出力・判定基準を組にした評価用データセットで測り、AI 機能の受入基準にする。判定はルールで書けるものはルールで、書けないものは AI による採点や人の採点で行う。業務への効果は、処理時間や差戻し率のように導入前から測れる指標で比べる", "モデルは顧客が契約済みの範囲から、性能・費用・応答速度を評価して選び、版を固定する。プロンプト・モデル・検索設定の変更は、回帰評価と、プログラムと同じ承認・リリース手続きを通す", "AI の出力は再実行で変わる。本番の入出力をモデル・プロンプトの版とともに保存し、リランでは保存済みの結果を使う。稼働後も本番の入出力を抜き取って評価を続け、精度の劣化と入力の傾向の変化を検知し、誤答事例は評価データに還元する"], "links": []}]}]}, {"name": "横断セキュリティ", "topics": [{"name": "認証認可", "nodes": [{"id": "p2-059", "name": "セッション管理", "desc": ["ステートレスな JWT か、サーバー側で状態を持つセッション Cookie かを、即時失効の要否・スケーラビリティ・実装の単純さで選ぶ。アクセストークンの寿命は、退職・異動・権限剥奪から何分以内に遮断するかという顧客の規程の値から決め、即時の遮断が要件なら JWT 単独にしない。ログアウトと権限剥奪は、リフレッシュトークンの無効化かブロックリストでサーバー側でも効かせる", "トークンをどこで終端するかの構成判断: フロントエンドで OIDC を完結させてトークンを保持するか、サーバー側で終端して Cookie セッションに変換するかで、フロントの負担と攻撃面が変わる", "セッションの有効期限・無操作タイムアウト・同時ログインの可否は、顧客の情報セキュリティ規程で決まっていることが多い。規程の値と長時間の入力業務を、入力内容の一時保存や延長の操作で両立させる"], "links": [{"title": "Webフロントエンド設計ガイドライン: 認証", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebFrontend/web_frontend_guidelines.html#認証"}, {"title": "Web API設計ガイドライン: ログアウト", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#ログアウト"}]}, {"id": "p2-060", "name": "認証", "desc": ["認証方式は全社の IdP、SAML のみの SSO 製品、リバースプロキシ型の SSO、統合 Windows 認証といった顧客の認証基盤で先に決まっていることが多く、自前の ID / パスワード認証は作らない。多要素認証・パスワードポリシーは顧客の規程に合わせ、接続の申請と試験環境の確保を早期に行う", "システム間の認証は、OAuth の Client Credentials、クライアント証明書の相互認証、API キーと接続元 IP の制限のうち、対向が扱える方式が上限になる。認証情報は接続先ごとに分けて発行し、台帳・更新周期・漏えい時に 1 社だけ止められることを運用に載せる"], "links": []}, {"id": "p2-061", "name": "認可", "desc": ["認可は層ごとに配置する: エンドポイント × ロール / スコープの API、画面・機能、自分・自組織のデータのみに絞るデータ行。粗い判定は API 境界で、行レベルはクエリ条件か DB の Row-Level Security で行う", "権限は固定のロールだけでは決まらない。対象データの状態を条件に組み込む。例えば新製品情報は承認ワークフローが進むにつれ参照範囲が広がる。機微な情報ほどこの形になる", "ロール・権限情報を IdP のグループ / クレームに寄せるか、アプリ側の DB で管理するかを、IdP への依存度と権限の複雑さで判断する。画面内の出し分けが複雑なら、画面自体を分ける", "業務システムの脆弱性診断では認可の不備がよく指摘される: ID を書き換えると他部署・他社のデータが見える、画面で隠したボタンの API が呼べる。すべての API で、対象データに対する権限をサーバー側で確かめる。権限のないロール・他組織のデータで拒否されることを自動テストに含める"], "links": [{"title": "Web API設計ガイドライン: 権限制御", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#権限制御"}, {"title": "Webフロントエンド設計ガイドライン: 認可", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebFrontend/web_frontend_guidelines.html#認可"}]}, {"id": "p2-062", "name": "IDライフサイクル", "desc": ["入退社・異動に追随して、アカウントの作成・権限変更・無効化が届く設計にする。無効化が同期されない設計は事故になる。社内 AD / Entra ID 等からの受け取り方は、IdP のクレーム、SCIM 等のプロビジョニング、同期バッチから、この追随の速さで選ぶ", "所属組織・部署の情報をディレクトリからもらうか、アプリ側で独自に管理するかの判断。組織改編の頻度、ディレクトリ側の情報の鮮度・粒度が業務要件に足りるかで決める", "取引先、代理店、委託先といった社外の利用者は顧客のディレクトリにいない。だれが ID を発行し、棚卸しと無効化をだれが行うかを決める"], "links": []}, {"id": "p2-063", "name": "職務分掌と棚卸し", "desc": ["権限は、ロールと機能・データ範囲の対応表である権限マトリクスとして業務部門と合意する。付与は申請と承認を経る運用にし、だれにどのロールが付いているかを一覧で出力できるようにする。定期的な棚卸しは内部統制の監査で求められる", "職務分掌を機能として守る: 起票者が自分の申請を承認できない、マスタの登録者と承認者を分ける。代理承認・兼務・異動後に残った旧権限が抜け道になるため、扱いを業務と決める"], "links": []}, {"id": "p2-064", "name": "テナント分離", "desc": ["テナント分離の方式には段階がある: インスタンス分離 / DB 分離 / スキーマ分離 / RLS による行分離。分離の強さとコスト・運用性のトレードオフで選定する", "エンタープライズでのテナントは、グループ会社・事業部・代理店・取引先になる。親会社による子会社データの閲覧、兼務・出向、シェアードサービスの代行入力といった会社をまたぐ業務がほぼ必ず求められるため、分離方式はまたぐ業務の有無から決める。合併・分社のようなグループ再編でテナントが動く前提をキー設計に入れる"], "links": [{"title": "PostgreSQL設計ガイドライン: マルチテナント", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#マルチテナント"}]}]}, {"name": "セキュリティ", "nodes": [{"id": "p2-065", "name": "鍵とシークレット", "desc": ["DB 接続情報・API キー等の出所をシークレット管理サービスに一元化し、定期的に更新でき、漏えい時に無効化できる設計にする", "本番のシークレットは運用部門か仕組みが登録してアプリが実行時に参照し、開発者が値を知らなくても動く形にする。AI エージェントの作業環境にシークレットを置かない", "保存データ・通信・バックアップのどこを何で暗号化するかと、鍵をクラウド事業者・顧客・自社のだれが管理するかを決める。金融・公共では、鍵を顧客が管理する要件や、利用できる暗号方式の指定がある", "証明書は期限切れが事故になる。対向との相互認証に使う証明書や顧客の認証局が発行する証明書は、自動更新できないことが多い。期限の台帳、更新の担当、対向との切替日の調整を運用に載せる"], "links": []}, {"id": "p2-066", "name": "脆弱性とマルウェア", "desc": ["稼働後のパッチ適用は保守契約の範囲として決める: だれが脆弱性情報を見るか、重要度ごとの適用期限、回帰テストの範囲と費用。緊急時も顧客の変更管理を通るため、緊急の承認経路を事前に確認する。回帰テストを自動化していないシステムは、パッチを当てられないシステムになる", "チェックシートへの回答やリリース前の第三者脆弱性診断など、顧客のセキュリティ審査を計画に入れる。診断の予約、指摘への対応、再診断の期間をリリース日から逆算して確保する", "メール添付の取込・I/F ファイルも、アップロードと同じく検査を通るまで業務処理に渡さない。検知時の隔離、利用者への見せ方、顧客への連絡経路を決める"], "links": []}, {"id": "p2-067", "name": "監査ログ", "desc": ["「だれがいつ何をしたか」を、アプリの操作ログ・DB 監査・クラウドの操作証跡のどれで追うかを決め、改ざんされない場所に保管する。AI エージェントによる操作は、人の操作と区別できるように記録する", "本番の特権操作のログを、申請・承認の記録と突き合わせられるようにする。監査で問われるのはログの存在ではなく、承認と操作の対応と、定期的な点検の記録", "顧客に全社の SOC・CSIRT がある場合、検知の通知先と、一次判断・対応の分担、報告の期限を合意する"], "links": [{"title": "AWS設計ガイドライン: CloudTrailで監査ログを取得する", "url": "https://future-architect.github.io/arch-guidelines/documents/forAWS/aws_guidelines.html#cloudtrailで監査ログを取得する"}, {"title": "PostgreSQL設計ガイドライン: 監査", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#監査"}]}, {"id": "p2-068", "name": "機密データ保護", "desc": ["顧客の情報管理規程の機密区分を出発点に、どの区分のデータがどのテーブル・項目・ファイル・ログにあるかを一覧にする。区分ごとに、暗号化、画面と出力でのマスキング、閲覧できるロール、保存期間を決める", "漏れるのは本番 DB より周辺: 一括出力した Excel・CSV、I/F ファイル、ログ、非本番環境への複製、障害調査で抜き出したデータ、AI サービスへの入力。機密項目を含む出力には権限と出力の記録を付け、調査用の本番データ抽出は申請・マスキング・保管場所・削除確認までを手順にし、協力会社にも同じ手順を課す"], "links": [{"title": "データガバナンス設計ガイドライン: データ分類", "url": "https://future-architect.github.io/arch-guidelines/documents/forDataGovernance/data_governance_guidelines.html#data-classification"}]}, {"id": "p2-069", "name": "多層防御", "desc": ["設計の入口で、守るデータに届く経路を洗い、経路ごとに層を重ねる。経路は、例えば利用者の画面、管理者の操作、I/F、運用の作業、委託先、AI サービスへの入力。層は、VPN・プライベート接続でネットワークを閉じる → ファイアウォール・WAF で境界を防ぐ → セキュアコーディングと認証認可でアプリを守る → 監査ログと継続的検知で事後に検知する。1 層が破られても被害が限定されるかを点検する。対策の漏れは、洗っていない経路で起きる", "「社内網・閉域だから安全」を理由に層を省かない。閉域内の API でも認証・認可・通信の暗号化を行う。閉域には協力会社の端末、他システム、運用委託先がつながっており、内部からの不正と侵入後の横展開は境界では止まらない", "WAF は保険で、防御の正はアプリ側に置く。顧客の共用 WAF・プロキシを通る場合、ルールは自チームで変えられない。自由記述欄の記号、SQL に似た文字列、大きな一括取込のような業務の入力が誤検知で止まるため、受入テストまでに検知モードで本番相当の操作を流し、除外の申請を済ませる", "SQLi・XSS・CSRF はフレームワークの標準機能で防ぎ、文字列連結の SQL やエスケープの無効化のような迂回する書き方を lint で禁止する。CSP、HSTS などのセキュリティヘッダーは共通部品で一括して付け、CORS は許可するオリジンを列挙する。認証済みのレスポンスは共有キャッシュに載ると他の利用者へ流出するため、既定を Cache-Control: no-store とし、キャッシュしてよいものだけ明示的に許可する"], "links": [{"title": "Web API設計ガイドライン: Cache-Control", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#cache-control"}]}]}]}, {"name": "基盤とデリバリー", "topics": [{"name": "テスト", "nodes": [{"id": "p2-070", "name": "テスト計画", "desc": ["単体・結合・総合・受入のどの工程でどの品質を担保するかを、テスト計画に書く。ロジックの正しさは単体、コンポーネント間の整合や環境起因の問題は結合、業務の流れは総合と、単体で拾えないものを拾う工程まで割り当てる", "単体を厚く、結合を中ほどに、E2E を薄くするテストピラミッドを出発点に、どの粒度のテストに重心を置くかを構成から決める。SQL とトランザクションスクリプトが中心のバックエンドは、ユースケース単位で実 DB を通すテストを重心にし、DB を切り離した単体テストは計算・判定ルールを切り出した関数に絞る。フロントエンドはコンポーネントテストを厚く、E2E は薄くする", "DB はモックにせず、コンテナの実 DB で SQL と制約を通す。モックにするのは、自チームが制御できない対向システム・外部サービスに限る", "回帰テストは、変更の影響範囲を分析して再テストの範囲を決める。自動テストは全部回し、手動確認しかない領域の範囲は明示して合意する。稼働後の改修・パッチ適用では回帰の範囲がそのまま見積と期間になるため、機能改修、ミドルウェア更新、脆弱性パッチといった変更の種類ごとに回す範囲を型として決め、顧客と合意しておく", "カバレッジは数値目標より、カバーしない領域の明示を先にする。顧客標準で数値を求められる場合は、生成コードを除くかといった計測の対象と基準値を計画時に合意する"], "links": []}, {"id": "p2-071", "name": "システムテスト", "desc": ["システムテストは業務の流れを通しで確かめる。業務日付を進めながら日次・月次・改廃処理を通す日回しと、バッチ・非同期の失敗 → リトライ → 退避のような異常系の経路を含める。本番データを使うならマスキングの方式・持ち出しの承認・保管場所を顧客と合意し、使えなければ件数・分布と、欠損やコード値外といった汚れ方を本番に似せた疑似データを用意する", "対向システムとの接続は、疑似対向での確認、対向の試験環境との接続試験、業務シナリオを通すシステムテストの順に段階を分ける。対向の試験環境が使える期間、相手側の要員、試験データの準備は相手の都合で決まるため、試験項目と日程を早期に顧客経由で合意する", "I/F ファイルの現新比較で対向システムに影響しないことを確かめる。対向側の試験が要る変更は、相手の日程を先に確保する"], "links": []}, {"id": "p2-072", "name": "非機能テスト", "desc": ["性能テストの負荷のモデルは、非機能要件の処理の種類、ピーク件数、同時利用者数、何年後の件数で測るかから作る。合否は、オンラインは 95 パーセンタイルの応答時間、バッチは門限で判定する。本番相当の件数と分布のデータを使い、顧客の端末・回線・プロキシを通る経路で測る。ボトルネックを特定してから直す", "障害テストでは、サーバーや AZ の停止、対向の停止・遅延・タイムアウト、ジョブの異常終了を意図的に起こす。そのうえで、設計した縮退、フェイルオーバー、リトライ、再実行が働くか、監視が検知して運用部門まで通知が届くかを確かめる", "性能と障害の確認は、機能が固まってからでは手直しが間に合わない。難所の部分は、早い段階で骨格だけの構成で試し、システムテストの時期に本番相当の環境で確かめ直す"], "links": [{"title": "非機能テストを記号接地する", "url": "https://future-architect.github.io/articles/20260617a/"}, {"title": "はじめての性能テスト: 目標値を明確にする", "url": "https://future-architect.github.io/arch-guidelines/documents/forPerformanceTest/performance_test.html#目標値を明確にする"}]}, {"id": "p2-073", "name": "証跡管理", "desc": ["実施記録を、後から第三者が検証できる形で残す: いつ・どの環境とバージョンに対して・データの状態や設定、業務日付といった前提条件で・何を操作し・どうなったか。障害時の原因切り分けの起点と、検収・監査の根拠になる", "手作業のスクリーンショット収集は重いので、自動テストの実行ログ・CI の実行履歴で代替できる範囲を広げる。代替の可否は検収条件として顧客と事前に合意する"], "links": []}]}, {"name": "インフラ", "nodes": [{"id": "p2-074", "name": "コスト管理", "desc": ["タグ設計でコストを可視化し、過剰なスペック・冗長構成・未使用リソースを定期的に見直す", "顧客が費用を負担するアカウントでは、見積時の月額と実績の差を月次で説明し、超過の見込みは早く伝える。長期コミットの割引は顧客の契約や全社の一括購入に関わるため、適用の判断は顧客の管理部門に委ねる", "性能試験・移行リハーサル・接続試験用の環境は、期間限定の費用として見積に入れ、終わったら停止・削除する"], "links": []}, {"id": "p2-075", "name": "環境定義", "desc": ["アカウントと環境を何の単位で分けるかを決める。環境・システムで細かく分けるほど事故と権限の境界は明確になり、管理の手間は増える。IAM・監査ログ集約・ネットワーク接続などの横断機能は専用のアカウントに寄せる", "環境の数は工程と用途から数える: 開発、結合テスト、対向との接続試験、顧客の受入テスト、性能試験、移行リハーサル、利用者教育、稼働後の保守。同じ時期に重なる用途は面を分けないと、片方の試験がもう片方のデータと日付を壊す", "環境ごとに、所有者と顧客・自社どちらの費用負担か、本番データ・個人情報を扱ってよいか、つながる対向の環境、業務日付をだれが進めるか、存続期間を一覧にする。稼働後も残す保守用の検証環境は、保守契約の範囲として決める", "顧客に、アカウントの払い出し、共通のネットワーク・ログ集約・ガードレールといったクラウドの全社標準がある場合は、その上で設計する。禁止・制限されたサービスと例外申請の手続きを設計前に確かめる"], "links": [{"title": "AWS設計ガイドライン: マルチアカウントを利用した環境分離パターン", "url": "https://future-architect.github.io/arch-guidelines/documents/forAWS/aws_guidelines.html#multi-account-patterns"}]}, {"id": "p2-076", "name": "実行基盤選定", "desc": ["Web API・バッチを仮想サーバー、コンテナのマネージド実行、サーバーレス関数、Kubernetes のどれで動かすかを、実行時間の上限・負荷パターン・コスト・チームと運用部門の運用能力で選ぶ。「とりあえずサーバーレス」「とりあえず K8s」にしない", "サーバーレス関数はスパイクで同時実行数が増えると、後ろの DB の接続数や対向システムの受付上限を超える。同時実行数の上限を、後ろの容量から決める", "閉域の環境では外部のレジストリ・パッケージを取得できず、顧客標準の監視・ウイルス対策・ジョブ管理のエージェントはホストへの導入を前提にしていることがある。取得経路と、マネージドな実行基盤で顧客の規程を満たせるかを、立ち上げ時に運用部門・セキュリティ部門と確かめる", "インフラを顧客の基盤部門や別ベンダーが構築・運用する案件では、要求を出す側になる。件数・同時利用者数・バッチ所要時間などのサイジング根拠、ミドルウェアの設定値、必要な通信を、相手の様式と締切に合わせて出す。パッチ・設定変更・障害の切り分けの OS・ミドルウェア・アプリの責任分界を表にして合意する"], "links": [{"title": "AWS設計ガイドライン: Web APIコンピューティング選定", "url": "https://future-architect.github.io/arch-guidelines/documents/forAWS/aws_guidelines.html#web-apiコンピューティング選定"}, {"title": "AWS設計ガイドライン: バッチコンピューティング選定", "url": "https://future-architect.github.io/arch-guidelines/documents/forAWS/aws_guidelines.html#バッチコンピューティング選定"}]}, {"id": "p2-077", "name": "ネットワーク", "desc": ["顧客の社内網と接続する場合、アドレス帯は顧客の払い出しに従い、既存の拠点・他システムと重複させない。名前解決とプロキシ経由の要否を先に確かめる。アドレスの払い出し、ファイアウォールの開放申請、専用線の敷設は数週間から数か月かかるため、クリティカルパスとして計画に載せる", "インバウンドは必要最小限に絞り、侵害後の外部通信・情報持ち出しに備えてアウトバウンドも絞れるなら絞る。通信要件は送信元、宛先、ポート、用途の一覧で管理し、開放申請の元にする。宛先が IP で固定できない外部の AI サービスや SaaS は、プロキシの許可先に載せる方法を早期に顧客のネットワーク部門と決める", "対向や顧客のファイアウォールが接続先を IP アドレスで許可する場合、IP が変わるロードバランサーはそのままでは使えない。固定 IP の要否を I/F 仕様の合意時に確かめる", "アイドルタイムアウトは、顧客のプロキシ、ファイアウォール、ロードバランサー、アプリと経路上の全機器で確かめる。長い出力や一括取込が途中で切れる原因の多くは、経路のどこかにある短いタイムアウト"], "links": []}, {"id": "p2-078", "name": "本番アクセス経路", "desc": ["運用者が本番のサーバー・DB にどう入るかを決める。SSH 鍵を配る踏み台サーバーより、IAM で認可し操作ログが自動で残るマネージドな方式を検討する", "本番へのアクセスは、作業申請、指定の端末・場所、立会い、特権 ID 管理製品の利用といった顧客の規程が先に決まっていることが多い。マネージドな方式で規程を満たせるかを顧客のセキュリティ部門に確かめる。特権操作は申請・承認を経た期限付きの権限で行い、共有 ID を使わない"], "links": [{"title": "AWS設計ガイドライン: 踏み台サーバー", "url": "https://future-architect.github.io/arch-guidelines/documents/forAWS/aws_guidelines.html#踏み台サーバー"}]}, {"id": "p2-079", "name": "可用性", "desc": ["構成図の各要素が 1 つ止まったとき業務がどうなるかを順に確かめ、単一障害点を洗う。マルチ AZ と自動復旧で救えるのはサーバー・AZ の障害までで、対向システムの停止、証明書の期限切れ、誤ったリリース、データの誤更新は冗長化では救えない", "対向システム・認証基盤・顧客の共用基盤が止まったとき、受付だけ行うか、該当機能を止めるか、全体を止めるかを機能ごとに決める。パッチ適用や対向のメンテナンスといった計画停止の時間枠と利用者への周知方法も設計に含める", "外部呼び出しには必ずタイムアウトを設定し、呼び出し元のタイムアウトより短くする。リトライは冪等な処理に限り、回数の上限とバックオフを付ける。無条件のリトライは、障害中の対向へ負荷を重ねて復旧を遅らせる", "サーキットブレーカーとキューによる負荷平準化は、対向の障害・遅延を自分の側へ波及させたくない境界に置く", "ロードバランサーの振り分けは、プロセスの生存だけを見る軽いヘルスチェックで判定する。依存先まで見る確認を判定に使うと、依存先の一時的な障害で全台が切り離される"], "links": [{"title": "はじめての非機能要件 可用性: 耐障害性", "url": "https://future-architect.github.io/arch-guidelines/documents/forNFR/availability.html#耐障害性"}, {"title": "Web API設計ガイドライン: ヘルスチェック", "url": "https://future-architect.github.io/arch-guidelines/documents/forWebAPI/web_api_guidelines.html#ヘルスチェック"}]}]}, {"name": "IaC", "nodes": [{"id": "p2-080", "name": "環境間の差分", "desc": ["環境間の差分は変数に閉じ込め、構造は同一に保つ。「本番だけ構成が違う」を作らない", "費用を抑えたい環境では台数・サイズを変数で下げ、冗長化・閉域接続・WAF などの構成要素は省かない。省いた要素は、本番リリースで初めて試されることになる"], "links": []}, {"id": "p2-081", "name": "実行統制", "desc": ["plan は広く許し、apply は CI/CD という統制された経路に限る。plan 用と apply 用でロールを分け、本番適用には証跡を残す。AI エージェントに apply 権限を渡さない", "CI/CD からの実行は OIDC 連携等で、クレデンシャルの保存自体をなくす", "PR で静的解析、マージで該当環境へ apply という流れをブランチと環境に対応させる。IaC のテストコードは原則書かず、品質担保は静的解析・フォーマッター・入力バリデーションに寄せる", "本番への apply も顧客の変更管理に載せる。顧客の運用部門がインフラを管理する場合は、apply の実行者を決める"], "links": [{"title": "Terraform設計ガイドライン: 権限管理", "url": "https://future-architect.github.io/arch-guidelines/documents/forTerraform/terraform_guidelines.html#権限管理"}, {"title": "Terraform設計ガイドライン: Terraform実行環境", "url": "https://future-architect.github.io/arch-guidelines/documents/forTerraform/terraform_guidelines.html#terraform実行環境"}]}, {"id": "p2-082", "name": "構成の正", "desc": ["インフラの構成を何で正とするかを決める。本番環境は全リソースをコードと state を正とし、plan → レビュー → apply で変更する。コードと実環境が手変更などで食い違うことをドリフトと呼ぶ。ドリフトは定期的な plan の実行や構成の監視で検知し、コードに取り込むか実環境を戻すかを決めて放置しない。dev でのコンソール試行は許容しつつ、必ずコードに還元する", "顧客標準でインフラの設計書・パラメータシート・構成図を Excel 等で納品する場合も、コードと state を正とし、納品物はそこから生成する。手で書いたパラメータシートは、最初の変更で実機と食い違う", "稼働後に顧客の運用部門・運用ベンダーがコンソールから変更する体制なら、ドリフトは必ず起きる。教育と体制を付けて IaC を引き継ぐか、引き継がずに設計書を正へ切り替えるかを、運用引継の前に顧客と決める"], "links": []}]}, {"name": "開発基盤", "nodes": [{"id": "p2-083", "name": "リポジトリ設計", "desc": ["フロントエンド・バックエンド・IaC・設計書のように一つのチームが一緒にリリースする範囲は、一つのリポジトリを既定とする。分かれていると、変更の全体像を AI に渡しにくい。分けるのは、リリースの周期が違う、または見せてはいけない相手がいる場合", "関連するコード・テスト・ドキュメントを機能単位で同じ場所に置く、コロケーションを既定にする。顧客標準が工程別のフォルダ構成を求める場合は、リポジトリは機能単位を正とし、納品時に並べ替えて出力する", "受託案件ではアクセス権が分割の理由になる: 協力会社・他ベンダーに見せてよい範囲、顧客へ納品する範囲、自社が以前から持つ納品対象外の共通部品を混ぜない", "リポジトリを顧客の組織と自社のどちらが所有するかと、契約終了時に履歴ごと渡すか最終版だけかを立ち上げ時に決める"], "links": []}, {"id": "p2-084", "name": "開発ワークフロー", "desc": ["ブランチ戦略を含む Git ワークフローと、環境・リリースの対応を一本の流れとして決める: どこまで作ってから PR を出すか、だれがレビューしてマージするか、どの環境で検証し、いつリリースするか。パイプラインと IaC の実行統制も同じ流れに載せる", "AI エージェントが並行して作業する前提で、タスクの粒度と、ブランチ・作業ツリーの分け方を決める。AI に渡すタスクは、必要な仕様・コード・規約だけで完結する粒度に切る。既存の基幹系は全量を読ませず、改修対象の画面やジョブを入口に、更新するテーブル、関連する I/F の順に範囲を広げる。テーブルと処理を対応づけた CRUD 表を先に生成しておくと、範囲の絞り込みに使える", "PR のレビューで、どの変更に人の確認を挟むかは AI駆動開発のフィードバックループで決めた人の関門に従い、受入基準の合否・規約・既知のバグパターンのように機械で判定できることは CI に任せる。人は設計判断と業務ロジックの妥当性を見る。PR を小さく保ち、変更の意図と検証結果を書かせ、観点、レビュアーのアサイン、承認条件を決めて個人技にしない", "AI の一次レビューは指摘の採否を記録し、外れの多い観点を指示書から外す。誤検知で止まるか形だけの対応が増えるため、指摘ゼロをマージの必須条件にしない", "顧客標準で、記録票、指摘件数、レビュー密度といった設計・コードのレビュー記録を品質の証跡として求められることがある。PR の履歴と自動レビューの結果で代替できるか、AI による一次レビューをどう位置づけるかを、計画時に顧客と合意する"], "links": []}, {"id": "p2-085", "name": "パイプライン設計", "desc": ["ビルド・テスト・デプロイを一貫したパイプラインにする。初期にビルド → デプロイ → 疎通を Walking Skeleton として先に通し、以降の開発を常にデプロイ可能に保つ", "破ってはいけないルールは人の注意力ではなく、マージ保護と CI の必須チェックで守る", "本番へ出すのは CI がビルドし検証を通った成果物だけにし、同じ成果物を環境間で昇格させ、コンテナならダイジェストでイメージを特定する。環境差は設定の外部化で吸収する", "顧客指定のリポジトリや閉域の環境では、使える CI サービスと外部通信が制限される。立ち上げ時に確かめ、顧客環境内の実行基盤や、自社環境でビルドした成果物の持ち込み手順といった代替を決める", "SAST・依存スキャン・シークレット検出を組み込み、重要度ごとにマージを止めるか警告にとどめるかと、誤検知の除外をだれが承認するかまで決める。既存の大量の指摘で開発が止まらないよう、新規の指摘から止める。実行結果は、顧客のセキュリティ審査やリリース判定に出す証跡として保存する"], "links": [{"title": "アーキテクチャ原則ガイドライン: 開発環境構築準備の基礎", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#開発環境構築準備の基礎"}, {"title": "AWS設計ガイドライン: CI/CD", "url": "https://future-architect.github.io/arch-guidelines/documents/forAWS/aws_guidelines.html#ci-cd"}]}, {"id": "p2-087", "name": "ライブラリ選定", "desc": ["重厚なフレームワーク・多機能なライブラリは学習コストと保守リスクを持ち込む。軽く薄いものを基本にし、依存を少なく保つ。業務システムは 5 年以上動くが、特にフロントエンドのライブラリは数年で主流が入れ替わる。メジャーバージョンアップへの追随をだれの費用で行うかを、保守の範囲として決める", "領域ごとに構えを変える: 揮発性の高い領域は流行に乗る、重要基盤は標準・枯れたものに従う、競争優位の領域は自ら設計する。新しい挑戦に使うイノベーショントークンは数を絞る。採る前に小さく試し、試す前に、確かめる項目と、採らないと決める条件を決めておく", "選定の観点は、スロークエリを調べやすい SQL の見える O/R マッパか、EOL・メンテ状況、ライセンス、AI の支援の受けやすさ。AI は広く使われた技術ほど正確に書ける", "顧客に利用申請、許可されるライセンス、商用サポートの要否といった OSS・ミドルウェアの利用規程がある場合は、選定前に確認する。OSS とライセンスの一覧は、納品物として機械的に出力できるようにする。稼働期間中にサポートが切れるものは、更新の計画と費用を顧客に伝えたうえで選ぶ。AI が公開コードに酷似したコードを出すリスクには、ツールの設定と納品前のライセンス検査で備える"], "links": [{"title": "アーキテクチャ原則ガイドライン: 技術選定の3原則", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#技術選定の3原則"}]}, {"id": "p2-088", "name": "バージョンアップポリシー", "desc": ["依存ライブラリは、例えば Dependabot や Renovate で更新の PR を自動で作らせ、テストが通れば取り込むことを日々の作業にする。溜めると、脆弱性の修正が要ったときに複数のメジャーバージョンを一度に越えることになる", "公開されたばかりの版はすぐ取り込まず、クールダウン期間を置く。乗っ取られたパッケージや悪意ある版の多くは公開後の数日で見つかり取り下げられるため、待つだけでサプライチェーン攻撃の多くを避けられる。緊急の脆弱性修正は例外として扱う", "言語のランタイム、フレームワーク、ミドルウェア、OS は LTS を選び、サポート期限を一覧にする。期限が来る前の更新を保守計画に載せ、稼働後にだれが更新するかと費用を顧客と合意しておく"], "links": []}, {"id": "p2-089", "name": "リリース", "desc": ["方式は顧客の停止許容度で選ぶ。夜間・休日に停止枠が取れる基幹系は、停止リリースと確実な切り戻しのほうが単純で安全なことが多い。Blue/Green・Canary・フィーチャーフラグは、無停止要件があるか、段階公開で確かめたい場合に検討する", "切り戻せるのはアプリまでで、スキーマ・データの変更と対向へ送ったデータは戻らない。戻せない変更を含むリリースは前へ直す手順を用意する"], "links": []}, {"id": "p2-090", "name": "リリース判定", "desc": ["本番への変更は顧客の変更管理に従う。テスト完了、残課題、切り戻し手順、関係システムへの周知というリリース判定の基準、変更申請の締切と承認者、作業可能な時間帯を、立ち上げ時に確かめて計画へ織り込む", "本番適用の直前に顧客の承認を証跡として残す関門を置く。開発者が承認なしに本番を変えられない職務分掌の構成は、上場企業・金融の顧客では監査の対象になる", "リリース手順書・切り戻し手順書は、自動化していても成果物として求められる。パイプラインの実行記録で代替する場合は、事前に顧客・運用部門と合意する"], "links": []}]}, {"name": "AI駆動開発", "nodes": [{"id": "p2-091", "name": "エージェントの権限", "desc": ["AI エージェントの実行環境を制限する。例えば本番環境・本番データへのアクセス禁止、破壊的コマンドの承認制、サンドボックス・コンテナ内での実行", "エージェントに渡す認証情報は開発環境用の最小権限に限り、個人の権限を流用させない。追加してよい依存パッケージと外部通信の範囲も決める"], "links": []}, {"id": "p2-086", "name": "ガードレール", "desc": ["AI は書かれていない規約を知らず、広く使われる最新の書き方で埋める。プロジェクトの規約、ビルド・テストの実行方法、触ってはいけない箇所を AGENTS.md・CLAUDE.md などの指示書に短く書き、詳細はリポジトリ内の文書を参照させる。顧客の開発標準が PDF や Excel で配られる場合は、要約して指示書から参照し、原本の改訂に追随させる担当を決める。顧客指定のバージョンで使えない機能も指示書に書く", "SQL を含むコーディング標準をフォーマッターと lint に落とし、人が繰り返し指摘する違反はカスタムルールにする。既存コードには段階導入する。自動修正できる違反は一括で直し、残りは新規コードから適用する。「暫定対応」「運用で回避」は書き方そのものを封じ、例外は期限付きの課題にする", "設計の境界は、設計の性質を判定する検査をアーキテクチャの適応度関数として CI に組み込んで守る。例えば「レイヤー違反がない」「循環依存がない」「特定パッケージから DB へ直接アクセスしない」。AI は目の前のタスクを最短で解くため、境界を越えやすい", "OpenAPI 等のスキーマやモデル定義から決定的に作れるものは、AI に毎回書かせずジェネレータで生成し、生成物には手を入れない。CI で再生成チェックを行い、スキーマと実装の乖離を機械的に防ぐ。AI の出力は揺れるが、ジェネレータの出力は揺れない"], "links": [{"title": "アーキテクチャ原則ガイドライン: AIコーディング時代の標準化", "url": "https://future-architect.github.io/arch-guidelines/documents/forPrinciple/principle_guidelines.html#aiコーディング時代の標準化"}, {"title": "コードレビューガイドライン: 機械的なチェックが可能な場合はCIに寄せる方針としている", "url": "https://future-architect.github.io/arch-guidelines/documents/forCodeReview/code_review.html#機械的なチェックが可能な場合はciに寄せる方針としている"}]}, {"id": "p2-092", "name": "フィードバックループ", "desc": ["AI エージェントが自分で 型チェック → lint → テスト を回し、失敗を読んで自己修正できる環境を作る。コマンド一つで、速く、決定的に、ローカルで実行できることが条件。遅い・不安定なチェックは使われなくなるため、数秒で返るチェックと CI で回す重いチェックを分け、変更した機能の受入基準のテストは AI のループと PR で実行し、全機能を通す実行時間の長い結合・E2E テストは PR から外して定期的に実行する", "自動テストのない既存システムでは、改修対象の機能の画面の結果、出力ファイル、更新後のテーブルといった現行の入出力を採取し、現状の振る舞いを固定するテストを先に作る", "対向システムや顧客環境にしかない DB は、I/F 仕様から作った疑似対向とコンテナの DB で置き換え、疑似対向を I/F 仕様の変更に追随させる担当を決める。顧客環境でしか確かめられない項目は一覧にして、人の確認ポイントに回す", "AI が回すループの外側に、人が確かめる関門を置く。どの段階の後に人がレビューするかを変更のリスクで決め、仕様の解釈、設計判断、データモデルと外部 I/F の変更、セキュリティ、データ移行、リリース判断は人が必ず確認する。段階を細かく切るほど人のレビューが律速になるため、機械の検証で担保できる範囲を広げ、人の確認を高リスクな変更に集中させる"], "links": [{"title": "AI駆動開発は「ツール導入」ではなく「協働チーム設計」である —— 現場で運用して見えてきたこと", "url": "https://future-architect.github.io/articles/20260602a/"}]}, {"id": "p2-093", "name": "受入基準", "desc": ["「何ができたら完成か」を検証可能な形で書く。1 つの受入基準を、E2E テストのシナリオ、AI エージェントへの完了条件、顧客の受入テストの基準の三つに使い回せる粒度にする", "受入基準を Playwright などで実行可能な E2E テストにし、AI が自分で合否を確かめられるようにする。バッチ・ファイル連携は、入力データと、出力ファイルや更新後のテーブルといった期待結果の組として持ち、業務日付を固定して実行し、差分を機械で比べる", "受入基準となるテストを先に人が確定し、実装を AI に任せる。AI はテストを通すために期待値を書き換えたり条件を弱めたりすることがあるため、テストコードの変更は実装の変更と区別してレビューする", "flaky なテストは放置せず、待機・テストデータ・環境依存を直す。自動リトライで通すと不安定さが隠れるため、リトライは原因が環境にあるものに限る"], "links": []}, {"id": "p2-094", "name": "設計書の型", "desc": ["AI に渡す設計書の章立てをプロジェクトで決め、人も AI も同じ型で書く。例えば目的と対象外、例外フローを含むユースケース、参照・更新するエンティティ、対応する機能一覧、業務ルール、受入基準、仮置きした前提", "仕様駆動開発のツール、例えば Kiro の形式に乗るかは選択肢の一つにすぎず、効くのは型が決まっていること自体。顧客標準に設計書の様式がある場合は、その章立てを出発点にする", "ユースケースをエンティティと画面・帳票・I/F・バッチの機能一覧に対応づけておくと、ERD の検証と、仕様変更の影響・追加費用の説明にそのまま使える", "業務ルールは散文で書かない。条件分岐はデシジョンテーブル、ステータスは状態遷移表、端数処理、税、締め日、営業日の計算ルールは計算例で書く。「適宜」「など」「必要に応じて」のように AI が好きに補える語を残さず、決まっていないことは仮置きした前提として明記する。書かれていない箇所は、AI がもっともらしく埋める"], "links": [{"title": "AIネイティブ時代の設計書を考える", "url": "https://future-architect.github.io/articles/20260609a/"}]}, {"id": "p2-095", "name": "設計の形式知化", "desc": ["「なぜこの設計か」「この業務ではなぜこう扱うか」という暗黙知を、AI が読める場所と形式に残す。読めない知識は、AI にとって存在しない", "Excel・PowerPoint の設計書、Wiki、チャットに散った決定事項は AI が参照しにくい。正とする設計情報は Markdown などのテキストでリポジトリに集め、コードと同じくレビュー・差分管理する。図も Mermaid 等のテキストで書く。顧客の納品物の形式とは、出力で両立させる", "業務用語・略語・コード値の意味は、用語集として案件単位で一元管理する。同じ言葉でも顧客ごとに意味が違う。人のオンボーディングと AI のコンテキストを兼ねる", "AI が書いた設計書は体裁が整っている分、穴が見えにくい。実装中に分かった変更は先に設計書へ反映してから実装し、設計書と実装の乖離を放置しない"], "links": [{"title": "設計ドキュメント腐る問題、Git管理で運用してみた結果", "url": "https://future-architect.github.io/articles/20231101a/"}, {"title": "Markdown設計ドキュメント規約", "url": "https://future-architect.github.io/arch-guidelines/documents/forMarkdown/markdown_design_document.html"}]}]}, {"name": "運用", "nodes": [{"id": "p2-096", "name": "ログ", "desc": ["ログは障害調査・監査・通知といった目的ごとに出力を決め、出力量と保管・検索コストの釣り合いを取る。レイアウトは構造化し、トレース ID・時刻・レベル等の共通項目を揃える", "レベル設計の質がそのまま通知・エスカレーションの精度になる。例えばクライアント起因の 400 系は INFO、サーバー起因の 500 系は ERROR", "保存の構成と保持期間は、顧客の規程と法定の保存年数から決める。障害調査用のログと監査用のログは、保持期間・閲覧できる人を分ける。個人情報・認証情報はログに出さず、出力部品で機械的に伏せる"], "links": []}, {"id": "p2-097", "name": "監視", "desc": ["何を見て異常と判断するかを決める。サーバーの死活より先に、利用者から見た応答時間・エラー率と、バッチが門限までに終わったか、I/F が予定の件数を受けたかという業務の到達を見る。目標値は非機能要件の数値から置き、目標を割りそうなときに通知する", "メトリクスも費用がかかるため全部は取らない。アラート疲れは本物の障害を見逃させる。閾値の調整と、静観でよいアラートの棚卸しを続ける", "顧客に統合監視と運用部門の一次対応がある場合は、通知をそこへ接続する。メッセージ ID、重要度、対応手順への参照といった運用部門が受け取れる形式に揃え、一次対応を連絡のみとするか再実行までとするかと、自チームへのエスカレーション条件・対応時間帯を合意する"], "links": []}, {"id": "p2-098", "name": "インシデント管理", "desc": ["顧客の障害管理のルールを稼働前に確認する: 障害ランクの定義、検知から 30 分以内といった第一報の期限、連絡網、報告の様式。自チームの判断でランクを下げない", "緊急時の作業申請、特権 ID の払い出し、立会いといった本番のログ・データを調べる権限と手続きを、障害が起きる前に通しておく。夜間・休日は申請が通らず、調査を始められないことがある", "影響調査で確かめる業務・データ・対向システムを事前に決めておく。原因が自システムか、対向・共用基盤・他ベンダーの範囲かを切り分けられるよう、I/F の送受信記録、タイムスタンプ、エラー応答も事前に残す。他社の範囲と見込んでも、顧客経由で事実を渡すまでは自分の調査を止めない", "対応中は時系列で記録し、進捗がなくても定期的に報告する。AI による調査結果は、裏付けるまで推測として扱う。本番の作業は宣言してから、戻せる形で行う"], "links": []}, {"id": "p2-099", "name": "障害復旧", "desc": ["リストア、切り戻し、代替手段への切り替えといった復旧手段は、手順を事前に検証する。リストアの所要時間は実測し、RTO に収まるかを確かめる。取っているだけで戻したことのないバックアップは、バックアップとして数えない", "データを過去の時点に戻すと、それ以降の入力と、対向システムへ連携済みのデータが食い違う。再入力の手順、対向への取消・再送の依頼方法、誤更新だけを直すデータ補正の手順と承認者まで決める", "ランサムウェアを想定し、隔離された書き換えられないバックアップを持つ"], "links": [{"title": "PostgreSQL設計ガイドライン: BCP/DR", "url": "https://future-architect.github.io/arch-guidelines/documents/forDB/postgresql_guidelines.html#bcp-dr"}, {"title": "はじめての非機能要件 可用性: バックアップとデータ保全", "url": "https://future-architect.github.io/arch-guidelines/documents/forNFR/availability.html#バックアップとデータ保全"}]}, {"id": "p2-100", "name": "ポストモーテム", "desc": ["直接の原因に加え、なぜ作り込んだか、なぜテストで見つからなかったかの両方を分析する。社内では非難しない文化で学びを共有する", "顧客には障害報告書として提出する: 事象、業務・件数・金額での影響範囲、原因、暫定対応、恒久対応と期限、再発防止策。速報と最終報告を分け、提出期限を守る。再発防止策は「注意する」「確認を徹底する」で終わらせず、仕組みの変更として書く", "対応の時系列記録を、ランブック・エラーアクションリストへ還元する。同じ障害の 2 回目は迷わず復旧できる状態にする"], "links": []}, {"id": "p2-101", "name": "引継ぎ", "desc": ["運用・障害対応の手順であるランブックと、発生しうるエラーと対応を並べたエラーアクションリストを、運用担当者がそのまま実行できる粒度で用意する。定常・非定型業務は引き継ぐ前に自動化・簡略化し、「運用で回避」とした暫定対応は台帳で管理して恒久対応につなげる", "顧客の運用部門・運用ベンダーには、運用設計書、手順書、監視定義、連絡体制、運用テストの結果を見る受入の基準と審査がある。様式と審査の時期を設計段階で確認し、運用担当者自身が運用テストを実施する期間を計画に入れる", "AI 前提で作ったシステムの保守を、だれがどの条件で引き継ぐかを確かめる。保守を担う組織が AI ツールを使えなくても読んで直せる構造・分量・ドキュメントにする。指示書・自動テスト・評価データを納品物に含めるかを顧客と決める"], "links": [{"title": "初めての運用引き継ぎ", "url": "https://future-architect.github.io/articles/20250507a/"}]}]}]}, {"name": "チームと運営", "topics": [{"name": "チームマネジメント", "nodes": [{"id": "p2-102", "name": "計画策定", "desc": ["顧客と合意したゴールをサブシステム単位の計画に落とし、スコープと、顧客の回答・対向の改修・環境の払い出しへの依存を洗い出す", "マイルストーンは、プロジェクトのマスタスケジュールと、対向システムの改修計画に合わせて置き、バッファを持たせる", "AI による生産性の変化を見積に織り込む。ただし効く実装・テストコード・定型ドキュメントと、効きにくい仕様の合意、調整、移行、受入対応を分けて見る。全体を一律に割り引かない", "工程の区切りは、契約と顧客の工程完了判定で先に決まっていることが多い。その枠の中で、画面や照会機能のように見せて確かめられるものは反復で進め、対向 I/F・データモデル・移行のように相手との合意と後戻りの費用が大きいものは先に固める"], "links": []}, {"id": "p2-103", "name": "ゴールの合意", "desc": ["顧客とは、成果物の一覧ではなく、いつまでにだれが何をできる状態になっているかでゴールを合意する。例えば「2月末に、対向との I/F 仕様が合意され、接続試験を始められる」", "反復で進めても、工程完了時に設計書・レビュー記録・テスト結果などの顧客標準の成果物を出せるようにする。請負の工程では仕様変更管理と両立させ、準委任でも何を決めたかを反復ごとに記録する", "期限に収まらない機能は、優先度を下げる、後の段階へ回すといった案を、業務への影響を添えて担当者と合意する。合意済みのスコープそのものを外すときは、決裁者の判断としてリーダーへ上げる"], "links": []}, {"id": "p2-104", "name": "予実管理", "desc": ["進捗は「着手した」「何割できた」ではなく、受入基準のテストが通った、レビュー済み、顧客確認済みという完了の定義を満たした成果物の数で測る。AI で実装は先に終わるため、PR 数やコード量を進捗の指標にしない", "滞留は、レビュー待ち・顧客の回答待ち・対向待ちに分けて数える。顧客の判断が要るものは、プロジェクトの課題管理に起票してつなぐ", "計画と実績の差は週次で見て、原因を見積の誤り、仕様変更、顧客回答・環境・対向の遅れによる前提の崩れに分ける。自チームで吸収できない遅れは、マイルストーンに響く前に、影響と選択肢を付けて PM へ上げる", "レビューの指摘、不具合の件数と見つかった工程と混入した工程、受入基準のテストの通過状況を、工程の判定に出せる形でまとめておく。集める項目は、プロジェクトの品質計画で決めた説明の方針に合わせる", "メンバーの勤怠と負荷の偏りも、予実と合わせて見る"], "links": []}, {"id": "p2-105", "name": "コミュニケーション設計", "desc": ["チーム内の同期の会議は減らし、進捗と判断はチャットと課題管理に残す。会議に出ていない人と AI エージェントにも、決めた内容が届く形にする", "チャンネルは、顧客を入れる場と内部だけの場に分ける。顧客との連絡手段、ファイル共有、顧客の資料の置き場所は、PJ 規範に沿って運用する"], "links": []}]}, {"name": "育成", "nodes": [{"id": "p2-106", "name": "フィードバック", "desc": ["教えるより問いかける。答えを渡さず、本人が考えて言語化するのを助ける", "フィードバックは気づいたときに、人格ではなく行動・成果物に向けて、具体的な事実に基づいて伝える。良い点も言語化する"], "links": []}, {"id": "p2-107", "name": "目標と意味づけ", "desc": ["本人のやりたいこと・キャリアを起点に、少し背伸びの役割・裁量を設計し、いまのタスクとのつながりを伝える。期初に決めて終わりにせず、1on1 で拾い直して目標とアサインに反映する", "役割やタスクを割り当てるときは、それがプロジェクトの何に効き、本人の次の成長の何につながるかを言葉にして渡す。意味の分からない作業は、AI に任せて通過させるだけになる"], "links": []}, {"id": "p2-108", "name": "経験の設計", "desc": ["デバッグ、設計の試行錯誤、障害調査のように若手が AI に任せて通過してしまう経験を、意図して経験させる。AI の出力を評価できる力は、自分で手を動かした経験からしか育たない", "「なぜこのコードで正しいと言えるのか」を説明させるレビューで、理解を伴わない採用を防ぐ", "顧客先常駐・長期の保守・同じ工程の繰り返しなど案件の都合で経験が偏る。次の案件・工程で何を積ませるかを、アサインの責任者へ伝えるところまでが育成"], "links": []}]}]}];
+const CONF = {"phase": "Phase 2", "key": "arch-roadmap-p2", "end": "Phase 3 シニアソフトウェアアーキテクトへ", "next": "phase3.html", "prev": "phase1.html", "prev_label": "Phase 1 自律的なエンジニア", "layout": [[["マインドセット"], ["設計原則", "アプリケーションアーキテクチャ"]], [["Web API", "システムI/F"], ["バッチ", "非同期"], ["データモデル", "DB"], ["UI/UX", "フロントエンド"], ["業務AI機能"]], [["認証認可", "セキュリティ"]], [["テスト"], ["インフラ", "IaC"], ["開発基盤"], ["AI駆動開発", "運用"]], [["チームマネジメント", "育成"]]], "notes": ["", "", "", "", "成果の単位を個人からチームへ広げる"], "axes": ["責任の範囲", "人と組織", "顧客とビジネス", "技術の判断", "扱う不確実性"], "axisNode": {"p2-001": "責任の範囲", "p2-002": "責任の範囲", "p2-003": "扱う不確実性", "p2-004": "責任の範囲", "p2-005": "人と組織", "p2-006": "技術の判断", "p2-007": "技術の判断", "p2-008": "技術の判断", "p2-009": "技術の判断", "p2-010": "技術の判断", "p2-011": "技術の判断", "p2-012": "技術の判断", "p2-013": "技術の判断", "p2-014": "扱う不確実性", "p2-015": "技術の判断", "p2-016": "技術の判断", "p2-017": "技術の判断", "p2-018": "技術の判断", "p2-019": "技術の判断", "p2-020": "技術の判断", "p2-021": "技術の判断", "p2-022": "技術の判断", "p2-023": "技術の判断", "p2-024": "技術の判断", "p2-025": "技術の判断", "p2-026": "顧客とビジネス", "p2-027": "技術の判断", "p2-028": "技術の判断", "p2-029": "技術の判断", "p2-030": "技術の判断", "p2-031": "技術の判断", "p2-032": "技術の判断", "p2-033": "扱う不確実性", "p2-034": "技術の判断", "p2-035": "技術の判断", "p2-036": "技術の判断", "p2-037": "技術の判断", "p2-038": "技術の判断", "p2-039": "扱う不確実性", "p2-040": "扱う不確実性", "p2-041": "技術の判断", "p2-042": "技術の判断", "p2-043": "技術の判断", "p2-044": "技術の判断", "p2-045": "技術の判断", "p2-046": "技術の判断", "p2-047": "技術の判断", "p2-048": "技術の判断", "p2-049": "技術の判断", "p2-050": "顧客とビジネス", "p2-051": "技術の判断", "p2-052": "技術の判断", "p2-053": "技術の判断", "p2-054": "技術の判断", "p2-055": "技術の判断", "p2-056": "技術の判断", "p2-057": "技術の判断", "p2-058": "技術の判断", "p2-059": "技術の判断", "p2-060": "技術の判断", "p2-061": "技術の判断", "p2-062": "技術の判断", "p2-063": "技術の判断", "p2-064": "技術の判断", "p2-065": "技術の判断", "p2-066": "責任の範囲", "p2-067": "技術の判断", "p2-068": "技術の判断", "p2-069": "技術の判断", "p2-070": "責任の範囲", "p2-071": "責任の範囲", "p2-072": "責任の範囲", "p2-073": "顧客とビジネス", "p2-074": "顧客とビジネス", "p2-075": "技術の判断", "p2-076": "技術の判断", "p2-077": "技術の判断", "p2-078": "技術の判断", "p2-079": "技術の判断", "p2-080": "技術の判断", "p2-081": "技術の判断", "p2-082": "技術の判断", "p2-083": "技術の判断", "p2-084": "技術の判断", "p2-085": "技術の判断", "p2-086": "技術の判断", "p2-087": "技術の判断", "p2-088": "責任の範囲", "p2-089": "責任の範囲", "p2-090": "顧客とビジネス", "p2-091": "責任の範囲", "p2-092": "技術の判断", "p2-093": "扱う不確実性", "p2-094": "扱う不確実性", "p2-095": "人と組織", "p2-096": "技術の判断", "p2-097": "責任の範囲", "p2-098": "責任の範囲", "p2-099": "責任の範囲", "p2-100": "責任の範囲", "p2-101": "責任の範囲", "p2-102": "人と組織", "p2-103": "顧客とビジネス", "p2-104": "人と組織", "p2-105": "人と組織", "p2-106": "人と組織", "p2-107": "人と組織", "p2-108": "人と組織", "p2-109": "技術の判断", "p2-110": "技術の判断"}, "axisGoal": {"技術の判断": "サブシステムの方式を決める", "責任の範囲": "サブシステムの成功に責任を持つ", "人と組織": "チームを牽引し育てる", "顧客とビジネス": "顧客と合意し調整する", "扱う不確実性": "要件を構造に落とす"}, "tags": {"性能": ["p2-028", "p2-043", "p2-052", "p2-072"], "セキュリティ": ["p2-059", "p2-060", "p2-061", "p2-062", "p2-063", "p2-064", "p2-065", "p2-066", "p2-067", "p2-068", "p2-069", "p2-078", "p2-077", "p2-091", "p2-055"]}};
+const KEY = CONF.key;
+
+// 値は 1=学習中(0点) 2=できる（推測）(0.5点) 3=できる（確信）(1点)
+const SKEY = KEY + '-self';
+const POINT = { 1: 0, 2: 0.5, 3: 1 };
+// 観点タグで絞ると、そのタグのノードだけを残して他を沈める。最初の tally より前に宣言しておく
+let activeTag = null;
+const TAGS = CONF.tags || {};
+const PASS = CONF.pass || 0.6; // そのフェーズの仕事を任され始める目安。ノードはすべて MUST なので到達は 100%。トピックが丸ごと 0 のうちは目安に達したとしない
+let self = {};
+try {
+  self = JSON.parse(localStorage.getItem(SKEY) || '{}') || {};
+} catch (e) { self = {}; }
+function saveSelf() { try { localStorage.setItem(SKEY, JSON.stringify(self)); } catch (e) {} }
+
+const nodes = [];
+const map = document.getElementById('map');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// 似たトピックは同じ行に寄せ、行ごとに幹を左右へ振る
+const LAYOUT = CONF.layout;
+const NOTES = CONF.notes;
+const topicSeq = []; // 幹がたどる順のトピック要素
+
+function nodeButton(band, t, n) {
+  const id = n.id;
+  const el = document.createElement('div');
+  el.className = 'node';
+  const ai = /AI/.test(n.name) && !/AI/.test(t.name) ? '<span class="ai">AI</span>' : '';
+  el.innerHTML = `<button type="button" class="chk" aria-label="${esc(n.name)}: できる（確信）" aria-pressed="false">✓</button>` +
+    `<button type="button" class="open"><span class="nm">${esc(n.name)}</span>${ai}</button>` +
+    `<span class="quick"><button type="button" data-c="2" title="できる（推測）" aria-label="${esc(n.name)}: できる（推測）">推測</button><button type="button" data-c="1" title="学習中" aria-label="${esc(n.name)}: 学習中">学習</button></span>`;
+  const rec = { id, band: band.name, topic: t.name, node: n, el, idx: nodes.length };
+  el.querySelector('.open').addEventListener('click', () => open(rec.idx));
+  el.querySelector('.chk').addEventListener('click', e => { e.stopPropagation(); toggleSelf(rec, 3); if (e.detail) e.currentTarget.blur(); });
+  el.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleSelf(rec, Number(b.dataset.c)); if (e.detail) b.blur(); }));
+  el.querySelector('.chk').title = 'できる（確信）にする';
+  if (!nodes.length) {
+    el.classList.add('coach');
+    el.insertAdjacentHTML('beforeend', '<span class="coachtip">□ を押すと「できる（確信）」。右の「推測」「学習」で途中の状態を付けられる</span>');
+  }
+  nodes.push(rec);
+  return el;
+}
+function group(band, t, cols, cls) {
+  const g = document.createElement('div');
+  g.className = `grp c${cols} ${cls}`;
+  t.nodes.forEach(n => g.appendChild(nodeButton(band, t, n)));
+  return g;
+}
+function topicBox(band, t, cls) {
+  const tp = document.createElement('div'); tp.className = `topic ${cls}`;
+  tp.innerHTML = `<span class="tn">${esc(t.name)}</span><small>${t.nodes.length} 項目</small>` +
+    `<span class="quick"><button type="button" data-c="3" title="すべてできる（確信）" aria-label="${esc(t.name)}の項目をすべてできる（確信）">確信</button><button type="button" data-c="2" title="すべてできる（推測）" aria-label="${esc(t.name)}の項目をすべてできる（推測）">推測</button><button type="button" data-c="1" title="すべて学習中" aria-label="${esc(t.name)}の項目をすべて学習中">学習</button></span>`;
+  tp.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', e => {
+    setTopic(band.name, t.name, Number(b.dataset.c)); if (e.detail) b.blur();
+  }));
+  tp.dataset.band = band.name; tp.dataset.topic = t.name;
+  return tp;
+}
+
+let side = 'C'; // 幹の現在位置
+DATA.forEach((band, bi) => {
+  const byName = Object.fromEntries(band.topics.map(t => [t.name, t]));
+  const rows = LAYOUT[bi] || band.topics.map(t => [t.name]);
+  const b = document.createElement('div');
+  b.className = 'band' + (side === 'R' ? ' rt' : '');
+  b.dataset.band = band.name;
+  b.innerHTML = `<span class="band-label"><b>${bi + 1}.</b>${esc(band.name)}</span><span class="band-note">${esc(NOTES[bi] || '')}</span>`;
+  map.appendChild(b);
+  rows.forEach(names => {
+    const ts = names.map(n => byName[n]);
+    const row = document.createElement('section');
+    if (ts.length === 1) {
+      const t = ts[0];
+      const flip = side === 'L'; // 前の行と反対側へ振る
+      row.className = 'row one' + (flip ? ' flip' : '');
+      const cols = (CONF.cols || {})[t.name] || (t.nodes.length >= 8 ? 4 : t.nodes.length >= 5 ? 3 : t.nodes.length >= 3 ? 2 : 1);
+      const tp = topicBox(band, t, '');
+      row.append(tp, group(band, t, cols, ''));
+      topicSeq.push(tp);
+      side = flip ? 'R' : 'L';
+    } else {
+      const rev = side === 'R';
+      row.className = 'row two' + (rev ? ' rev' : '');
+      const [a, c] = ts;
+      const ta = topicBox(band, a, 'a'), tb = topicBox(band, c, 'b');
+      const cw = t => (CONF.cols || {})[t.name] || (t.nodes.length >= 4 ? 2 : 1); // 群を2列に畳んで行の高さを抑える
+      row.append(group(band, a, cw(a), 'a'), ta, tb, group(band, c, cw(c), 'b'));
+      topicSeq.push(ta, tb);
+      side = rev ? 'L' : 'R';
+    }
+    map.appendChild(row);
+  });
+});
+if (CONF.prev) document.querySelector('.title-box').insertAdjacentHTML('beforebegin', `<a class="prev" href="${esc(CONF.prev)}">← ${esc(CONF.prev_label)}</a>`);
+const end = document.createElement('div'); end.className = 'end'; end.innerHTML = CONF.next ? `<span><a href="${esc(CONF.next)}">${esc(CONF.end)} →</a></span>` : `<span>${esc(CONF.end)}</span>`;
+map.appendChild(end);
+const svgNS = 'http://www.w3.org/2000/svg';
+const wires = document.createElementNS(svgNS, 'svg');
+wires.setAttribute('class', 'wires'); wires.setAttribute('aria-hidden', 'true');
+map.appendChild(wires);
+
+function drawWires() {
+  if (matchMedia('(max-width: 860px)').matches) { wires.innerHTML = ''; return; }
+  const mb = map.getBoundingClientRect();
+  wires.setAttribute('width', mb.width); wires.setAttribute('height', mb.height);
+  const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - mb.left, r: r.right - mb.left, t: r.top - mb.top, b: r.bottom - mb.top, cx: (r.left + r.right) / 2 - mb.left, cy: (r.top + r.bottom) / 2 - mb.top }; };
+  const R = 12;
+  // 角を丸めた折れ線: 下へ → 横へ → 下へ
+  const elbow = (x1, y1, x2, y2, ym) => {
+    if (Math.abs(x2 - x1) < 2) return `M${x1},${y1} L${x2},${y2}`;
+    const dx = Math.sign(x2 - x1), r = Math.min(R, Math.abs(x2 - x1) / 2);
+    return `M${x1},${y1} L${x1},${ym - r} Q${x1},${ym} ${x1 + dx * r},${ym} L${x2 - dx * r},${ym} Q${x2},${ym} ${x2},${ym + r} L${x2},${y2}`;
+  };
+  let spine = '', twigs = '', knots = '';
+  const title = box(document.querySelector('.title-box'));
+  let prev = { x: title.cx, y: title.b, el: null };
+  topicSeq.forEach(tp => {
+    const c = box(tp);
+    const sameRow = prev.el && prev.el.parentElement === tp.parentElement;
+    if (sameRow) {
+      const p = box(prev.el);
+      spine += p.cx < c.cx ? `M${p.r},${p.cy} L${c.l},${c.cy} ` : `M${p.l},${p.cy} L${c.r},${c.cy} `;
+    } else {
+      // 横移動は行の上の余白で行い、ノード群を横切らない
+      spine += elbow(prev.x, prev.y, c.cx, c.t, box(tp.parentElement).t + 7) + ' ';
+    }
+    prev = { x: c.cx, y: c.b, el: tp };
+  });
+  const e = box(document.querySelector('.end span'));
+  spine += elbow(prev.x, prev.y, e.cx, e.t, e.t - 24);
+  // トピックから群への枝
+  document.querySelectorAll('.row').forEach(row => {
+    row.querySelectorAll('.topic').forEach(tp => {
+      const cls = tp.classList.contains('b') ? '.grp.b' : tp.classList.contains('a') ? '.grp.a' : '.grp';
+      const g = box(row.querySelector(cls)), t = box(tp);
+      const right = g.cx > t.cx;
+      const x1 = right ? t.r : t.l, x2 = right ? g.l : g.r, mx = (x1 + x2) / 2;
+      twigs += `M${x1},${t.cy} C${mx},${t.cy} ${mx},${g.cy} ${x2},${g.cy} `;
+      knots += `<circle class="knot" cx="${x2}" cy="${g.cy}" r="4"/>`;
+    });
+  });
+  wires.innerHTML = `<path class="twig" d="${twigs}"/><path class="spine" d="${spine}"/>${knots}`;
+}
+
+function paint(rec) {
+  if (self[rec.id]) rec.el.dataset.c = self[rec.id]; else delete rec.el.dataset.c;
+  rec.el.querySelectorAll('.quick button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[rec.id])));
+  rec.el.querySelector('.chk').setAttribute('aria-pressed', String(self[rec.id] === 3));
+}
+function celebrate(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 700); }
+// すでに全ノードがその状態なら外し、そうでなければ全ノードをその状態にする
+function setTopic(band, topic, c) {
+  const recs = nodes.filter(r => r.band === band && r.topic === topic);
+  if (recs.some(r => self[r.id])) return;
+  const all = recs.every(r => self[r.id] === c);
+  const was = progress();
+  recs.forEach(r => { if (all) delete self[r.id]; else self[r.id] = c; paint(r); });
+  saveSelf(); tally(); cheer(recs[0].el, was);
+  if (cur >= 0 && !panel.hidden && recs.includes(nodes[cur])) open(cur);
+}
+function paintTopics() {
+  document.querySelectorAll('.topic').forEach(tp => {
+    const recs = nodes.filter(r => r.band === tp.dataset.band && r.topic === tp.dataset.topic);
+    tp.querySelectorAll('.quick button').forEach(b => b.setAttribute('aria-pressed', String(recs.every(r => self[r.id] === Number(b.dataset.c)))));
+    const state = recs.every(r => self[r.id] === 3) ? 'done' : recs.some(r => POINT[self[r.id]]) ? 'lit' : 'empty';
+    const before = tp.dataset.state;
+    tp.dataset.state = state === 'lit' ? 'touched' : state;
+    tp.classList.toggle('locked', recs.some(r => self[r.id]));
+    const done = recs.filter(r => self[r.id] === 3).length;
+    // 初見で数字が並ばないよう、手を付けるまでは「n ノード」のままにする
+    const small = tp.querySelector('small');
+    small.textContent = state === 'empty' && !done ? `${recs.length} 項目` : `${done} / ${recs.length}`;
+    small.title = `できる（確信）: ${recs.length} 項目中 ${done}`;
+    if (before && before !== tp.dataset.state && tp.dataset.state !== 'empty') celebrate(tp, 'lit');
+  });
+}
+function toggleSelf(rec, c) {
+  const was = progress();
+  if (self[rec.id] === c) delete self[rec.id]; else self[rec.id] = c;
+  if (self[rec.id] === 3) celebrate(rec.el, 'pop');
+  saveSelf(); paint(rec); tally(); cheer(rec.el, was);
+  if (cur === rec.idx && !panel.hidden) document.querySelectorAll('#pSelf button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[rec.id])));
+}
+// 開いた時点ですでに目安を越えている人には出さず、この画面で越えた瞬間だけ祝う
+let passedBefore = null;
+function party() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div');
+  box.className = 'party'; box.setAttribute('aria-hidden', 'true');
+  const vivid = ['#ffde00', '#ff2a85', '#00d2ff', '#00e676', '#ff6d00', '#b347ff'];
+  const pick = () => vivid[Math.floor(Math.random() * vivid.length)];
+  const shapes = ['rect', 'rect', 'star', 'spark', 'tri'];
+  [['left', '56px', 1], ['right', 'calc(100vw - 56px)', -1]].forEach(([side, x, dir]) => {
+    const y = 74;
+    const popper = document.createElement('i');
+    popper.className = `popper ${side}`;
+    popper.style.cssText = `left:${x};top:${y}vh`;
+    const rays = document.createElement('i');
+    rays.className = `rays ${side}`;
+    rays.style.cssText = `left:calc(${x} + ${dir * 34}px);top:calc(${y}vh - 34px)`;
+    box.append(popper, rays);
+    for (let i = 0; i < 42; i++) {
+      const c = document.createElement('i');
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const ribbon = shape === 'rect' && Math.random() < .45;
+      const w = ribbon ? 6 : 11 + Math.random() * 7;
+      const h = ribbon ? 20 + Math.random() * 10 : w;
+      c.className = `cf ${shape}`;
+      c.style.cssText = `left:calc(${x} + ${dir * 26}px);top:calc(${y}vh - 26px);background:${pick()};--w:${w}px;--h:${h}px;--dx:${dir * (16 + Math.random() * 54)}vw;--up:${-38 - Math.random() * 38}vh;--t:${2.2 + Math.random() * 1.4}s;--d:${.08 + Math.random() * .22}s;--spin:${.55 + Math.random() * .6}s`;
+      box.appendChild(c);
+    }
+  });
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('i');
+    b.className = 'bl';
+    b.style.cssText = `left:${5 + Math.random() * 90}vw;--w:${40 + Math.random() * 20}px;--bg:${vivid[i % vivid.length]};--dx:${(Math.random() - .5) * 22}vw;--t:${3.8 + Math.random() * 2}s;--d:${Math.random() * .9}s;--sway:${1.4 + Math.random()}s`;
+    box.appendChild(b);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 7500);
+}
+// 中心からの横位置、幅、色、遅れ、揺れの周期、奥の列で高くする分。紐の先が枠に収まる範囲に集める
+const BALLOONS = [[0, 46, '#ffde00', .05, 1.7, 0], [-38, 40, '#ff2a85', .12, 1.5, 0], [38, 40, '#00d2ff', .2, 1.3, 0], [-20, 38, '#00e676', .26, 1.6, 38], [20, 38, '#ff6d00', .3, 1.4, 38], [-48, 36, '#b347ff', .36, 1.5, 48], [48, 36, '#ff2a85', .4, 1.7, 48], [-24, 36, '#00d2ff', .46, 1.4, 86], [24, 36, '#ffde00', .5, 1.6, 86]];
+function floatUp(el, text, count) {
+  const at = el.getBoundingClientRect();
+  const x = Math.min(Math.max(at.left + at.width / 2, 90), innerWidth - 90), y = at.top;
+  const box = document.createElement('div');
+  box.className = 'party'; box.setAttribute('aria-hidden', 'true');
+  const step = document.createElement('div');
+  step.className = 'step';
+  step.style.cssText = `left:${x}px;top:${y}px;--rise:${Math.min(Math.max(y - 130, 90), 260)}px`;
+  // 奥の列から先に並べて、手前の風船を上に描く
+  step.innerHTML = BALLOONS.slice(0, count).reverse()
+    .map(([cx, w, bg, d, sway, up]) => `<i class="bl" style="left:${cx - w / 2}px;--up:${up}px;--w:${w}px;--bg:${bg};--d:${d}s;--sway:${sway}s"></i>`).join('') + `<span class="sign">${text}</span>`;
+  box.appendChild(step);
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 3200);
+}
+function grandParty() {
+  const layer = (cls, html) => {
+    const box = document.createElement('div');
+    box.className = cls; box.setAttribute('aria-hidden', 'true'); box.innerHTML = html;
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 6100);
+  };
+  layer('party', '<div class="grand ray"></div>');
+  layer('party front', `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(document.querySelector('.title-box').textContent)}</small>全て到達しました！</span></div>`);
+  [0, 900, 1800].forEach(ms => setTimeout(party, ms));
+}
+const cheered = new Set(); // 付け外しを繰り返しても、開いている間は節目ごとに1回だけ出す
+const progress = () => { const sc = scores(); return { any: nodes.some(r => self[r.id]), pct: Math.round(sc.rate * 100), pass: !!sc.pass, rate: sc.rate, all: sc.rate >= 1 }; };
+function cheer(el, was) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const now = progress();
+  // 一括チェックで節目をまとめて越えたら、一番上の節目だけを祝う
+  const hit = [
+    ['all', !was.all && now.all, grandParty],
+    ['pass', !was.pass && now.pass, () => {}], // 紙吹雪は tally が出す
+    // 四捨五入した値で見ると、59.5% で風船、直後の1件で紙吹雪と続けて出てしまう
+    ['60', was.rate < PASS && now.rate >= PASS, () => floatUp(el, `${Math.round(PASS * 100)}% 到達！`, 9)],
+    ['30', was.pct < 30 && now.pct >= 30, () => floatUp(el, '30% 到達！', 7)],
+    ['10', was.pct < 10 && now.pct >= 10, () => floatUp(el, '10% 到達！', 5)],
+    ['first', !was.any && now.any, () => floatUp(el, '最初の一歩！', 3)],
+  ].find(([, crossed]) => crossed);
+  if (!hit || cheered.has(hit[0])) return;
+  cheered.add(hit[0]); hit[2]();
+}
+function scores() {
+  const topics = [];
+  nodes.forEach(r => {
+    let t = topics[topics.length - 1];
+    if (!t || t.name !== r.topic || t.band !== r.band) topics.push(t = { band: r.band, name: r.topic, got: 0, max: 0 });
+    t.max += 1; t.got += POINT[self[r.id]] || 0;
+  });
+  const got = topics.reduce((a, t) => a + t.got, 0), max = topics.reduce((a, t) => a + t.max, 0);
+  const zero = topics.filter(t => t.got === 0);
+  const axes = CONF.axes.map(name => ({ name, got: 0, max: 0 }));
+  nodes.forEach(r => {
+    const a = axes.find(x => x.name === CONF.axisNode[r.id]);
+    if (a) { a.max += 1; a.got += POINT[self[r.id]] || 0; }
+  });
+  return { topics, axes, rate: max ? got / max : 0, zero, pass: max && got / max >= PASS && !zero.length };
+}
+function tally() {
+  if (typeof paintTopics === 'function') paintTopics();
+  if (typeof paintTagbar === 'function' && document.getElementById('tagbar')) paintTagbar();
+  const sc = scores();
+  const done = nodes.filter(r => self[r.id] === 3).length;
+  const msg = sc.rate >= 1 ? `${CONF.phase} に到達` : sc.pass ? '任され始める目安に到達 ✓' : sc.rate >= PASS ? '未着手のスキルを埋めると目安に到達' : `任され始める目安 ${Math.round(PASS * 100)}%`;
+  const el = document.getElementById('tally');
+  if (!el.firstChild) el.innerHTML = '<span class="pct"></span><div class="gauge" role="img"><i></i><b class="mark"><span></span></b></div><span class="cnt"></span>';
+  el.querySelector('.pct').textContent = `${Math.round(sc.rate * 100)}%`;
+  const g = el.querySelector('.gauge');
+  g.classList.toggle('ok', !!sc.pass);
+  if (passedBefore === false && sc.pass && sc.rate < 1) party(); // 100% は cheer が出す
+  passedBefore = !!sc.pass;
+  g.setAttribute('aria-label', `達成度 ${Math.round(sc.rate * 100)}%。${msg}`);
+  g.querySelector('i').style.width = `${(sc.rate * 100).toFixed(1)}%`;
+  g.querySelector('.mark').style.left = `${PASS * 100}%`;
+  g.querySelector('.mark span').textContent = msg;
+  el.querySelector('.cnt').textContent = `できる（確信） ${done} / ${nodes.length}`;
+  document.body.classList.toggle('fresh', !nodes.some(r => self[r.id]));
+}
+nodes.forEach(paint); tally();
+
+// 検索と絞り込み
+function paintTagbar() {
+  const bar = document.getElementById('tagbar');
+  const names = Object.keys(TAGS);
+  if (!names.length) { bar.hidden = true; return; }
+  bar.innerHTML = '<span class="lbl"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>絞り込み</span>' + names.map(t => {
+    const ids = TAGS[t], done = ids.filter(id => self[id] === 3).length;
+    return `<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${activeTag === t}">${esc(t)}<b>${done}/${ids.length}</b></button>`;
+  }).join('');
+  bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    activeTag = activeTag === b.dataset.tag ? null : b.dataset.tag; paintTagbar(); filter();
+  }));
+}
+function filter() {
+  const inTag = activeTag ? new Set(TAGS[activeTag]) : null;
+  nodes.forEach(r => {
+    const match = !inTag || inTag.has(r.id);
+    r.el.classList.toggle('dim', !match);
+    r.el.classList.toggle('hit', !!inTag && match);
+  });
+}
+// パネル
+const panel = document.getElementById('panel'), scrim = document.getElementById('scrim');
+let cur = -1;
+function open(i) {
+  if (cur >= 0) nodes[cur].el.classList.remove('cur');
+  cur = (i + nodes.length) % nodes.length;
+  const r = nodes[cur];
+  r.el.classList.add('cur');
+  r.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  document.getElementById('pCrumb').textContent = `${r.band} › ${r.topic}`;
+  document.getElementById('pTitle').textContent = r.node.name;
+  document.getElementById('pMeta').textContent = `${cur + 1} / ${nodes.length}`;
+  document.getElementById('pDesc').innerHTML = r.node.desc.map(d => `<li>${esc(d)}</li>`).join('') || '<li>説明なし</li>';
+  const links = r.node.links || [];
+  document.getElementById('pLearn').hidden = !links.length;
+  document.getElementById('pLinks').innerHTML = links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.title)}</a></li>`).join('');
+  document.querySelectorAll('#pSelf button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[r.id])));
+  panel.hidden = false; scrim.hidden = false;
+}
+function close() {
+  panel.hidden = true; scrim.hidden = true;
+  if (cur >= 0) { nodes[cur].el.classList.remove('cur'); nodes[cur].el.querySelector('.open').focus({ preventScroll: true }); }
+}
+function setSelf(c) {
+  if (cur < 0) return;
+  toggleSelf(nodes[cur], c);
+  document.querySelectorAll('#pSelf button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.c) === self[nodes[cur].id])));
+}
+document.querySelectorAll('#pSelf button').forEach(b => b.addEventListener('click', () => setSelf(Number(b.dataset.c))));
+document.getElementById('pClose').addEventListener('click', close);
+scrim.addEventListener('click', close);
+document.getElementById('pPrev').addEventListener('click', () => open(cur - 1));
+document.getElementById('pNext').addEventListener('click', () => open(cur + 1));
+document.addEventListener('keydown', e => {
+  if (panel.hidden) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowRight' || e.key === 'j') open(cur + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'k') open(cur - 1);
+  else if (e.key === '1' || e.key === '2' || e.key === '3') setSelf(4 - Number(e.key)); // 保存値は 3=確信 だが、キーは画面の並び順に合わせる
+});
+
+// 結果のコピー
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);
+}
+// 診断結果
+const rSaved = document.getElementById('rSaved');
+const result = document.getElementById('result'), rScrim = document.getElementById('rScrim');
+// 図の並びを上下に反転し、頂点を真上に置く。真上が顧客とビジネスになる
+function radar(sc) {
+  const W = 720, H = 520, cx = W / 2, cy = H / 2 + 14, R = 150, ax = sc.axes, n = ax.length;
+  const rate = a => a.max ? a.got / a.max : 0;
+  const pt = (i, v) => { const t = -Math.PI / 2 + Math.PI / n + i * 2 * Math.PI / n; return [cx + Math.cos(t) * R * v, cy - Math.sin(t) * R * v]; };
+  const poly = f => ax.map((a, i) => pt(i, f(a)).map(x => x.toFixed(1)).join(',')).join(' ');
+  let g = '';
+  [0.2, 0.4, 0.6, 0.8, 1].forEach(v => { g += `<polygon class="ring" points="${poly(() => v)}"/>`; });
+  g += `<polygon class="pass" points="${poly(() => PASS)}"/>`;
+  ax.forEach((a, i) => { const [x, y] = pt(i, 1); g += `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; });
+  g += `<polygon class="area" points="${poly(rate)}"/>`;
+  ax.forEach((a, i) => {
+    const [x, y] = pt(i, rate(a)); g += `<circle class="pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`;
+    const [lx, ly] = pt(i, 1.2);
+    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
+    const ok = rate(a) >= PASS;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly - 10).toFixed(1)}" text-anchor="${anchor}" class="ax">${esc(a.name)} <tspan class="${ok ? 'axok' : 'axv'}">${Math.round(rate(a) * 100)}%${ok ? ' ✓' : ''}</tspan></text>`;
+    g += `<text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" text-anchor="${anchor}" class="goal">${esc((CONF.axisGoal || {})[a.name] || '')}</text>`;
+  });
+  // 破線と外周が何を表すかを、真上の軸の脇に書く
+  const top = ax.findIndex((a, i) => pt(i, 1)[1] === Math.min(...ax.map((b, j) => pt(j, 1)[1])));
+  const [px, py] = pt(top, PASS), [ox, oy] = pt(top, 1);
+  g += `<text class="tick" x="${px + 8}" y="${py + 4}">任され始める ${Math.round(PASS * 100)}%</text>`;
+  g += `<text class="tick" x="${ox + 8}" y="${oy + 14}">到達 100%</text>`;
+  document.getElementById('radar').innerHTML = g;
+}
+function paintResult() {
+  const sc = scores();
+  document.getElementById('rScore').innerHTML =
+    `<span>達成度 <b>${Math.round(sc.rate * 100)}%</b></span><span class="verdict ${sc.pass ? 'ok' : 'ng'}">${sc.rate >= 1 ? `${esc(CONF.phase)} に到達しています` : sc.pass ? '任され始める目安に達しています' : sc.rate >= PASS ? '未着手のスキルを埋めると目安に達します' : 'まだ任され始める目安に届いていません'}</span>`;
+  radar(sc);
+  document.getElementById('rNote').textContent = '橙の破線を越えた軸は、その方向の仕事を任され始めてよい水準です。';
+}
+function showResult() {
+  rSaved.hidden = true; saveIdle();
+  paintResult();
+  result.hidden = false; rScrim.hidden = false;
+  document.getElementById('rClose').focus();
+}
+function hideResult() { result.hidden = true; rScrim.hidden = true; }
+document.getElementById('showResult').addEventListener('click', showResult);
+document.getElementById('rClose').addEventListener('click', hideResult);
+rScrim.addEventListener('click', hideResult);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.isComposing && !result.hidden) hideResult(); });
+document.getElementById('rCopy').addEventListener('click', () => {
+  const sc = scores();
+  const lines = [`# ${CONF.phase} 自己診断`, '', `達成度 ${Math.round(sc.rate * 100)}% / 任され始める目安 ${Math.round(PASS * 100)}% / ${sc.rate >= 1 ? '到達' : sc.pass ? '目安に達した' : '目安に未達'}`, ''];
+  sc.axes.forEach(a => lines.push(`- ${a.name}: ${a.max ? Math.round(a.got / a.max * 100) : 0}%`));
+  lines.push('');
+  const LABEL = { 3: 'できる（確信）', 2: 'できる（推測）', 1: '学習中', 0: '未着手' };
+  // 100% のトピックは全ノードができる（確信）なので、内訳を省いて短くする
+  sc.topics.forEach(t => {
+    lines.push(`- ${t.band} / ${t.name}: ${Math.round(t.got / t.max * 100)}%`);
+    if (t.got === t.max) return;
+    const ns = nodes.filter(r => r.band === t.band && r.topic === t.name);
+    [3, 2, 1, 0].forEach(c => {
+      const hit = ns.filter(r => (self[r.id] || 0) === c).map(r => r.node.name);
+      if (hit.length) lines.push(`  - ${LABEL[c]}: ${hit.join('、')}`);
+    });
+  });
+  lines.push('', dataLine());
+  navigator.clipboard.writeText(lines.join('\n')).then(() => toast('診断結果をコピーしました'), () => toast('コピーできませんでした'));
+});
+
+// 診断の復元。ノード名は改名で変わるので、コピーの末尾に ID の番号を載せて復元に使う
+const PREFIX = nodes[0].id.split('-')[0];
+function dataLine() {
+  const parts = [3, 2, 1].map(c => {
+    const nums = nodes.filter(r => self[r.id] === c).map(r => Number(r.id.split('-')[1])).sort((a, b) => a - b);
+    const runs = [];
+    nums.forEach(n => { const l = runs[runs.length - 1]; if (l && l[1] === n - 1) l[1] = n; else runs.push([n, n]); });
+    return runs.length ? ` ${c}=${runs.map(([a, b]) => a === b ? a : `${a}-${b}`).join(',')}` : '';
+  });
+  return `復元用データ: ${PREFIX}${parts.join('')}`;
+}
+function parseResult(text) {
+  const data = text.match(/復元用データ: *(p\d)((?: +[123]=[\d,-]+)*)/);
+  const head = text.match(/(Phase \d) 自己診断/);
+  const phase = data ? `Phase ${data[1].slice(1)}` : head && head[1];
+  if (!phase) return { error: '診断結果として読み取れませんでした。「診断結果をコピー」でコピーした全文を貼り付けてください' };
+  if (phase !== CONF.phase) return { error: `${phase} の診断結果です。${phase} のページで復元してください` };
+  const got = {};
+  let missed = 0;
+  if (data) {
+    const known = new Set(nodes.map(r => r.id));
+    data[2].trim().split(/ +/).filter(Boolean).forEach(part => {
+      const [c, list] = part.split('=');
+      list.split(',').filter(Boolean).forEach(run => {
+        const [a, b = a] = run.split('-').map(Number);
+        for (let n = a; n <= Math.min(b, 999); n++) {
+          const id = `${PREFIX}-${String(n).padStart(3, '0')}`;
+          if (known.has(id)) got[id] = Number(c); else missed++;
+        }
+      });
+    });
+    return { got, missed };
+  }
+  // 末尾の復元用データが欠けた文面は、スキル名とノード名で引く
+  const STATE = { 'できる（確信）': 3, 'できる（推測）': 2, '学習中': 1 };
+  let recs = null, seen = 0;
+  text.split(/\r?\n/).forEach(l => {
+    const t = l.match(/ \/ (.+): (\d+)%\s*$/);
+    if (t) {
+      recs = nodes.filter(r => r.topic === t[1]);
+      if (recs.length) seen++; else missed++;
+      if (t[2] === '100') recs.forEach(r => { got[r.id] = 3; });
+      return;
+    }
+    const m = l.match(/(できる（確信）|できる（推測）|学習中): (.+)$/);
+    if (!m || !recs || !recs.length) return;
+    m[2].trim().split('、').forEach(name => {
+      const r = recs.find(x => x.node.name === name);
+      if (r) got[r.id] = STATE[m[1]]; else missed++;
+    });
+  });
+  return seen ? { got, missed } : { error: 'スキルごとの結果が見つかりません。コピーした全文を貼り付けてください' };
+}
+
+const SAVES = KEY + '-saves';
+function readSaves() { try { const v = JSON.parse(localStorage.getItem(SAVES) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function writeSaves(list) {
+  try { localStorage.setItem(SAVES, JSON.stringify(list)); return true; } catch (e) { toast('ブラウザに保存できませんでした'); return false; }
+}
+const marks = s => nodes.filter(r => s[r.id]).map(r => r.id + s[r.id]).join();
+const stamp = at => new Date(at).toLocaleString('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+// 名前は後から変えられて重複もするので、保存した時刻 at を識別子にする
+function addSave(name) {
+  const list = readSaves();
+  let at = Date.now();
+  while (list.some(s => s.at === at)) at++;
+  return writeSaves([{ name, at, self: { ...self } }, ...list]) ? at : 0;
+}
+// 復元は今の診断を置き換えるので、どこにも保存されていなければ先に残して戻せるようにする
+function unsaved(next) {
+  const now = marks(self);
+  return now && now !== marks(next) && !readSaves().some(s => marks(s.self) === now);
+}
+const askDlg = document.getElementById('askDlg');
+let pending = null;
+function askLoad(next, missed) {
+  pending = () => { if (load(next, missed)) { loadDlg.close(); showResult(); } };
+  if (unsaved(next)) { askDlg.showModal(); document.getElementById('askNo').focus(); } else pending();
+}
+document.getElementById('askYes').addEventListener('click', () => { askDlg.close(); pending(); });
+document.getElementById('askNo').addEventListener('click', () => askDlg.close());
+function load(next, missed = 0) {
+  const keep = unsaved(next);
+  if (keep) {
+    if (!addSave(`復元前の診断 ${stamp(Date.now())}`)) return false;
+  }
+  const known = new Set(nodes.map(r => r.id));
+  self = Object.fromEntries(Object.entries(next).filter(([id]) => known.has(id)));
+  saveSelf(); nodes.forEach(paint);
+  passedBefore = null; // 復元で目安を越えても祝わない
+  tally(); paintResult();
+  result.scrollTop = 0;
+  toast('診断を復元しました' + (missed ? `。今のロードマップに無い ${missed} 件は除きました` : keep ? '。直前の診断も保存してあります' : ''));
+  return true;
+}
+function nameCell(s, cell, acts, edit) {
+  const show = () => {
+    cell.innerHTML = `<button type="button" title="名前を変える">${esc(s.name)}</button>`;
+    cell.firstChild.addEventListener('click', () => nameCell(s, cell, acts, true));
+    acts.setAttribute('aria-label', s.name);
+  };
+  if (!edit) { show(); return; }
+  cell.innerHTML = '<input type="text" maxlength="60" aria-label="診断の名前">';
+  const box = cell.firstChild;
+  box.value = s.name;
+  let done = false;
+  const finish = commit => {
+    if (done) return;
+    done = true;
+    const name = box.value.trim();
+    if (commit && name && name !== s.name && writeSaves(readSaves().map(x => x.at === s.at ? { ...x, name } : x))) s.name = name;
+    show();
+  };
+  // 一覧ごと描き直すと、入力の直後に押したボタンが消えて効かなくなるので、この欄だけを戻す
+  box.addEventListener('blur', () => finish(true));
+  box.addEventListener('keydown', e => {
+    if (e.isComposing || (e.key !== 'Enter' && e.key !== 'Escape')) return;
+    e.preventDefault(); e.stopPropagation();
+    finish(e.key === 'Enter'); cell.firstChild.focus();
+  });
+  box.focus(); box.select();
+}
+function paintSaves() {
+  const list = readSaves(), ul = document.getElementById('rSaveList');
+  document.getElementById('rSaves').hidden = !list.length;
+  ul.innerHTML = '';
+  list.forEach(s => {
+    const rate = nodes.reduce((a, r) => a + (POINT[s.self[r.id]] || 0), 0) / nodes.length;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="sn"></span><span class="sm">達成度 ${Math.round(rate * 100)}%${s.name.includes(stamp(s.at)) ? '' : `　${stamp(s.at)}`}</span><span class="confirm" role="group"><button class="btn" type="button">復元する</button><button class="btn warn" type="button">削除</button></span>`;
+    const acts = li.querySelector('.confirm'), [bLoad, bDel] = acts.querySelectorAll('button');
+    bLoad.addEventListener('click', () => askLoad(s.self));
+    bDel.addEventListener('click', () => {
+      acts.innerHTML = '削除しますか? <button class="btn warn" type="button">削除する</button><button class="btn" type="button">やめる</button>';
+      const [yes, no] = acts.querySelectorAll('button');
+      yes.addEventListener('click', () => { writeSaves(readSaves().filter(x => x.at !== s.at)); paintSaves(); });
+      no.addEventListener('click', () => paintSaves());
+      no.focus();
+    });
+    ul.appendChild(li);
+    nameCell(s, li.querySelector('.sn'), acts);
+  });
+}
+const rSave = document.getElementById('rSave');
+function saveIdle() { clearTimeout(saveIdle.t); rSave.classList.remove('done'); rSave.textContent = '診断結果を保存'; }
+rSave.addEventListener('click', () => {
+  const at = addSave(stamp(Date.now()));
+  if (!at) return;
+  rSave.textContent = '✓ 保存しました'; rSave.classList.add('done'); celebrate(rSave, 'pop');
+  clearTimeout(saveIdle.t); saveIdle.t = setTimeout(saveIdle, 2000);
+  rSaved.hidden = false; celebrate(rSaved, 'in');
+  rSaved.querySelector('.ok').textContent = '✓ 保存しました';
+  nameCell(readSaves().find(s => s.at === at), rSaved.querySelector('.sn'), rSaved.lastElementChild, true);
+});
+const loadDlg = document.getElementById('loadDlg'), rText = document.getElementById('rText'), rErr = document.getElementById('rErr');
+document.getElementById('loadOpen').addEventListener('click', () => {
+  more.open = false; sRestore();
+  rText.value = ''; rErr.hidden = true; paintSaves();
+  loadDlg.showModal(); rText.focus();
+});
+document.getElementById('loadClose').addEventListener('click', () => loadDlg.close());
+loadDlg.addEventListener('click', e => { if (e.target === loadDlg) loadDlg.close(); });
+document.getElementById('rLoadRun').addEventListener('click', () => {
+  const r = parseResult(rText.value);
+  rErr.hidden = !r.error; rErr.textContent = r.error || '';
+  if (!r.error) askLoad(r.got, r.missed);
+});
+
+const sResetWrap = document.getElementById('sResetWrap');
+function bindSReset() {
+  document.getElementById('sReset').addEventListener('click', () => {
+    sResetWrap.innerHTML = '<span class="confirm">診断を消しますか? <button class="btn warn" id="sYes" type="button">消す</button><button class="btn" id="sNo" type="button">やめる</button></span>';
+    document.getElementById('sYes').addEventListener('click', () => { self = {}; saveSelf(); nodes.forEach(paint); tally(); sRestore(); more.open = false; toast('診断を消しました'); });
+    document.getElementById('sNo').addEventListener('click', sRestore);
+  });
+}
+function sRestore() { sResetWrap.innerHTML = '<button class="btn warn" id="sReset" type="button">診断をリセット</button>'; bindSReset(); }
+bindSReset();
+const help = document.getElementById('help');
+document.getElementById('helpOpen').addEventListener('click', () => { more.open = false; help.showModal(); });
+document.getElementById('helpClose').addEventListener('click', () => help.close());
+help.addEventListener('click', e => { if (e.target === help) help.close(); });
+const more = document.getElementById('more');
+// 確認表示へ差し替えると押したボタンが DOM から外れ contains で判定できないため、経路で見る
+document.addEventListener('click', e => { if (more.open && !e.composedPath().includes(more)) { more.open = false; sRestore(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && more.open) { more.open = false; sRestore(); more.querySelector('summary').focus(); } });
+nodes.forEach(paint); tally();
+
+// トップページから #topic=名前 か #band=名前 で来たとき、そこを見せる
+function jumpToTopic() {
+  const m = location.hash.match(/^#(topic|band)=(.+)$/);
+  if (!m) return;
+  const name = decodeURIComponent(m[2]);
+  const hit = m[1] === 'topic' ? topicSeq.find(t => t.dataset.topic === name)
+    : [...document.querySelectorAll('.band')].find(b => b.dataset.band === name);
+  if (!hit) return;
+  hit.scrollIntoView({ block: m[1] === 'topic' ? 'center' : 'start' });
+  const el = m[1] === 'topic' ? hit : hit.querySelector('.band-label');
+  el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump');
+  setTimeout(() => el.classList.remove('jump'), 2500);
+}
+addEventListener('hashchange', jumpToTopic);
+addEventListener('resize', drawWires);
+drawWires();
+// フォントが入ると行の高さが変わるので、位置合わせはその後に行う
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawWires(); jumpToTopic(); }); else jumpToTopic();
+</script>

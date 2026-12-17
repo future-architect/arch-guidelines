@@ -20,6 +20,10 @@ jobs:
       - name: Lint
         run: |
           npm run lint
+      - name: Check generated roadmap
+        run: |
+          python3 documents/forRoadmap/generator/build.py
+          git diff --exit-code -- documents/forRoadmap/components/data
       - name: Build
         run: |
           npm run build

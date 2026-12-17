@@ -370,7 +370,7 @@ export default defineConfig({
 
     return head;
   },
-  srcExclude: ["./README.md", "**/CLAUDE.md"],
+  srcExclude: ["./README.md", "**/CLAUDE.md", "documents/forRoadmap/source/**"],
   base: "/arch-guidelines/",
   themeConfig: {
     siteTitle: "Future <wbr>Architecture Guidelines",

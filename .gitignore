@@ -8,3 +8,5 @@ node_modules
 *:Zone.Identifier
 
 /.vitepress/cache
+
+__pycache__/

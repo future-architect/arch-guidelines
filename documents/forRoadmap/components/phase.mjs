@@ -427,20 +427,27 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     root.appendChild(box);
     setTimeout(() => box.remove(), 3200);
   }
-  function grandParty() {
-    const layer = (cls, html) => {
-      const box = document.createElement("div");
-      box.className = cls;
-      box.setAttribute("aria-hidden", "true");
-      box.innerHTML = html;
-      root.appendChild(box);
-      setTimeout(() => box.remove(), 6100);
-    };
-    layer("party", '<div class="grand ray"></div>');
+  function layer(cls, html) {
+    const box = document.createElement("div");
+    box.className = cls;
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = html;
+    root.appendChild(box);
+    setTimeout(() => box.remove(), 6100);
+  }
+  function signboard(text) {
     layer(
       "party front",
-      `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(root.querySelector(".title-box").textContent)}</small>全て到達しました！</span></div>`,
+      `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(root.querySelector(".title-box").textContent)}</small>${text}</span></div>`,
     );
+  }
+  function passParty() {
+    signboard("目安に到達しました！");
+    party();
+  }
+  function grandParty() {
+    layer("party", '<div class="grand ray"></div>');
+    signboard("全て到達しました！");
     [0, 900, 1800].forEach((ms) => setTimeout(party, ms));
   }
   const cheered = new Set(); // 付け外しを繰り返しても、開いている間は節目ごとに1回だけ出す
@@ -460,14 +467,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     // 一括チェックで節目をまとめて越えたら、一番上の節目だけを祝う
     const hit = [
       ["all", !was.all && now.all, grandParty],
-      [
-        "pass",
-        !was.pass && now.pass,
-        () => {
-          party();
-          floatUp(el, `${esc(CONF.phase)} の目安に到達！`, 9);
-        },
-      ],
+      ["pass", !was.pass && now.pass, passParty],
       // 四捨五入した値で見ると、59.5% で風船、直後の1件で紙吹雪と続けて出てしまう
       [
         "60",

@@ -66,6 +66,7 @@ onBeforeUnmount(() => leaving.abort());
         <div class="head">
           <div class="title-box">{{ page.goal }}</div>
           <p class="lede">{{ page.lede }}</p>
+          <p class="enough">6割ほどで任され始める。すべてそろえば達人。</p>
         </div>
       </div>
     </div>

@@ -1,12 +1,12 @@
-"""source/ の Markdown から、トップページと各フェーズのページを public/documents/forRoadmap/ に生成する。"""
-import json, re, html, pathlib
+"""source/ の Markdown から、画面の部品が読む components/data/*.json を生成する。"""
+import json, re, pathlib
 here = pathlib.Path(__file__).resolve().parent
-OUT = here.parents[2] / 'public/documents/forRoadmap'
+OUT = here.parent / 'components/data'
 
 PHASES = {
     'phase1': dict(
         src='phase1.md', phase='Phase 1', goal='自律的なエンジニア', key='arch-roadmap-p1',
-        title='エンジニアロードマップ Phase 1', end='Phase 2 ソフトウェアアーキテクトへ', next='phase2.html',
+        end='Phase 2 ソフトウェアアーキテクトへ', next='phase2.html',
         lede='AI と協働して担当領域を自走で完遂し、顧客と小さなチームから信頼される。',
         layout=[
             [['マインドセット', 'セルフマネジメント'], ['仕様の読み解き', 'チームでの協働']],
@@ -25,7 +25,7 @@ PHASES = {
         ]),
     'phase2': dict(
         src='phase2.md', phase='Phase 2', goal='ソフトウェアアーキテクト', key='arch-roadmap-p2',
-        title='ソフトウェアアーキテクトロードマップ Phase 2', end='Phase 3 シニアソフトウェアアーキテクトへ', next='phase3.html', prev='phase1.html', prev_label='Phase 1 自律的なエンジニア',
+        end='Phase 3 シニアソフトウェアアーキテクトへ', next='phase3.html', prev='phase1.html', prev_label='Phase 1 自律的なエンジニア',
         lede='チームを技術力で牽引し、サブシステムの成功に責任を持つ。',
         layout=[
             [['マインドセット'], ['設計原則', 'アプリケーションアーキテクチャ']],
@@ -43,7 +43,7 @@ PHASES = {
         ]),
     'phase3': dict(
         src='phase3.md', phase='Phase 3', goal='シニアソフトウェアアーキテクト', key='arch-roadmap-p3',
-        title='シニアソフトウェアアーキテクトロードマップ Phase 3', prev='phase2.html', prev_label='Phase 2 ソフトウェアアーキテクト', end='到達点: ビジネス責任を負い、テクノロジーで組織を牽引するシニアソフトウェアアーキテクト',
+        prev='phase2.html', prev_label='Phase 2 ソフトウェアアーキテクト', end='到達点: ビジネス責任を負い、テクノロジーで組織を牽引するシニアソフトウェアアーキテクト',
         lede='ビジネスに踏み込み、技術的判断に責任を持ち、プロジェクト全体を成功に導き、組織を牽引する。',
         layout=[
             [['マインドセット', 'アーキテクチャ判断']],
@@ -124,11 +124,14 @@ def parse(path):
 
 from landing import build as build_landing, help_html
 HELP = help_html((here.parent / 'source/landing.md').read_text(encoding='utf-8'))
-tpl = (here / 'template.html').read_text(encoding='utf-8')
-assert tpl.count('__HELP__') == 1
-tpl = tpl.replace('__HELP__', HELP)
+
+
+def write(name, page):
+    (OUT / f'{name}.json').write_text(json.dumps(page, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-build_landing(OUT)
+write('top', build_landing())
 for name, c in PHASES.items():
     bands, persona = parse(here.parent / 'source' / c['src'])
     names = {t['name'] for b in bands for t in b['topics']}
@@ -154,9 +157,5 @@ for name, c in PHASES.items():
     assert len(ids) == len(set(ids)), (name, 'ID の重複', [i for i in ids if ids.count(i) > 1])
     assert set(ids) == set(AXIS[name]), (name, 'axes.json とノードが食い違う', set(ids) ^ set(AXIS[name]))
     assert set(AXIS[name].values()) <= set(AXES), (name, set(AXIS[name].values()) - set(AXES))
-    out = (tpl.replace('__DATA__', json.dumps(bands, ensure_ascii=False).replace('</', '<\\/'))
-              .replace('__CONF__', json.dumps(conf, ensure_ascii=False).replace('</', '<\\/'))
-              .replace('__TITLE__', c['title']).replace('__GOAL__', c['goal']).replace('__PHASE__', c['phase'])
-              .replace('__LEDE__', html.escape(lede)))
-    (OUT / f'{name}.html').write_text(out, encoding='utf-8')
+    write(name, {'goal': c['goal'], 'phase': c['phase'], 'lede': lede, 'help': HELP, 'bands': bands, 'conf': conf})
     print(name, len(bands), sum(len(b['topics']) for b in bands), sum(len(t['nodes']) for b in bands for t in b['topics']))

@@ -23,8 +23,7 @@ jobs:
       - name: Check generated roadmap
         run: |
           python3 documents/forRoadmap/generator/build.py
-          git add -N public/documents/forRoadmap
-          git diff --exit-code -- public/documents/forRoadmap
+          git diff --exit-code -- documents/forRoadmap/components/data
       - name: Build
         run: |
           npm run build

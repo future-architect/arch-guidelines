@@ -1,0 +1,60 @@
+/* 配色と書体はロードマップ専用のもので、サイトのテーマには合わせない。ダークモードの切り替えだけサイトに従う */
+.arch-roadmap {
+  --paper: #f8f7f2;
+  --ink: #1d1f24;
+  --muted: #62656d;
+  --topic: #f6d743;
+  --topic-ink: #1d1f24;
+  --node: #fcf1c6;
+  --node-hover: #f8e28a;
+  --wire: #2f6fd0;
+  --panel: #ffffff;
+  --rule: #d9d6cb;
+  --keep: #23864f;
+  --review: #c97a0d;
+  --drop: #c2362b;
+  --focus: #2f6fd0;
+  --wall: #e05a2b;
+  --f-display:
+    "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --f-head: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+.dark .arch-roadmap {
+  --paper: #15171b;
+  --ink: #e9e6dc;
+  --muted: #9a9ca3;
+  --topic: #e2c53a;
+  --topic-ink: #15171b;
+  --node: #2b2a22;
+  --node-hover: #3c3a2a;
+  --wire: #6b9df0;
+  --panel: #1d2026;
+  --rule: #343740;
+  --keep: #4cc283;
+  --review: #e8a33c;
+  --drop: #ef6a5e;
+  --focus: #6b9df0;
+  --wall: #f07a4b;
+  color-scheme: dark;
+}
+
+/* VitePress の初期化で消えるリンクの下線と箇条書きの記号を戻す */
+:where(.arch-roadmap) a:where(:not(svg a)) {
+  text-decoration: underline;
+}
+.arch-roadmap :is(.main, .h-body, .desc, .hint, .learn, .pd-desc) :is(ul),
+.arch-roadmap :is(ul.desc, ul.hint, ul.pd-desc) {
+  list-style: disc;
+}
+.arch-roadmap :is(.main, .h-body) ol {
+  list-style: decimal;
+}
+.arch-roadmap :is(.main, .h-body) li > ol {
+  list-style: lower-alpha;
+}
+
+.arch-roadmap .h-body li > ul {
+  list-style: circle;
+}

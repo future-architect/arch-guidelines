@@ -370,8 +370,7 @@ export default defineConfig({
 
     return head;
   },
-  // forRoadmap は VitePress を通さず、生成した HTML を public/ から配信する
-  srcExclude: ["./README.md", "**/CLAUDE.md", "documents/forRoadmap/**"],
+  srcExclude: ["./README.md", "**/CLAUDE.md", "documents/forRoadmap/source/**"],
   base: "/arch-guidelines/",
   themeConfig: {
     siteTitle: "Future <wbr>Architecture Guidelines",

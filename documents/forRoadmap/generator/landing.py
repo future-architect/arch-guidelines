@@ -1,4 +1,4 @@
-"""source/landing.md からトップページ index.html を作る。
+"""source/landing.md からトップページの中身を作る。
 
 md は見出し・段落・箇条書き・表・リンクしか使わないので、依存を増やさないよう最小の変換を自前で持つ。
 """
@@ -164,37 +164,9 @@ def phase_figure(md):
         f'<section class="pd-ps" data-k="phase" data-v="{k}" tabindex="0"><p class="pd-eyebrow">{ph}</p><h4>{html.escape(name)}</h4>'
         f'<div class="pd-pb"><div><p class="pd-catch">{inline(about[k][0])}</p><ul class="pd-desc">{"".join(f"<li>{inline(x)}</li>" for x in about[k][1])}</ul></div></div>'
         '<div class="pd-pb pd-axb"><div><p class="pd-ax"></p></div></div></section>' for k, (ph, name) in enumerate(FIG['phases']))
-    data = {'axes': [a['cells'] for a in FIG['axes']]}
     return (f'<div class="pd"><div class="pd-fig">{"".join(o)}</div>'
             f'<aside class="pd-info">{side}</aside>'
-            '</div>'
-            f'<script>const PD = {json.dumps(data, ensure_ascii=False)};</script><script>{PD_JS}</script>')
-
-
-PD_JS = r"""
-(() => {
-  const fig = document.querySelector('.pd');
-  const ax = fig.querySelectorAll('.pd-ax');
-  let pinned = null;
-  function show(k, v) {
-    fig.dataset.k = k || ''; fig.dataset.v = v ?? '';
-    // 軸に触れたら、各フェーズの欄にその軸の到達点だけを出して、外へ広がる様子を縦に読ませる
-    if (k === 'axis') ax.forEach((p, i) => { p.textContent = PD.axes[v][i].join(''); });
-  }
-  fig.querySelectorAll('[data-k]').forEach(el => {
-    const on = () => show(el.dataset.k, el.dataset.v);
-    el.addEventListener('mouseenter', on);
-    el.addEventListener('focus', on);
-    el.addEventListener('mouseleave', () => pinned ? show(...pinned) : show());
-    el.addEventListener('blur', () => pinned ? show(...pinned) : show());
-    // タッチではホバーが無いので、押した対象を固定して見せる。フェーズ名の箱はリンクのまま遷移させる
-    if (el.tagName === 'a') return;
-    if (el.classList.contains('pd-ps')) { el.addEventListener('click', () => el.classList.toggle('closed')); return; }
-    el.addEventListener('click', () => { pinned = [el.dataset.k, el.dataset.v]; show(...pinned); });
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.dispatchEvent(new Event('click')); } });
-  });
-})();
-"""
+            '</div>')
 
 
 PHASE_SRC = {1: 'phase1.md', 2: 'phase2.md', 3: 'phase3.md'}
@@ -226,143 +198,7 @@ def overview(md):
             f'<div class="overview">{"".join(parts)}</div>')
 
 
-CSS = '''
-:root { --paper: #f8f7f2; --ink: #1d1f24; --muted: #62656d; --rule: #d9d6cb; --wire: #2f6fd0; --panel: #ffffff; --topic: #f6d743; --wall: #e05a2b;
-  --f-head: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; --f-body: "Noto Sans JP", system-ui, sans-serif; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #15171b; --ink: #e9e6dc; --muted: #9a9ca3; --rule: #343740; --wire: #6b9df0; --panel: #1d2026; --topic: #e2c53a; --wall: #f07a4b; color-scheme: dark; } }
-:root[data-theme="dark"] { --paper: #15171b; --ink: #e9e6dc; --muted: #9a9ca3; --rule: #343740; --wire: #6b9df0; --panel: #1d2026; --topic: #e2c53a; --wall: #f07a4b; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.85; }
-main { max-width: 860px; margin: 0 auto; padding: 56px 16px 96px; }
-h1, h2, h3 { font-family: var(--f-head); line-height: 1.4; }
-h1 { font-size: 32px; font-weight: 900; margin: 0 0 20px; }
-h2 { font-size: 23px; font-weight: 700; margin: 56px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
-h3 { font-size: 18px; font-weight: 700; margin: 32px 0 8px; }
-p { margin: 0 0 14px; }
-ul, ol { margin: 0 0 14px; padding-left: 1.6em; }
-li { margin: 4px 0; }
-li > ol, li > ul { margin: 4px 0 0; }
-li > ol { list-style: lower-alpha; }
-a { color: var(--wire); }
-.sf { display: grid; grid-template-columns: 7.5em minmax(0, 1.4fr) 56px minmax(0, 1fr); gap: 10px 0; margin: 20px 0 24px; }
-@media (max-width: 600px) { .sf { grid-template-columns: 4.5em minmax(0, 1fr) 24px minmax(0, 1fr); } .sf-st { margin-right: 6px; padding: 6px 4px; font-size: 12px; } .sf-from, .sf-to { padding: 8px 10px; font-size: 13px; } }
-.sf-h { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
-.sf-st { grid-column: 1; display: flex; align-items: center; justify-content: center; margin-right: 10px; padding: 6px 10px; background: var(--ink); color: var(--paper); border-radius: 10px; font-weight: 700; font-size: 13px; line-height: 1.4; text-align: center; }
-.sf-from { grid-column: 2; display: flex; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; font-size: 14.5px; line-height: 1.6; }
-.sf-arrow { grid-column: 3; position: relative; }
-.sf-arrow::before { content: ""; position: absolute; left: 0; right: 10px; top: 50%; border-top: 2px solid var(--ink); }
-.sf-arrow::after { content: ""; position: absolute; right: 2px; top: calc(50% - 6px); border: 6px solid transparent; border-left: 9px solid var(--ink); border-right: 0; }
-.sf-to { grid-column: 4; display: flex; align-items: center; padding: 10px 14px; background: var(--topic); color: #1d1f24; border: 1.5px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: 14.5px; line-height: 1.5; }
-.table { overflow-x: auto; margin: 0 0 16px; }
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; line-height: 1.65; background: var(--panel); }
-th, td { border: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; text-align: left; }
-th { background: var(--topic); color: #1d1f24; font-weight: 700; }
-td:first-child { white-space: nowrap; font-weight: 500; }
-.pd { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; margin: 20px calc(50% - min(600px, 50vw - 16px)) 8px; }
-.pd-fig { padding: 8px; }
-.pd-svg { display: block; width: 100%; height: auto; font-family: var(--f-body); }
-.pd-ring { stroke: var(--wire); stroke-width: 2.5; cursor: pointer; outline: none; transition: fill .2s, stroke-width .2s; }
-.pd-ring.r0 { fill: color-mix(in srgb, var(--wire) 30%, var(--paper)); }
-.pd-ring.r1 { fill: color-mix(in srgb, var(--wire) 17%, var(--paper)); }
-.pd-ring.r2 { fill: color-mix(in srgb, var(--wire) 7%, var(--paper)); }
-.pd-sector { fill: var(--topic); opacity: 0; pointer-events: none; transition: opacity .2s; }
-.pd-div { stroke: var(--paper); stroke-width: 5; pointer-events: none; }
-.pd-cell { fill: var(--ink); text-anchor: middle; font-weight: 500; pointer-events: none; transition: opacity .2s; }
-.pd-cell.p0 { font-weight: 700; }
-.pd-axis { cursor: pointer; outline: none; }
-.pd-axis rect { fill: var(--wire); transition: fill .2s; }
-.pd-axis text { fill: #fff; font-size: 19px; font-weight: 700; text-anchor: middle; pointer-events: none; }
-.pd-label rect { fill: var(--panel); stroke: var(--wire); stroke-width: 2; transition: stroke-width .2s; }
-.pd-label text { text-anchor: middle; pointer-events: none; }
-.pd-ph { fill: var(--wire); font-size: 16px; font-weight: 700; }
-.pd-nm { fill: var(--muted); font-weight: 500; }
-/* 触れた対象以外を薄くして、どこを見ているかを分かるようにする */
-.pd[data-k="phase"] .pd-cell { opacity: .25; }
-.pd[data-k="phase"][data-v="0"] .pd-cell.p0, .pd[data-k="phase"][data-v="1"] .pd-cell.p1, .pd[data-k="phase"][data-v="2"] .pd-cell.p2 { opacity: 1; }
-.pd[data-k="phase"][data-v="0"] .pd-ring.r0, .pd[data-k="phase"][data-v="1"] .pd-ring.r1, .pd[data-k="phase"][data-v="2"] .pd-ring.r2 { stroke-width: 6; }
-.pd[data-k="phase"][data-v="0"] .pd-label:nth-of-type(1) rect, .pd[data-k="phase"][data-v="1"] .pd-label:nth-of-type(2) rect, .pd[data-k="phase"][data-v="2"] .pd-label:nth-of-type(3) rect { stroke-width: 4; }
-.pd[data-k="axis"] .pd-cell { opacity: .25; }
-.pd[data-k="axis"][data-v="0"] .pd-cell.a0 { opacity: 1; } .pd[data-k="axis"][data-v="0"] .pd-sector[data-i="0"] { opacity: .35; } .pd[data-k="axis"][data-v="0"] .pd-axis[data-v="0"] rect { fill: var(--ink); }
-.pd[data-k="axis"][data-v="1"] .pd-cell.a1 { opacity: 1; } .pd[data-k="axis"][data-v="1"] .pd-sector[data-i="1"] { opacity: .35; } .pd[data-k="axis"][data-v="1"] .pd-axis[data-v="1"] rect { fill: var(--ink); }
-.pd[data-k="axis"][data-v="2"] .pd-cell.a2 { opacity: 1; } .pd[data-k="axis"][data-v="2"] .pd-sector[data-i="2"] { opacity: .35; } .pd[data-k="axis"][data-v="2"] .pd-axis[data-v="2"] rect { fill: var(--ink); }
-.pd[data-k="axis"][data-v="3"] .pd-cell.a3 { opacity: 1; } .pd[data-k="axis"][data-v="3"] .pd-sector[data-i="3"] { opacity: .35; } .pd[data-k="axis"][data-v="3"] .pd-axis[data-v="3"] rect { fill: var(--ink); }
-.pd[data-k="axis"][data-v="4"] .pd-cell.a4 { opacity: 1; } .pd[data-k="axis"][data-v="4"] .pd-sector[data-i="4"] { opacity: .35; } .pd[data-k="axis"][data-v="4"] .pd-axis[data-v="4"] rect { fill: var(--ink); }
-.pd-label:hover rect, .pd-label:focus-visible rect { stroke-width: 4; }
-.pd-ring:focus-visible, .pd-axis:focus-visible rect { stroke: var(--ink); stroke-width: 5; }
-.pd-info { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7; }
-.pd-ps { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px; cursor: pointer; outline: none; transition: border-color .2s, box-shadow .2s; }
-.pd-ps h4 { margin: 0; font-family: var(--f-head); font-size: 17px; font-weight: 900; }
-.pd-eyebrow { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--wire); font-weight: 700; }
-/* 3つのフェーズを見比べられるよう中身は開いておき、札を押したときだけ畳む。height: auto へは遷移できないため grid の行で開閉する */
-.pd-pb { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .25s ease; }
-.pd-axb, .pd-ps.closed .pd-pb:not(.pd-axb) { grid-template-rows: 0fr; }
-.pd-ps h4::after { content: "−"; float: right; font-weight: 500; color: var(--muted); }
-.pd-ps.closed h4::after { content: "+"; }
-.pd-pb > div { overflow: hidden; }
-.pd-catch { margin: 6px 0 4px; font-size: 13.5px; font-weight: 700; }
-.pd-desc { margin: 0; padding-left: 1.3em; font-size: 13px; }
-.pd-desc li { margin: 2px 0; }
-.pd-ax { margin: 4px 0 0; font-size: 13.5px; font-weight: 700; }
-.pd[data-k="phase"][data-v="0"] .pd-ps[data-v="0"], .pd[data-k="phase"][data-v="1"] .pd-ps[data-v="1"], .pd[data-k="phase"][data-v="2"] .pd-ps[data-v="2"], .pd-ps:focus-visible { border-color: var(--wire); box-shadow: 0 0 0 2px var(--wire); }
-.pd[data-k="axis"] .pd-axb { grid-template-rows: 1fr; }
-@media (max-width: 1000px) {
-  .pd { grid-template-columns: 1fr; margin-inline: 0; }
-  .pd-info { position: static; }
-}
-@media (prefers-reduced-motion: reduce) { .pd * { transition: none !important; } }
-.overview { position: relative; margin: 24px 0 8px; padding-bottom: 4px; }
-/* 幹は帯の行と、前のフェーズからフェーズ箱までだけに引く。説明文の後ろを通すと、文字に下地を敷かないと読めないため */
-.ov-row, .ov-head { position: relative; }
-.ov-row::before, .ov-head::before { content: ""; position: absolute; left: calc(50% - 1.5px); width: 3px; background: var(--ink); }
-.ov-row::before { top: 0; bottom: 0; }
-/* 最後の行で幹を止めず、下へ伸ばして薄く消す。この先にも続きがあると見せる */
-.ov-row:last-child::before { bottom: -64px; background: linear-gradient(var(--ink) calc(100% - 44px), transparent); }
-.overview { padding-bottom: 64px; }
-.ov-head::before { top: 0; height: 48px; }
-.ov-head:first-child::before { display: none; }
-/* 箱から最初の帯までは、キャッチの後ろだけ幹を薄くして、前後の隙間で黒へ戻す。濃いままだと文字に下地が要る */
-.ov-head { isolation: isolate; }
-.ov-about::before { content: ""; position: absolute; left: calc(50% - 1.5px); width: 3px; top: -14px; bottom: -30px; z-index: -1;
-  --faint: color-mix(in srgb, var(--ink) 18%, transparent);
-  background: linear-gradient(var(--ink), var(--faint) 16px, var(--faint) calc(100% - 32px), var(--ink)); }
-.ov-head + .ov-row::before { top: 20px; }
-.ov-head:first-child::after { top: 0; }
-.ov-about { margin-top: 2px; }
-.ov-head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 0 10px; }
-.ov-head:first-child { padding-top: 0; }
-.ov-title { display: flex; flex-direction: column; align-items: center; font-family: var(--f-head); font-weight: 900; font-size: 22px; line-height: 1.3;
-  padding: 6px 22px 8px; border: 3px solid var(--ink); border-radius: 8px; background: var(--panel); color: var(--ink); text-decoration: none; transition: transform .12s, box-shadow .12s; }
-.ov-title small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
-.ov-about { position: relative; max-width: 36em; display: flex; flex-direction: column; align-items: center; padding: 2px 10px; }
-.ov-about p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
-.ov-about .ov-catch { font-size: 13.5px; font-weight: 700; color: var(--ink); text-align: center; text-wrap: balance; }
-.ov-about p + p { margin-top: 4px; }
-.ov-row { display: grid; grid-template-columns: 1fr 1fr; padding: 6px 0; }
-.ov-l, .ov-r { display: flex; align-items: flex-start; }
-.ov-l { justify-content: flex-end; }
-.ov-l::after, .ov-r::before { content: ""; flex: 0 0 36px; margin-top: 14px; }
-.ov-l::after { border-top: 2px solid var(--ink); }
-.ov-r::before { border-top: 1.8px dashed var(--wire); }
-.ov-tps { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.ov-band { font-family: var(--f-head); font-weight: 900; font-size: 14px; line-height: 1.4; padding: 3px 16px; border-radius: 999px; background: var(--ink); color: var(--paper);
-  letter-spacing: .04em; text-decoration: none; white-space: nowrap; transition: transform .12s, box-shadow .12s; }
-.ov-title:hover, .ov-title:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-.ov-band:hover, .ov-band:focus-visible { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--wire); }
-.tp { display: inline-block; background: var(--topic); color: #1d1f24; border: 1.5px solid #1d1f24; border-radius: 5px; padding: 3px 9px;
-  font-size: 13px; font-weight: 700; line-height: 1.5; text-decoration: none; box-shadow: 2px 2px 0 #1d1f24; transition: transform .12s, box-shadow .12s; }
-.tp:hover, .tp:focus-visible { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #1d1f24; }
-a:focus-visible { outline: 2px solid var(--wire); outline-offset: 2px; }
-@media (max-width: 720px) {
-  .ov-l::after, .ov-r::before { flex-basis: 12px; }
-  .ov-band { font-size: 13px; padding: 4px 12px; }
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tp { border-color: #000; box-shadow: 2px 2px 0 #000; } }
-:root[data-theme="dark"] .tp { border-color: #000; box-shadow: 2px 2px 0 #000; }
-'''
-
-
-def build(out):
+def build():
     md = (ROOT / 'source/landing.md').read_text(encoding='utf-8')
     body = convert(md)
     # 原稿の節の順ではなく、全体マップを最初に見せる順に並べ直す
@@ -370,20 +206,4 @@ def build(out):
     sec = {re.match(r'<h2>(.*?)</h2>', p)[1]: p for p in parts[1:]}
     assert set(sec) == set(ORDER), sorted(sec)
     body = parts[0] + ''.join(sec[k] for k in ORDER)
-    title = re.match(r'# (.+)', md)[1]
-    page = f'''<!doctype html>
-<html lang="ja">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{html.escape(title)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<style>{CSS}</style>
-<main>
-{body}
-</main>
-</html>
-'''
-    (out / 'index.html').write_text(page, encoding='utf-8')
+    return {'html': body, 'axes': [a['cells'] for a in FIG['axes']]}

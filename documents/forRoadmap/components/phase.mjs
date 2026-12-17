@@ -15,7 +15,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
   // 観点タグで絞ると、そのタグのノードだけを残して他を沈める。最初の tally より前に宣言しておく
   let activeTag = null;
   const TAGS = CONF.tags || {};
-  const PASS = CONF.pass || 0.6; // そのフェーズの仕事を任され始める水準で、ここを到達とする。トピックが丸ごと 0 のうちは到達としない
+  const PASS = CONF.pass || 0.6; // そのフェーズの仕事を任され始める水準の目安。到達は 100%。トピックが丸ごと 0 のうちは目安に達したとしない
   let self = {};
   try {
     self = JSON.parse(localStorage.getItem(SKEY) || "{}") || {};
@@ -439,7 +439,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     layer("party", '<div class="grand ray"></div>');
     layer(
       "party front",
-      `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(root.querySelector(".title-box").textContent)}</small>到達しました！</span></div>`,
+      `<div class="grand"><span class="sign"><small>${esc(CONF.phase)} ${esc(root.querySelector(".title-box").textContent)}</small>全て到達しました！</span></div>`,
     );
     [0, 900, 1800].forEach((ms) => setTimeout(party, ms));
   }
@@ -459,17 +459,15 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     const now = progress();
     // 一括チェックで節目をまとめて越えたら、一番上の節目だけを祝う
     const hit = [
+      ["all", !was.all && now.all, grandParty],
       [
-        "all",
-        !was.all && now.all,
+        "pass",
+        !was.pass && now.pass,
         () => {
-          // 最後のスキルをまとめて付けると、到達と達人を同時に越える
-          if (!was.pass) return grandParty();
           party();
-          floatUp(el, `${esc(CONF.phase)} の達人！`, 9);
+          floatUp(el, `${esc(CONF.phase)} の目安に到達！`, 9);
         },
       ],
-      ["pass", !was.pass && now.pass, grandParty],
       // 四捨五入した値で見ると、59.5% で風船、直後の1件で紙吹雪と続けて出てしまう
       [
         "60",
@@ -513,11 +511,11 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     };
   }
   function verdict(sc) {
-    if (sc.pass && sc.rate >= 1) return `${CONF.phase} の達人です`;
-    if (sc.pass) return `${CONF.phase} に到達しています`;
+    if (sc.rate >= 1) return `${CONF.phase} に到達しています`;
+    if (sc.pass) return `${CONF.phase} の目安に到達しています`;
     if (sc.rate >= PASS)
-      return `未着手のスキルを埋めると ${CONF.phase} に到達します`;
-    return `${Math.round(PASS * 100)}%で ${CONF.phase} に到達します`;
+      return `未着手のスキルを埋めると ${CONF.phase} の目安に到達します`;
+    return `${Math.round(PASS * 100)}%で ${CONF.phase} の目安に到達します`;
   }
   function tally() {
     if (typeof paintTopics === "function") paintTopics();
@@ -525,15 +523,18 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
       paintTagbar();
     const sc = scores();
     const done = nodes.filter((r) => self[r.id] === 3).length;
-    const msg = sc.pass
-      ? `${CONF.phase} に到達 ✓`
-      : sc.rate >= PASS
-        ? "未着手のスキルを埋めると到達"
-        : `到達 ${Math.round(PASS * 100)}%`;
+    const msg =
+      sc.rate >= 1
+        ? `${CONF.phase} に到達 ✓`
+        : sc.pass
+          ? `${CONF.phase} の目安に到達 ✓`
+          : sc.rate >= PASS
+            ? "未着手のスキルを埋めると目安に到達"
+            : `目安 ${Math.round(PASS * 100)}%`;
     const el = document.getElementById("tally");
     if (!el.firstChild)
       el.innerHTML =
-        '<span class="pct"></span><div class="gauge" role="img"><i></i><b class="mark"><span></span></b><span class="top">達人 100%</span></div><span class="cnt"></span>';
+        '<span class="pct"></span><div class="gauge" role="img"><i></i><b class="mark"><span></span></b><span class="top">到達 100%</span></div><span class="cnt"></span>';
     el.querySelector(".pct").textContent = `${Math.round(sc.rate * 100)}%`;
     const g = el.querySelector(".gauge");
     g.classList.toggle("ok", !!sc.pass);
@@ -729,8 +730,8 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     );
     const [px, py] = pt(top, PASS);
     const [ox, oy] = pt(top, 1);
-    g += `<text class="tick" x="${px + 8}" y="${py + 4}">到達 ${Math.round(PASS * 100)}%</text>`;
-    g += `<text class="tick" x="${ox + 8}" y="${oy + 14}">達人 100%</text>`;
+    g += `<text class="tick" x="${px + 8}" y="${py + 4}">目安 ${Math.round(PASS * 100)}%</text>`;
+    g += `<text class="tick" x="${ox + 8}" y="${oy + 14}">到達 100%</text>`;
     document.getElementById("radar").innerHTML = g;
   }
   function paintResult() {

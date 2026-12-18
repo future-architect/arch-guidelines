@@ -276,6 +276,12 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     el.classList.add(cls);
     setTimeout(() => el.classList.remove(cls), 700);
   }
+  // 保存した診断を開いたときは光らせず、その場でチェックしたスキルだけを光らせる
+  let touched = null;
+  const topicOf = (rec) =>
+    [...root.querySelectorAll(".topic")].find(
+      (tp) => tp.dataset.band === rec.band && tp.dataset.topic === rec.topic,
+    );
   // すでに全ノードがその状態なら外し、そうでなければ全ノードをその状態にする
   function setTopic(band, topic, c) {
     const recs = nodes.filter((r) => r.band === band && r.topic === topic);
@@ -288,7 +294,9 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
       paint(r);
     });
     saveSelf();
+    touched = topicOf(recs[0]);
     tally();
+    touched = null;
     cheer(recs[0].el, was);
     if (cur >= 0 && !panel.hidden && recs.includes(nodes[cur])) open(cur);
   }
@@ -324,6 +332,7 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
       small.title = `できる（確信）: ${recs.length} 項目中 ${done}`;
       if (before && before !== tp.dataset.state && tp.dataset.state !== "empty")
         celebrate(tp, "lit");
+      if (tp === touched && before !== "done" && state === "done") sparkle(tp);
     });
   }
   function toggleSelf(rec, c) {
@@ -333,7 +342,9 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
     if (self[rec.id] === 3) celebrate(rec.el, "pop");
     saveSelf();
     paint(rec);
+    touched = topicOf(rec);
     tally();
+    touched = null;
     cheer(rec.el, was);
     if (cur === rec.idx && !panel.hidden)
       root
@@ -344,6 +355,35 @@ export function mountPhase(root, { bands: DATA, conf: CONF }, signal) {
             String(Number(b.dataset.c) === self[rec.id]),
           ),
         );
+  }
+  function sparkle(el) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const at = el.getBoundingClientRect();
+    const box = document.createElement("div");
+    box.className = "party";
+    box.setAttribute("aria-hidden", "true");
+    const colors = ["#ffde00", "#00d2ff", "#ff2a85", "#ffde00", "#00e676"];
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      // 周長に沿って均等に並べ、少しずらして規則的に見えないようにする
+      const along =
+        ((i + Math.random() * 0.6) / n) * 2 * (at.width + at.height);
+      let x, y, nx, ny;
+      if (along < at.width) [x, y, nx, ny] = [along, 0, 0, -1];
+      else if (along < at.width + at.height)
+        [x, y, nx, ny] = [at.width, along - at.width, 1, 0];
+      else if (along < 2 * at.width + at.height)
+        [x, y, nx, ny] = [2 * at.width + at.height - along, at.height, 0, 1];
+      else [x, y, nx, ny] = [0, 2 * (at.width + at.height) - along, -1, 0];
+      const out = 14 + Math.random() * 22;
+      const w = 9 + Math.random() * 9;
+      const s = document.createElement("i");
+      s.className = "sp";
+      s.style.cssText = `left:${at.left + x}px;top:${at.top + y}px;background:${colors[i % colors.length]};--w:${w}px;--dx:${nx * out + (Math.random() - 0.5) * 12}px;--dy:${ny * out + (Math.random() - 0.5) * 12}px;--d:${Math.random() * 0.35}s`;
+      box.appendChild(s);
+    }
+    root.appendChild(box);
+    setTimeout(() => box.remove(), 1600);
   }
   function party() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

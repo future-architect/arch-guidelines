@@ -1242,6 +1242,25 @@
       36% 36%
     );
   }
+  .party .sp {
+    position: absolute;
+    width: var(--w);
+    height: var(--w);
+    margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+    scale: 0;
+    clip-path: polygon(
+      50% 0%,
+      60% 40%,
+      100% 50%,
+      60% 60%,
+      50% 100%,
+      40% 60%,
+      0% 50%,
+      40% 40%
+    );
+    filter: drop-shadow(0 0 1px var(--ink));
+    animation: sp-twinkle 1.1s ease-out var(--d) forwards;
+  }
   .party .cf.tri {
     clip-path: polygon(50% 4%, 0% 96%, 100% 96%);
   }
@@ -1786,6 +1805,27 @@
   }
   100% {
     transform: scale(1);
+  }
+}
+@keyframes sp-twinkle {
+  0% {
+    scale: 0;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  30% {
+    scale: 1.25;
+  }
+  55% {
+    scale: 0.8;
+  }
+  75% {
+    scale: 1.05;
+  }
+  100% {
+    scale: 0;
+    translate: var(--dx) var(--dy);
+    rotate: 90deg;
   }
 }
 @keyframes popper-shoot {

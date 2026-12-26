@@ -342,21 +342,18 @@ p = f.process(240, 63, "予実\n分析")
 a, b = f.store(136, 26, "予算"), f.store(136, 100, "実績")
 f.flow(f.process(33, 26, "予算\n作成"), a), f.flow(f.process(33, 100, "実績\n計上"), b), f.flow(a, p, into=-8), f.flow(b, p, into=8)
 
-f = fig("common_before", "顧客からのFAX、メール、電話を、経路ごとの情報記録プロセスと情報テーブルで扱い、最後にサポート対応へつないでいる")
-c, z = f.entity(30, 104, "顧客", w=58, h=196), f.process(588, 104, "サポート\n対応", w=84)
-for y, s, o in ((32, "FAX", -13), (104, "メール", 0), (176, "電話", 13)):
-    a, p, d = f.file(140, y, s), f.process(286, y, s + "サポート\n情報記録", w=130), f.store(436, y, s + "\nサポート\n情報", w=76, h=68)
-    f.arrow([(59, y), (109, y)])
+f = fig("common_before", "FAX、メール、電話を、経路ごとの記録プロセスと情報テーブルで扱い、最後にサポート対応へつないでいる")
+z = f.process(269, 86, "サポート\n対応", w=70)
+for y, s, o in ((26, "FAX", -13), (86, "メール", 0), (146, "電話", 13)):
+    a, p, d = f.file(27, y, s, w=54), f.process(107, y, s + "\n記録"), f.store(187, y, s + "\n情報", w=58)
     f.flow(a, p), f.flow(p, d), f.flow(d, z, into=o)
 
-f = fig("common_after", "顧客からのFAX、メール、電話を、1つのサポート情報記録プロセスにまとめ、サポート情報、サポート対応へ一直線につないでいる")
-c, p = f.entity(30, 92, "顧客", w=58, h=172), f.process(296, 92, "サポート\n情報記録", w=110)
-for y, s, o in ((26, "FAX", -13), (92, "メール", 0), (158, "電話", 13)):
-    a = f.file(140, y, s)
-    f.arrow([(59, y), (109, y)])
-    f.flow(a, p, into=o)
-d = f.store(436, 92, "サポート\n情報", w=76, h=60)
-f.flow(p, d), f.flow(d, f.process(568, 92, "サポート\n対応", w=84))
+f = fig("common_after", "FAX、メール、電話を、1つのサポート情報記録プロセスにまとめ、サポート情報、サポート対応へ一直線につないでいる")
+p = f.process(112, 86, "サポート\n情報記録", w=76)
+for y, s, o in ((26, "FAX", -13), (86, "メール", 0), (146, "電話", 13)):
+    f.flow(f.file(27, y, s, w=54), p, into=o)
+d = f.store(195, 86, "サポート\n情報", w=58)
+f.flow(p, d), f.flow(d, f.process(275, 86, "サポート\n対応", w=70))
 
 f = fig("intermediate_before", "受注をCSV出力で受注CSVに書き出し、CSV取込で出荷に取り込んでいる")
 n = [f.store(31, 26, "受注"), f.process(118, 26, "CSV\n出力"), f.file(205, 26, "受注\nCSV"), f.process(292, 26, "CSV\n取込"), f.store(379, 26, "出荷")]

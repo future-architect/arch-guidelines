@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 287 138" width="287" height="138" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>店頭登録とWeb登録から受注へ、それぞれ別の矢印を描いている</title>
+<rect x="-8" y="-8" width="287" height="138" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,0.0 v48 M58.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="0.0" y="74.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,74.0 v48 M58.0,74.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M209.0,43.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M209.0,43.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,24 L137.5,24 L137.5,52 L202,52" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="209.0,52.0 202.0,54.8 202.0,49.2" fill="#1b2026"/>
+<path d="M66,98 L137.5,98 L137.5,70 L202,70" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="209.0,70.0 202.0,72.8 202.0,67.2" fill="#1b2026"/>
+<text x="33" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">店頭</text>
+<text x="33" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="33" y="94.6" font-size="13" text-anchor="middle" fill="#1b2026">Web</text>
+<text x="33" y="110.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="240" y="71.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+</svg>

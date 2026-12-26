@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -16.32 275 90.32" width="275" height="90.32" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>push型でもpull型でも、受注ファイルから受注取込、受注テーブルへとデータの向きに矢印を描いている</title>
+<rect x="-8" y="-16.32" width="275" height="90.32" fill="#ffffff"/>
+<path d="M0.0,16.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="98.0" y="16.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M106.0,16.0 v48 M156.0,16.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M197.0,22.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M197.0,22.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,40 L80,40 L91,40" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="98.0,40.0 91.0,42.8 91.0,37.2" fill="#1b2026"/>
+<path d="M164,40 L180.5,40 L190,40" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="197.0,40.0 190.0,42.8 190.0,37.2" fill="#1b2026"/>
+<text x="0" y="4.7" font-size="13" text-anchor="start" fill="#1b2026">push型でもpull型でも同じ</text>
+<text x="31" y="33.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="31" y="49.8" font-size="13" text-anchor="middle" fill="#1b2026">ファイル</text>
+<text x="131" y="36.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="131" y="52.8" font-size="13" text-anchor="middle" fill="#1b2026">取込</text>
+<text x="228" y="50.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+</svg>

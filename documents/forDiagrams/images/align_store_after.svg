@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 293 188" width="293" height="188" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>月次売上、日次売上、売上明細を粒度の大きい順に縦に並べ、売上分析へ矢印を伸ばしている</title>
+<rect x="-8" y="-8" width="293" height="188" fill="#ffffff"/>
+<rect x="211.0" y="62.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M219.0,62.0 v48 M269.0,62.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0.0,8.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,8.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M72,26 L141.5,26 L141.5,73 L204,73" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,73.0 204.0,75.8 204.0,70.2" fill="#1b2026"/>
+<path d="M0.0,68.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,68.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M72,86 L141.5,86 L204,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,86.0 204.0,88.8 204.0,83.2" fill="#1b2026"/>
+<path d="M0.0,128.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,128.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M72,146 L141.5,146 L141.5,99 L204,99" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,99.0 204.0,101.8 204.0,96.2" fill="#1b2026"/>
+<text x="244" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="244" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">分析</text>
+<text x="36" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">月次売上</text>
+<text x="36" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">日次売上</text>
+<text x="36" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">売上明細</text>
+</svg>

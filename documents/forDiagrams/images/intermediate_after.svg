@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 260 68" width="260" height="68" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>出荷登録が受注を参照し、出荷へ直接書き込んでいる</title>
+<rect x="-8" y="-8" width="260" height="68" fill="#ffffff"/>
+<path d="M0.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="89.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M97.0,2.0 v48 M147.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M182.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M182.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,26 L75.5,26 L82,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="89.0,26.0 82.0,28.8 82.0,23.2" fill="#1b2026"/>
+<path d="M155,26 L168.5,26 L175,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="182.0,26.0 175.0,28.8 175.0,23.2" fill="#1b2026"/>
+<text x="31" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="122" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+<text x="122" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="213" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+</svg>

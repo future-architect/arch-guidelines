@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 297 68" width="297" height="68" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>顧客登録と請求書発行の間に、顧客情報を1つだけ描いている</title>
+<rect x="-8" y="-8" width="297" height="68" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M102.0,8.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M102.0,8.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="211.0" y="2.0" width="70" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M219.0,2.0 v48 M273.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,26 L84,26 L95,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="102.0,26.0 95.0,28.8 95.0,23.2" fill="#1b2026"/>
+<path d="M174,26 L192.5,26 L204,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,26.0 204.0,28.8 204.0,23.2" fill="#1b2026"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">顧客</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="138" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">顧客情報</text>
+<text x="246" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">請求書</text>
+<text x="246" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">発行</text>
+</svg>

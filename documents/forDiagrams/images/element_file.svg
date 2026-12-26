@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 -8 243 63" width="243" height="63" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>ファイルの記号。書類、角を落とした四角、メモ、記憶媒体の4種類</title>
+<rect x="-9" y="-8" width="243" height="63" fill="#ffffff"/>
+<path d="M-1.0,1.0 h58 v40 c-23.200000000000003,0 -26.1,12 -58,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,1 h38 l9,9 v36 h-47 z" fill="#cfe2f3" stroke="#1b2026"/>
+<path d="M120,1 h47 v38 l-8,7 h-39 z M159,46 v-7 h8" fill="#cfe2f3" stroke="#1b2026"/>
+<path d="M184,1 h42 c-12,8 -12,37 0,45 h-42 c-12,-8 -12,-37 0,-45 z" fill="#cfe2f3" stroke="#1b2026"/>
+<text x="28" y="25.7" font-size="13" text-anchor="middle" fill="#1b2026">ファイル</text>
+</svg>

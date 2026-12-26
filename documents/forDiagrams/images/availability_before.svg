@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -6 267 64" width="267" height="64" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>利用者の操作で帳票作成が帳票を出力している</title>
+<rect x="-8" y="-6" width="267" height="64" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="68" height="48" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="95.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M103.0,2.0 v48 M153.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M189.0,2.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M68,26 L81.5,26 L88,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="95.0,26.0 88.0,28.8 88.0,23.2" fill="#1b2026"/>
+<path d="M161,26 L175,26 L182,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="189.0,26.0 182.0,28.8 182.0,23.2" fill="#1b2026"/>
+<text x="34" y="30.7" font-size="13" text-anchor="middle" fill="#1b2026">利用者</text>
+<text x="128" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">帳票</text>
+<text x="128" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">作成</text>
+<text x="220" y="27.7" font-size="13" text-anchor="middle" fill="#1b2026">帳票</text>
+</svg>

@@ -258,6 +258,13 @@ const links = {
       link: "/documents/forTechnicalWriting/technical_writing_guidelines.html",
     },
   ],
+  "/documents/forDiagrams/": [
+    { text: "Introduction", link: "/documents/forDiagrams/" },
+    {
+      text: "DFDガイドライン",
+      link: "/documents/forDiagrams/dfd_guidelines.html",
+    },
+  ],
   "/documents/forPerformanceTest/": [
     { text: "Introduction", link: "/documents/forPerformanceTest/" },
     {
@@ -551,6 +558,10 @@ export default defineConfig({
               {
                 text: "テクニカルライティング",
                 link: "/documents/forTechnicalWriting/technical_writing_guidelines.html",
+              },
+              {
+                text: "DFD",
+                link: "/documents/forDiagrams/dfd_guidelines.html",
               },
               {
                 text: "Slack利用",

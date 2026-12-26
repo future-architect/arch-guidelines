@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -11 377 154" width="377" height="154" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>物理DFD。売上から、直近抽出が直近売上へ、日次集計が日次売上へ書き込む</title>
+<rect x="-8" y="-11" width="377" height="154" fill="#ffffff"/>
+<rect x="0.0" y="42.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,42.0 v48 M58.0,42.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M99.0,48.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M99.0,48.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="199.0" y="5.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M207.0,5.0 v48 M257.0,5.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="199.0" y="79.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M207.0,79.0 v48 M257.0,79.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,66 L82.5,66 L92,66" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="99.0,66.0 92.0,68.8 92.0,63.2" fill="#1b2026"/>
+<path d="M161,58 L180,58 L180,29 L192,29" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="199.0,29.0 192.0,31.8 192.0,26.2" fill="#1b2026"/>
+<path d="M161,74 L180,74 L180,103 L192,103" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="199.0,103.0 192.0,105.8 192.0,100.2" fill="#1b2026"/>
+<path d="M299.0,5.0 a31.0,8 0 0 1 62,0 v48 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M299.0,5.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M265,29 L282,29 L292,29" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="299.0,29.0 292.0,31.8 292.0,26.2" fill="#1b2026"/>
+<path d="M299.0,79.0 a31.0,8 0 0 1 62,0 v48 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M299.0,79.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M265,103 L282,103 L292,103" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="299.0,103.0 292.0,105.8 292.0,100.2" fill="#1b2026"/>
+<text x="33" y="62.6" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="33" y="78.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="130" y="76.7" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="232" y="25.6" font-size="13" text-anchor="middle" fill="#1b2026">直近</text>
+<text x="232" y="41.8" font-size="13" text-anchor="middle" fill="#1b2026">抽出</text>
+<text x="232" y="99.6" font-size="13" text-anchor="middle" fill="#1b2026">日次</text>
+<text x="232" y="115.8" font-size="13" text-anchor="middle" fill="#1b2026">集計</text>
+<text x="330" y="31.6" font-size="13" text-anchor="middle" fill="#1b2026">直近</text>
+<text x="330" y="47.8" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="330" y="105.6" font-size="13" text-anchor="middle" fill="#1b2026">日次</text>
+<text x="330" y="121.8" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+</svg>

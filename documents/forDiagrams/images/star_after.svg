@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -8 593 252" width="593" height="252" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>年末調整編集ワークを中心に、扶養情報編集と保険情報編集がそれぞれ読み書きし、提出から人事システムへつないでいる</title>
+<rect x="-7" y="-8" width="593" height="252" fill="#ffffff"/>
+<path d="M1.0,94.0 h74 v42 c-29.6,0 -33.300000000000004,12 -74,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="116.0" y="94.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M124.0,94.0 v48 M192.0,94.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M248.0,97.0 a42.0,8 0 0 1 84,0 v42 a42.0,8 0 0 1 -84,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M248.0,97.0 a42.0,8 0 0 0 84,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="248.0" y="0.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M256.0,0.0 v48 M324.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="248.0" y="188.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M256.0,188.0 v48 M324.0,188.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="381.0" y="94.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M389.0,94.0 v48 M439.0,94.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M75,118 L95.5,118 L109,118" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="116.0,118.0 109.0,120.8 109.0,115.2" fill="#1b2026"/>
+<path d="M200,118 L224,118 L241,118" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="248.0,118.0 241.0,120.8 241.0,115.2" fill="#1b2026"/>
+<path d="M332,118 L356.5,118 L374,118" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="381.0,118.0 374.0,120.8 374.0,115.2" fill="#1b2026"/>
+<path d="M482.0,94.0 h76 l20,24.0 l-20,24.0 h-76 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M447,118 L464.5,118 L475,118" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="482.0,118.0 475.0,120.8 475.0,115.2" fill="#1b2026"/>
+<path d="M270,89 L270,68.5 L270,55" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="270.0,48.0 272.8,55.0 267.2,55.0" fill="#1b2026"/>
+<path d="M310,48 L310,68.5 L310,82" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="310.0,89.0 307.2,82.0 312.8,82.0" fill="#1b2026"/>
+<path d="M270,147 L270,167.5 L270,181" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="270.0,188.0 267.2,181.0 272.8,181.0" fill="#1b2026"/>
+<path d="M310,188 L310,167.5 L310,154" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="310.0,147.0 312.8,154.0 307.2,154.0" fill="#1b2026"/>
+<text x="38" y="111.6" font-size="13" text-anchor="middle" fill="#1b2026">年末調整</text>
+<text x="38" y="127.8" font-size="13" text-anchor="middle" fill="#1b2026">社員情報</text>
+<text x="158" y="114.6" font-size="13" text-anchor="middle" fill="#1b2026">情報取込</text>
+<text x="158" y="130.8" font-size="13" text-anchor="middle" fill="#1b2026">編集準備</text>
+<text x="290" y="120.6" font-size="13" text-anchor="middle" fill="#1b2026">年末調整</text>
+<text x="290" y="136.8" font-size="13" text-anchor="middle" fill="#1b2026">編集ワーク</text>
+<text x="290" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">扶養情報</text>
+<text x="290" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">編集</text>
+<text x="290" y="208.6" font-size="13" text-anchor="middle" fill="#1b2026">保険情報</text>
+<text x="290" y="224.8" font-size="13" text-anchor="middle" fill="#1b2026">編集</text>
+<text x="414" y="122.7" font-size="13" text-anchor="middle" fill="#1b2026">提出</text>
+<text x="523.3333333333334" y="114.6" font-size="13" text-anchor="middle" fill="#1b2026">人事</text>
+<text x="523.3333333333334" y="130.8" font-size="13" text-anchor="middle" fill="#1b2026">システムへ</text>
+</svg>

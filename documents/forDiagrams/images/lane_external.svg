@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 336 180" width="336" height="180" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>会計システムと販売システムをレーンで分け、販売システムの受注から会計システムの未請求詳細へ矢印を伸ばしている</title>
+<rect x="-8" y="-8" width="336" height="180" fill="#ffffff"/>
+<path d="M0,0 H320" stroke="#1b2026" stroke-dasharray="5 4" fill="none"/>
+<path d="M0,88 H320" stroke="#1b2026" stroke-dasharray="5 4" fill="none"/>
+<path d="M131.0,23.0 a35.0,8 0 0 1 70,0 v42 a35.0,8 0 0 1 -70,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M131.0,23.0 a35.0,8 0 0 0 70,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="235.0" y="20.0" width="82" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M243.0,20.0 v48 M309.0,20.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="7.0" y="114.0" width="78" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M15.0,114.0 v48 M77.0,114.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M147.0,120.0 a39.0,8 0 0 1 78,0 v36 a39.0,8 0 0 1 -78,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M147.0,120.0 a39.0,8 0 0 0 78,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M85,130 L108,130 L108,44 L124,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="131.0,44.0 124.0,46.8 124.0,41.2" fill="#1b2026"/>
+<path d="M85,146 L116,146 L140,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="147.0,146.0 140.0,148.8 140.0,143.2" fill="#1b2026"/>
+<path d="M201,44 L218,44 L228,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="235.0,44.0 228.0,46.8 228.0,41.2" fill="#1b2026"/>
+<text x="0" y="15.7" font-size="13" text-anchor="start" fill="#1b2026">会計システム</text>
+<text x="0" y="103.7" font-size="13" text-anchor="start" fill="#1b2026">販売システム</text>
+<text x="166" y="46.6" font-size="13" text-anchor="middle" fill="#1b2026">未請求</text>
+<text x="166" y="62.8" font-size="13" text-anchor="middle" fill="#1b2026">詳細</text>
+<text x="276" y="48.7" font-size="13" text-anchor="middle" fill="#1b2026">月締処理</text>
+<text x="46" y="142.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="186" y="148.7" font-size="13" text-anchor="middle" fill="#1b2026">受注トラン</text>
+</svg>

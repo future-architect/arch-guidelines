@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 426 68" width="426" height="68" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注をCSV出力で受注CSVに書き出し、CSV取込で出荷に取り込んでいる</title>
+<rect x="-8" y="-8" width="426" height="68" fill="#ffffff"/>
+<path d="M0.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="85.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M93.0,2.0 v48 M143.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M174.0,2.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="259.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M267.0,2.0 v48 M317.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M348.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M348.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,26 L73.5,26 L78,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="85.0,26.0 78.0,28.8 78.0,23.2" fill="#1b2026"/>
+<path d="M151,26 L162.5,26 L167,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="174.0,26.0 167.0,28.8 167.0,23.2" fill="#1b2026"/>
+<path d="M236,26 L247.5,26 L252,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="259.0,26.0 252.0,28.8 252.0,23.2" fill="#1b2026"/>
+<path d="M325,26 L336.5,26 L341,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="348.0,26.0 341.0,28.8 341.0,23.2" fill="#1b2026"/>
+<text x="31" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="118" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">CSV</text>
+<text x="118" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">出力</text>
+<text x="205" y="19.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="205" y="35.8" font-size="13" text-anchor="middle" fill="#1b2026">CSV</text>
+<text x="292" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">CSV</text>
+<text x="292" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">取込</text>
+<text x="379" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+</svg>

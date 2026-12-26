@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -2 164 24" width="164" height="24" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>データフローの記号。実線の矢印</title>
+<rect x="-12" y="-2" width="164" height="24" fill="#ffffff"/>
+<path d="M0,10 L120,10" fill="none" stroke="#1b2026" stroke-width="3"/><polygon points="140.0,10.0 120.0,18.0 120.0,2.0" fill="#1b2026"/>
+</svg>

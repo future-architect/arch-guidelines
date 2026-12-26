@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 130 86" width="130" height="86" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>テーブルの記号。円柱</title>
+<rect x="-5" y="-7" width="130" height="86" fill="#ffffff"/>
+<path d="M3.0,9.0 a57.0,8 0 0 1 114,0 v54 a57.0,8 0 0 1 -114,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M3.0,9.0 a57.0,8 0 0 0 114,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<text x="60" y="46.7" font-size="13" text-anchor="middle" fill="#1b2026">データストア</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 225 68" width="225" height="68" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>申請入力時に検証し、申請へ直接書き込んでいる</title>
+<rect x="-8" y="-8" width="225" height="68" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="104" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M12.0,2.0 v48 M92.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M147.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M147.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M104,26 L125.5,26 L140,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="147.0,26.0 140.0,28.8 140.0,23.2" fill="#1b2026"/>
+<text x="52" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">申請入力</text>
+<text x="52" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">入力時検証</text>
+<text x="178" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">申請</text>
+</svg>

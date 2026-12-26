@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 196 40" width="196" height="40" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>CRUDラベルの記号。矢印の途中に操作の頭文字CUDを書く</title>
+<rect x="-8" y="-8" width="196" height="40" fill="#ffffff"/>
+<path d="M0,12 H66" stroke="#1b2026" stroke-width="3"/>
+<path d="M122,12 L158,12" fill="none" stroke="#1b2026" stroke-width="3"/><polygon points="176.0,12.0 158.0,19.2 158.0,4.8" fill="#1b2026"/>
+<text x="94" y="18.5" font-size="18" text-anchor="middle" fill="#1b2026">CUD</text>
+</svg>

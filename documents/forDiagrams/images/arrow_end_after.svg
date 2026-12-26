@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 288 68" width="288" height="68" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>すべての矢印が要素の右側から出て、次の要素の左側に入っている</title>
+<rect x="-8" y="-8" width="288" height="68" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M105.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M105.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="206.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M214.0,2.0 v48 M264.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,26 L85.5,26 L98,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,26.0 98.0,28.8 98.0,23.2" fill="#1b2026"/>
+<path d="M167,26 L186.5,26 L199,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="206.0,26.0 199.0,28.8 199.0,23.2" fill="#1b2026"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="136" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="239" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+<text x="239" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">指示</text>
+</svg>

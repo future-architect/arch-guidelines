@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -7 116 82" width="116" height="82" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>書類を3枚重ねて複数件であることを表している</title>
+<rect x="-4" y="-7" width="116" height="82" fill="#ffffff"/>
+<path d="M20.0,1.0 h84 v48 c-33.6,0 -37.800000000000004,12 -84,3.5999999999999996 z" fill="#d9d9d9" stroke="#1b2026" stroke-width="1"/>
+<path d="M12.0,7.0 h84 v48 c-33.6,0 -37.800000000000004,12 -84,3.5999999999999996 z" fill="#d9d9d9" stroke="#1b2026" stroke-width="1"/>
+<path d="M4.0,13.0 h84 v48 c-33.6,0 -37.800000000000004,12 -84,3.5999999999999996 z" fill="#d9d9d9" stroke="#1b2026" stroke-width="1"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 347 150" width="347" height="150" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>申請入力、仮申請、内容確認、申請と進み、内容確認からエラーを経て申請入力へ戻っている</title>
+<rect x="-8" y="-8" width="347" height="150" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M91.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M91.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="178.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M186.0,2.0 v48 M236.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M269.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M269.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M91.0,90.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M91.0,90.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#cc0000" stroke-width="2"/>
+<path d="M66,26 L78.5,26 L84,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="91.0,26.0 84.0,28.8 84.0,23.2" fill="#1b2026"/>
+<path d="M153,26 L165.5,26 L171,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="178.0,26.0 171.0,28.8 171.0,23.2" fill="#1b2026"/>
+<path d="M244,26 L256.5,26 L262,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="269.0,26.0 262.0,28.8 262.0,23.2" fill="#1b2026"/>
+<path d="M211,50 L211,108 L163,108" fill="none" stroke="#cc0000" stroke-width="2"/><polygon points="153.0,108.0 163.0,104.0 163.0,112.0" fill="#cc0000"/>
+<path d="M91,108 L33,108 L33,60" fill="none" stroke="#cc0000" stroke-width="2"/><polygon points="33.0,50.0 37.0,60.0 29.0,60.0" fill="#cc0000"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">申請</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">入力</text>
+<text x="122" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">仮申請</text>
+<text x="211" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">内容</text>
+<text x="211" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">確認</text>
+<text x="300" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">申請</text>
+<text x="122" y="118.7" font-size="13" text-anchor="middle" fill="#1b2026">エラー</text>
+</svg>

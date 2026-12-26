@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -4 242 140" width="242" height="140" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>販売システムの受注から、受注トランと外部エンティティの会計システムへ矢印を伸ばしている</title>
+<rect x="-8" y="-4" width="242" height="140" fill="#ffffff"/>
+<rect x="0.0" y="6.0" width="78" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,6.0 v48 M70.0,6.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M141.0,12.0 a39.0,8 0 0 1 78,0 v36 a39.0,8 0 0 1 -78,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M141.0,12.0 a39.0,8 0 0 0 78,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M78,24 L109.5,24 L134,24" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="141.0,24.0 134.0,26.8 134.0,21.2" fill="#1b2026"/>
+<rect x="134.0" y="80.0" width="92" height="48" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M78,38 L106,38 L106,104 L127,104" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="134.0,104.0 127.0,106.8 127.0,101.2" fill="#1b2026"/>
+<text x="39" y="34.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="180" y="40.7" font-size="13" text-anchor="middle" fill="#1b2026">受注トラン</text>
+<text x="180" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">会計システム</text>
+</svg>

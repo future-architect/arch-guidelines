@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 298 188" width="298" height="188" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>月次締めが売上、仕入、在庫を参照し、月次売上、月次仕入、月次在庫へ書き込むため、6本の矢印が集まっている</title>
+<rect x="-8" y="-8" width="298" height="188" fill="#ffffff"/>
+<rect x="105.0" y="62.0" width="66" height="48" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M113.0,62.0 v48 M163.0,62.0 v48" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/>
+<path d="M0.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,26 L83.5,26 L83.5,73 L98,73" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,73.0 98.0,75.8 98.0,70.2" fill="#1b2026"/>
+<path d="M210.0,8.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M210.0,8.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M171,73 L190.5,73 L190.5,26 L203,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="210.0,26.0 203.0,28.8 203.0,23.2" fill="#1b2026"/>
+<path d="M0.0,68.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,68.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,86 L83.5,86 L98,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,86.0 98.0,88.8 98.0,83.2" fill="#1b2026"/>
+<path d="M210.0,68.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M210.0,68.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M171,86 L190.5,86 L203,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="210.0,86.0 203.0,88.8 203.0,83.2" fill="#1b2026"/>
+<path d="M0.0,128.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,128.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,146 L83.5,146 L83.5,99 L98,99" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,99.0 98.0,101.8 98.0,96.2" fill="#1b2026"/>
+<path d="M210.0,128.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M210.0,128.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M171,99 L190.5,99 L190.5,146 L203,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="210.0,146.0 203.0,148.8 203.0,143.2" fill="#1b2026"/>
+<text x="138" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">月次</text>
+<text x="138" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">締め</text>
+<text x="31" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="246" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">月次売上</text>
+<text x="31" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">仕入</text>
+<text x="246" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">月次仕入</text>
+<text x="31" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">在庫</text>
+<text x="246" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">月次在庫</text>
+</svg>

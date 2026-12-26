@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -5 256 189" width="256" height="189" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>レーンの記号。マスター、業務システム、外部システムを横の点線で区切る</title>
+<rect x="-8" y="-5" width="256" height="189" fill="#ffffff"/>
+<path d="M0,54 H240" stroke="#1b2026" stroke-dasharray="5 4" fill="none"/>
+<path d="M0,126 H240" stroke="#1b2026" stroke-dasharray="5 4" fill="none"/>
+<path d="M60.0,11.0 a22.0,8 0 0 1 44,0 v22 a22.0,8 0 0 1 -44,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M60.0,11.0 a22.0,8 0 0 0 44,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M69.0,74.0 h38 v30 c-15.200000000000001,0 -17.1,12 -38,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="128.0" y="77.0" width="40" height="30" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M136.0,77.0 v30 M160.0,77.0 v30" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M129.0,140.0 h38 v30 c-15.200000000000001,0 -17.1,12 -38,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M104,22 L118,22 L118,85 L121,85" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="128.0,85.0 121.0,87.8 121.0,82.2" fill="#1b2026"/>
+<path d="M107,92 L117.5,92 L121,92" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="128.0,92.0 121.0,94.8 121.0,89.2" fill="#1b2026"/>
+<path d="M148,107 L148,123.5 L148,133" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="148.0,140.0 145.2,133.0 150.8,133.0" fill="#1b2026"/>
+<text x="0" y="26.7" font-size="13" text-anchor="start" fill="#1b2026">マスター</text>
+<text x="0" y="86.6" font-size="13" text-anchor="start" fill="#1b2026">業務</text>
+<text x="0" y="102.8" font-size="13" text-anchor="start" fill="#1b2026">システム</text>
+<text x="0" y="154.6" font-size="13" text-anchor="start" fill="#1b2026">外部</text>
+<text x="0" y="170.8" font-size="13" text-anchor="start" fill="#1b2026">システム</text>
+</svg>

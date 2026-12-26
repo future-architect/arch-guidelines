@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -6 625 196" width="625" height="196" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>顧客からのFAX、メール、電話を、1つのサポート情報記録プロセスにまとめ、サポート情報、サポート対応へ一直線につないでいる</title>
+<rect x="-7" y="-6" width="625" height="196" fill="#ffffff"/>
+<rect x="1.0" y="6.0" width="58" height="172" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="241.0" y="68.0" width="110" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M253.0,68.0 v48 M339.0,68.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M109.0,2.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M59,26 L102,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,26.0 102.0,28.8 102.0,23.2" fill="#1b2026"/>
+<path d="M171,26 L206,26 L206,79 L234,79" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="241.0,79.0 234.0,81.8 234.0,76.2" fill="#1b2026"/>
+<path d="M109.0,68.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M59,92 L102,92" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,92.0 102.0,94.8 102.0,89.2" fill="#1b2026"/>
+<path d="M171,92 L206,92 L234,92" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="241.0,92.0 234.0,94.8 234.0,89.2" fill="#1b2026"/>
+<path d="M109.0,134.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M59,158 L102,158" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,158.0 102.0,160.8 102.0,155.2" fill="#1b2026"/>
+<path d="M171,158 L206,158 L206,105 L234,105" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="241.0,105.0 234.0,107.8 234.0,102.2" fill="#1b2026"/>
+<path d="M398.0,70.0 a38.0,8 0 0 1 76,0 v44 a38.0,8 0 0 1 -76,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M398.0,70.0 a38.0,8 0 0 0 76,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M351,92 L374.5,92 L391,92" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="398.0,92.0 391.0,94.8 391.0,89.2" fill="#1b2026"/>
+<rect x="526.0" y="68.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M534.0,68.0 v48 M602.0,68.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M474,92 L500,92 L519,92" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="526.0,92.0 519.0,94.8 519.0,89.2" fill="#1b2026"/>
+<text x="30" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">顧客</text>
+<text x="296" y="88.6" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
+<text x="296" y="104.8" font-size="13" text-anchor="middle" fill="#1b2026">情報記録</text>
+<text x="140" y="27.7" font-size="13" text-anchor="middle" fill="#1b2026">FAX</text>
+<text x="140" y="93.7" font-size="13" text-anchor="middle" fill="#1b2026">メール</text>
+<text x="140" y="159.7" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
+<text x="436" y="94.6" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
+<text x="436" y="110.8" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
+<text x="568" y="88.6" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
+<text x="568" y="104.8" font-size="13" text-anchor="middle" fill="#1b2026">対応</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 288 140" width="288" height="140" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注登録から在庫引当へプロセス同士を、受注から出荷へデータストア同士を直結している</title>
+<rect x="-8" y="-8" width="288" height="140" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,0.0 v48 M58.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="206.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M214.0,0.0 v48 M264.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,24 L136,24 L196,24" fill="none" stroke="#cc0000" stroke-width="2"/><polygon points="206.0,24.0 196.0,28.0 196.0,20.0" fill="#cc0000"/>
+<path d="M2.0,80.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M2.0,80.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M208.0,80.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M208.0,80.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M64,98 L136,98 L198,98" fill="none" stroke="#cc0000" stroke-width="2"/><polygon points="208.0,98.0 198.0,102.0 198.0,94.0" fill="#cc0000"/>
+<text x="33" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="239" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">在庫</text>
+<text x="239" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">引当</text>
+<text x="33" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="239" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+</svg>

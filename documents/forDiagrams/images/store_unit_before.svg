@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 297 188" width="297" height="188" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>顧客登録と請求書発行の間に、氏名、住所、電話を別々のデータストアとして描いている</title>
+<rect x="-8" y="-8" width="297" height="188" fill="#ffffff"/>
+<rect x="0.0" y="62.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,62.0 v48 M58.0,62.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="211.0" y="62.0" width="70" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M219.0,62.0 v48 M273.0,62.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M107.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M107.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#cc0000" stroke-width="2"/>
+<path d="M66,73 L86.5,73 L86.5,26 L100,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="107.0,26.0 100.0,28.8 100.0,23.2" fill="#1b2026"/>
+<path d="M169,26 L190,26 L190,73 L204,73" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,73.0 204.0,75.8 204.0,70.2" fill="#1b2026"/>
+<path d="M107.0,68.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M107.0,68.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#cc0000" stroke-width="2"/>
+<path d="M66,86 L86.5,86 L100,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="107.0,86.0 100.0,88.8 100.0,83.2" fill="#1b2026"/>
+<path d="M169,86 L190,86 L204,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,86.0 204.0,88.8 204.0,83.2" fill="#1b2026"/>
+<path d="M107.0,128.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M107.0,128.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#cc0000" stroke-width="2"/>
+<path d="M66,99 L86.5,99 L86.5,146 L100,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="107.0,146.0 100.0,148.8 100.0,143.2" fill="#1b2026"/>
+<path d="M169,146 L190,146 L190,99 L204,99" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="211.0,99.0 204.0,101.8 204.0,96.2" fill="#1b2026"/>
+<text x="33" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">顧客</text>
+<text x="33" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="246" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">請求書</text>
+<text x="246" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">発行</text>
+<text x="138" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">氏名</text>
+<text x="138" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">住所</text>
+<text x="138" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
+</svg>

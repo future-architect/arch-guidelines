@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 291 140" width="291" height="140" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>入金取込の後に「正常？」の条件分岐を描き、正常なら帳票、異常ならエラーへ分けている</title>
+<rect x="-8" y="-8" width="291" height="140" fill="#ffffff"/>
+<rect x="0.0" y="37.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,37.0 v48 M58.0,37.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M88.0,61 L130,32.0 L172.0,61 L130,90.0 z" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/>
+<path d="M213.0,0.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M213.0,80.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M213.0,80.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,61 L77,61 L81,61" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="88.0,61.0 81.0,63.8 81.0,58.2" fill="#1b2026"/>
+<path d="M172,61 L192.5,61 L192.5,24 L206,24" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="213.0,24.0 206.0,26.8 206.0,21.2" fill="#1b2026"/>
+<path d="M172,61 L192.5,61 L192.5,98 L206,98" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="213.0,98.0 206.0,100.8 206.0,95.2" fill="#1b2026"/>
+<text x="33" y="57.6" font-size="13" text-anchor="middle" fill="#1b2026">入金</text>
+<text x="33" y="73.8" font-size="13" text-anchor="middle" fill="#1b2026">取込</text>
+<text x="130" y="65.7" font-size="13" text-anchor="middle" fill="#1b2026">正常？</text>
+<text x="244" y="25.7" font-size="13" text-anchor="middle" fill="#1b2026">帳票</text>
+<text x="244" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">エラー</text>
+<text x="188" y="18.7" font-size="13" text-anchor="middle" fill="#1b2026">正常</text>
+<text x="188" y="114.7" font-size="13" text-anchor="middle" fill="#1b2026">異常</text>
+</svg>

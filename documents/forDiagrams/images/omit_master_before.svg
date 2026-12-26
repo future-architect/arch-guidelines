@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 309 130" width="309" height="130" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注登録が商品マスターと顧客マスターを参照し、受注へ書き込んでいる</title>
+<rect x="-8" y="-8" width="309" height="130" fill="#ffffff"/>
+<rect x="133.0" y="33.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M141.0,33.0 v48 M191.0,33.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0.0,8.0 a46.0,8 0 0 1 92,0 v36 a46.0,8 0 0 1 -92,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,8.0 a46.0,8 0 0 0 92,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M92,26 L112.5,26 L112.5,49 L126,49" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="133.0,49.0 126.0,51.8 126.0,46.2" fill="#1b2026"/>
+<path d="M0.0,70.0 a46.0,8 0 0 1 92,0 v36 a46.0,8 0 0 1 -92,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,70.0 a46.0,8 0 0 0 92,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M92,88 L112.5,88 L112.5,65 L126,65" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="133.0,65.0 126.0,67.8 126.0,62.2" fill="#1b2026"/>
+<path d="M231.0,39.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M231.0,39.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M199,57 L215,57 L224,57" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="231.0,57.0 224.0,59.8 224.0,54.2" fill="#1b2026"/>
+<text x="166" y="53.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="166" y="69.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="46" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">商品マスター</text>
+<text x="46" y="98.7" font-size="13" text-anchor="middle" fill="#1b2026">顧客マスター</text>
+<text x="262" y="67.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+</svg>

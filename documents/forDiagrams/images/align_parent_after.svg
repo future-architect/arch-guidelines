@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 290 130" width="290" height="130" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>親の受注を上、子の受注明細を下にして縦にそろえている</title>
+<rect x="-8" y="-8" width="290" height="130" fill="#ffffff"/>
+<rect x="0.0" y="34.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,34.0 v48 M58.0,34.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M202.0,8.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M202.0,8.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,51 L134,51 L134,26 L195,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="202.0,26.0 195.0,28.8 195.0,23.2" fill="#1b2026"/>
+<path d="M202.0,70.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M202.0,70.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,65 L134,65 L134,88 L195,88" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="202.0,88.0 195.0,90.8 195.0,85.2" fill="#1b2026"/>
+<text x="33" y="54.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="70.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="238" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="238" y="98.7" font-size="13" text-anchor="middle" fill="#1b2026">受注明細</text>
+</svg>

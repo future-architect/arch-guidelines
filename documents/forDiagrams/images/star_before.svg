@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -8 709 104" width="709" height="104" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>扶養情報編集、保険情報編集、提出を順に並べ、途中で戻る矢印と飛ばす矢印を描いている</title>
+<rect x="-7" y="-8" width="709" height="104" fill="#ffffff"/>
+<path d="M1.0,20.0 h74 v42 c-29.6,0 -33.300000000000004,12 -74,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="99.0" y="20.0" width="80" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M107.0,20.0 v48 M171.0,20.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M205.0,20.0 h70 v42 c-28.0,0 -31.5,12 -70,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="301.0" y="20.0" width="80" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M309.0,20.0 v48 M373.0,20.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M407.0,20.0 h70 v42 c-28.0,0 -31.5,12 -70,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="505.0" y="20.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M513.0,20.0 v48 M563.0,20.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M598.0,20.0 h76 l20,24.0 l-20,24.0 h-76 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M75,44 L87,44 L92,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="99.0,44.0 92.0,46.8 92.0,41.2" fill="#1b2026"/>
+<path d="M179,44 L192,44 L198,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="205.0,44.0 198.0,46.8 198.0,41.2" fill="#1b2026"/>
+<path d="M275,44 L288,44 L294,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="301.0,44.0 294.0,46.8 294.0,41.2" fill="#1b2026"/>
+<path d="M381,44 L394,44 L400,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="407.0,44.0 400.0,46.8 400.0,41.2" fill="#1b2026"/>
+<path d="M477,44 L491,44 L498,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="505.0,44.0 498.0,46.8 498.0,41.2" fill="#1b2026"/>
+<path d="M571,44 L584.5,44 L591,44" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="598.0,44.0 591.0,46.8 591.0,41.2" fill="#1b2026"/>
+<path d="M442,20 L442,4 L139,4 L139,13" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="139.0,20.0 136.2,13.0 141.8,13.0" fill="#1b2026"/>
+<path d="M38,67 L38,84 L341,84 L341,75" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="341.0,68.0 343.8,75.0 338.2,75.0" fill="#1b2026"/>
+<text x="38" y="37.6" font-size="13" text-anchor="middle" fill="#1b2026">年末調整</text>
+<text x="38" y="53.8" font-size="13" text-anchor="middle" fill="#1b2026">社員情報</text>
+<text x="139" y="40.6" font-size="13" text-anchor="middle" fill="#1b2026">扶養情報</text>
+<text x="139" y="56.8" font-size="13" text-anchor="middle" fill="#1b2026">編集</text>
+<text x="240" y="37.6" font-size="13" text-anchor="middle" fill="#1b2026">扶養</text>
+<text x="240" y="53.8" font-size="13" text-anchor="middle" fill="#1b2026">入力済み</text>
+<text x="341" y="40.6" font-size="13" text-anchor="middle" fill="#1b2026">保険情報</text>
+<text x="341" y="56.8" font-size="13" text-anchor="middle" fill="#1b2026">編集</text>
+<text x="442" y="37.6" font-size="13" text-anchor="middle" fill="#1b2026">保険情報</text>
+<text x="442" y="53.8" font-size="13" text-anchor="middle" fill="#1b2026">入力済み</text>
+<text x="538" y="48.7" font-size="13" text-anchor="middle" fill="#1b2026">提出</text>
+<text x="639.3333333333334" y="40.6" font-size="13" text-anchor="middle" fill="#1b2026">人事</text>
+<text x="639.3333333333334" y="56.8" font-size="13" text-anchor="middle" fill="#1b2026">システムへ</text>
+</svg>

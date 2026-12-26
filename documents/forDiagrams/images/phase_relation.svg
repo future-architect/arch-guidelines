@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 577 254.96" width="577" height="254.96" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>現行DFDから論理DFD、物理DFDへ進む流れと、現行テーブル一覧から概念ERD、論理ERD、物理ERDへ進む流れ。各段階でDFDとERDを突き合わせて整合させる</title>
+<rect x="-8" y="-8" width="577" height="254.96" fill="#ffffff"/>
+<path d="M0,0 H122 L136,15 L122,30 H0 z" fill="#d9d9d9"/>
+<path d="M140,0 H546 L560,15 L546,30 H140 z" fill="#d9d9d9"/>
+<rect x="6.0" y="48.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="176.0" y="48.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="441.0" y="48.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="6.0" y="172.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="176.0" y="172.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="308.0" y="172.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="441.0" y="172.0" width="98" height="36" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M104,66 L140,66 L169,66" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="176.0,66.0 169.0,68.8 169.0,63.2" fill="#1b2026"/>
+<path d="M274,66 L357.5,66 L434,66" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="441.0,66.0 434.0,68.8 434.0,63.2" fill="#1b2026"/>
+<path d="M104,190 L140,190 L169,190" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="176.0,190.0 169.0,192.8 169.0,187.2" fill="#1b2026"/>
+<path d="M274,190 L291,190 L301,190" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="308.0,190.0 301.0,192.8 301.0,187.2" fill="#1b2026"/>
+<path d="M406,190 L423.5,190 L434,190" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="441.0,190.0 434.0,192.8 434.0,187.2" fill="#1b2026"/>
+<path d="M270,84 L337.6,166.6" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="342.0,172.0 335.4,168.4 339.7,164.8" fill="#1b2026"/>
+<path d="M372,172 L441.5,89.4" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="446.0,84.0 443.6,91.2 439.4,87.6" fill="#1b2026"/>
+<path d="M55,91 L55,165" fill="none" stroke="#b45f06" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="55.0,172.0 52.2,165.0 57.8,165.0" fill="#b45f06"/><polygon points="55.0,84.0 57.8,91.0 52.2,91.0" fill="#b45f06"/>
+<path d="M225,91 L225,165" fill="none" stroke="#b45f06" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="225.0,172.0 222.2,165.0 227.8,165.0" fill="#b45f06"/><polygon points="225.0,84.0 227.8,91.0 222.2,91.0" fill="#b45f06"/>
+<path d="M490,91 L490,165" fill="none" stroke="#b45f06" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="490.0,172.0 487.2,165.0 492.8,165.0" fill="#b45f06"/><polygon points="490.0,84.0 492.8,91.0 487.2,91.0" fill="#b45f06"/>
+<path d="M6,232 L35,232" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="42.0,232.0 35.0,234.8 35.0,229.2" fill="#1b2026"/>
+<path d="M197,232 L219,232" fill="none" stroke="#b45f06" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="226.0,232.0 219.0,234.8 219.0,229.2" fill="#b45f06"/><polygon points="190.0,232.0 197.0,229.2 197.0,234.8" fill="#b45f06"/>
+<text x="61.0" y="19.7" font-size="13" text-anchor="middle" fill="#1b2026" font-weight="700">現行解析</text>
+<text x="343.0" y="19.7" font-size="13" text-anchor="middle" fill="#1b2026" font-weight="700">設計フェーズ</text>
+<text x="55" y="70.7" font-size="13" text-anchor="middle" fill="#1b2026">現行DFD</text>
+<text x="225" y="70.7" font-size="13" text-anchor="middle" fill="#1b2026">論理DFD</text>
+<text x="490" y="70.7" font-size="13" text-anchor="middle" fill="#1b2026">物理DFD</text>
+<text x="55" y="186.6" font-size="13" text-anchor="middle" fill="#1b2026">現行テーブル</text>
+<text x="55" y="202.8" font-size="13" text-anchor="middle" fill="#1b2026">一覧</text>
+<text x="225" y="194.7" font-size="13" text-anchor="middle" fill="#1b2026">概念ERD</text>
+<text x="357" y="194.7" font-size="13" text-anchor="middle" fill="#1b2026">論理ERD</text>
+<text x="490" y="194.7" font-size="13" text-anchor="middle" fill="#1b2026">物理ERD</text>
+<text x="60" y="125.1" font-size="11" text-anchor="start" fill="#b45f06">データストアと</text>
+<text x="60" y="138.8" font-size="11" text-anchor="start" fill="#b45f06">テーブル</text>
+<text x="220" y="125.1" font-size="11" text-anchor="end" fill="#b45f06">データストアと</text>
+<text x="220" y="138.8" font-size="11" text-anchor="end" fill="#b45f06">エンティティ</text>
+<text x="495" y="118.2" font-size="11" text-anchor="start" fill="#b45f06">CRUD・</text>
+<text x="495" y="132.0" font-size="11" text-anchor="start" fill="#b45f06">更新頻度と</text>
+<text x="495" y="145.7" font-size="11" text-anchor="start" fill="#b45f06">インデックス</text>
+<text x="48" y="236.0" font-size="11" text-anchor="start" fill="#1b2026">作成のインプット</text>
+<text x="232" y="236.0" font-size="11" text-anchor="start" fill="#b45f06">突き合わせて整合させる</text>
+</svg>

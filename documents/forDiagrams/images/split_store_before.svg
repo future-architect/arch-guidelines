@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 289 140" width="289" height="140" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>予算作成、実績計上、予実分析が1つの予実テーブルを読み書きしている</title>
+<rect x="-8" y="-8" width="289" height="140" fill="#ffffff"/>
+<path d="M107.0,21.0 a31.0,8 0 0 1 62,0 v82 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M107.0,21.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#cc0000" stroke-width="2"/>
+<rect x="0.0" y="38.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,38.0 v48 M58.0,38.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,62 L86.5,62 L100,62" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="107.0,62.0 100.0,64.8 100.0,59.2" fill="#1b2026"/>
+<rect x="207.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M215.0,0.0 v48 M265.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M169,17 L188,17 L200,17" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="207.0,17.0 200.0,19.8 200.0,14.2" fill="#1b2026"/>
+<path d="M207,31 L188,31 L179,31" fill="none" stroke="#cc0000" stroke-width="2"/><polygon points="169.0,31.0 179.0,27.0 179.0,35.0" fill="#cc0000"/>
+<rect x="207.0" y="76.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M215.0,76.0 v48 M265.0,76.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M169,100 L188,100 L200,100" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="207.0,100.0 200.0,102.8 200.0,97.2" fill="#1b2026"/>
+<text x="138" y="72.7" font-size="13" text-anchor="middle" fill="#1b2026">予実</text>
+<text x="33" y="58.6" font-size="13" text-anchor="middle" fill="#1b2026">予算</text>
+<text x="33" y="74.8" font-size="13" text-anchor="middle" fill="#1b2026">作成</text>
+<text x="240" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">実績</text>
+<text x="240" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">計上</text>
+<text x="240" y="96.6" font-size="13" text-anchor="middle" fill="#1b2026">予実</text>
+<text x="240" y="112.8" font-size="13" text-anchor="middle" fill="#1b2026">分析</text>
+</svg>

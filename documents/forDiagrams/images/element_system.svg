@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -7 229 134" width="229" height="134" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>外部システム接続の記号。矢羽根の形で、入力元と出力先を分けて描く</title>
+<rect x="-12" y="-7" width="229" height="134" fill="#ffffff"/>
+<path d="M0.0,1.0 h96 l20,24.0 l-20,24.0 h-96 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M116,25 L198,25" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="205.0,25.0 198.0,27.8 198.0,22.2" fill="#1b2026"/>
+<path d="M92.0,71.0 h96 l20,24.0 l-20,24.0 h-96 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0,95 L85,95" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="92.0,95.0 85.0,97.8 85.0,92.2" fill="#1b2026"/>
+<text x="51.333333333333336" y="21.8" font-size="12" text-anchor="middle" fill="#1b2026">外部システム</text>
+<text x="51.333333333333336" y="36.8" font-size="12" text-anchor="middle" fill="#1b2026">から</text>
+<text x="143.33333333333334" y="91.8" font-size="12" text-anchor="middle" fill="#1b2026">外部システム</text>
+<text x="143.33333333333334" y="106.8" font-size="12" text-anchor="middle" fill="#1b2026">へ</text>
+</svg>

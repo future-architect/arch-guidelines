@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -11 314 161" width="314" height="161" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>1つの記事データに対して、記事作成が書き込み、レビューと公開がそれぞれ読み書きしている</title>
+<rect x="-8" y="-11" width="314" height="161" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M109.0,5.0 a31.0,8 0 0 1 62,0 v42 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M109.0,5.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="218.0" y="2.0" width="80" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M226.0,2.0 v48 M290.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="107.0" y="94.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M115.0,94.0 v48 M165.0,94.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,26 L87.5,26 L102,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,26.0 102.0,28.8 102.0,23.2" fill="#1b2026"/>
+<path d="M171,18 L194.5,18 L211,18" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="218.0,18.0 211.0,20.8 211.0,15.2" fill="#1b2026"/>
+<path d="M218,34 L194.5,34 L178,34" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="171.0,34.0 178.0,31.2 178.0,36.8" fill="#1b2026"/>
+<path d="M129,55 L129,74.5 L129,87" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="129.0,94.0 126.2,87.0 131.8,87.0" fill="#1b2026"/>
+<path d="M151,94 L151,74.5 L151,62" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="151.0,55.0 153.8,62.0 148.2,62.0" fill="#1b2026"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">記事</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">作成</text>
+<text x="140" y="28.6" font-size="13" text-anchor="middle" fill="#1b2026">記事</text>
+<text x="140" y="44.8" font-size="13" text-anchor="middle" fill="#1b2026">データ</text>
+<text x="258" y="30.7" font-size="13" text-anchor="middle" fill="#1b2026">レビュー</text>
+<text x="140" y="122.7" font-size="13" text-anchor="middle" fill="#1b2026">公開</text>
+</svg>

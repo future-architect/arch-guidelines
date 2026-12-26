@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 291 142" width="291" height="142" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>見積登録と受注登録の間に、共通処理の消費税計算を独立したプロセスとして描いている</title>
+<rect x="-8" y="-8" width="291" height="142" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="0.0" y="76.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,76.0 v48 M58.0,76.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="107.0" y="39.0" width="66" height="48" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/><path d="M115.0,39.0 v48 M165.0,39.0 v48" fill="#cfe2f3" stroke="#cc0000" stroke-width="2"/>
+<path d="M213.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M213.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M213.0,82.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M213.0,82.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,26 L86.5,26 L86.5,56 L100,56" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="107.0,56.0 100.0,58.8 100.0,53.2" fill="#1b2026"/>
+<path d="M66,100 L86.5,100 L86.5,70 L100,70" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="107.0,70.0 100.0,72.8 100.0,67.2" fill="#1b2026"/>
+<path d="M173,56 L193,56 L193,26 L206,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="213.0,26.0 206.0,28.8 206.0,23.2" fill="#1b2026"/>
+<path d="M173,70 L193,70 L193,100 L206,100" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="213.0,100.0 206.0,102.8 206.0,97.2" fill="#1b2026"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">見積</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="33" y="96.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="112.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="140" y="59.6" font-size="13" text-anchor="middle" fill="#1b2026">消費税</text>
+<text x="140" y="75.8" font-size="13" text-anchor="middle" fill="#1b2026">計算</text>
+<text x="244" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">見積</text>
+<text x="244" y="110.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+</svg>

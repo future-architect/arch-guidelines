@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 266 242" width="266" height="242" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>記事作成、レビュー、公開が、レビュー前、レビュー済み、公開済みの3つのデータへ順に書き込む。同じデータであることを破線で示す</title>
+<rect x="-8" y="-8" width="266" height="242" fill="#ffffff"/>
+<rect x="0.0" y="5.0" width="80" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,5.0 v48 M72.0,5.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M132.0,8.0 a48.0,8 0 0 1 96,0 v42 a48.0,8 0 0 1 -96,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M132.0,8.0 a48.0,8 0 0 0 96,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M80,29 L106,29 L125,29" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="132.0,29.0 125.0,31.8 125.0,26.2" fill="#1b2026"/>
+<rect x="0.0" y="89.0" width="80" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,89.0 v48 M72.0,89.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M132.0,92.0 a48.0,8 0 0 1 96,0 v42 a48.0,8 0 0 1 -96,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M132.0,92.0 a48.0,8 0 0 0 96,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M80,113 L106,113 L125,113" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="132.0,113.0 125.0,115.8 125.0,110.2" fill="#1b2026"/>
+<path d="M180,58 L180,73.5 L40,73.5 L40,82" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="40.0,89.0 37.2,82.0 42.8,82.0" fill="#1b2026"/>
+<path d="M228,37 L246,37 L246,105 L235,105" fill="none" stroke="#1b2026" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="228.0,105.0 235.0,102.2 235.0,107.8" fill="#1b2026"/>
+<rect x="0.0" y="173.0" width="80" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,173.0 v48 M72.0,173.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M132.0,176.0 a48.0,8 0 0 1 96,0 v42 a48.0,8 0 0 1 -96,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M132.0,176.0 a48.0,8 0 0 0 96,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M80,197 L106,197 L125,197" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="132.0,197.0 125.0,199.8 125.0,194.2" fill="#1b2026"/>
+<path d="M180,142 L180,157.5 L40,157.5 L40,166" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="40.0,173.0 37.2,166.0 42.8,166.0" fill="#1b2026"/>
+<path d="M228,121 L246,121 L246,189 L235,189" fill="none" stroke="#1b2026" stroke-width="1.1" stroke-dasharray="4 3"/><polygon points="228.0,189.0 235.0,186.2 235.0,191.8" fill="#1b2026"/>
+<text x="40" y="25.6" font-size="13" text-anchor="middle" fill="#1b2026">記事</text>
+<text x="40" y="41.8" font-size="13" text-anchor="middle" fill="#1b2026">作成</text>
+<text x="180" y="31.6" font-size="13" text-anchor="middle" fill="#1b2026">レビュー前</text>
+<text x="180" y="47.8" font-size="13" text-anchor="middle" fill="#1b2026">データ</text>
+<text x="40" y="117.7" font-size="13" text-anchor="middle" fill="#1b2026">レビュー</text>
+<text x="180" y="115.6" font-size="13" text-anchor="middle" fill="#1b2026">レビュー済み</text>
+<text x="180" y="131.8" font-size="13" text-anchor="middle" fill="#1b2026">データ</text>
+<text x="40" y="201.7" font-size="13" text-anchor="middle" fill="#1b2026">公開</text>
+<text x="180" y="199.6" font-size="13" text-anchor="middle" fill="#1b2026">公開済み</text>
+<text x="180" y="215.8" font-size="13" text-anchor="middle" fill="#1b2026">データ</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 286 184" width="286" height="184" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注登録、受注変更、受注取消を縦に並べ、右側の受注へ矢印を伸ばしている</title>
+<rect x="-8" y="-8" width="286" height="184" fill="#ffffff"/>
+<path d="M208.0,66.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M208.0,66.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="0.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,0.0 v48 M58.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,24 L137,24 L137,73 L201,73" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="208.0,73.0 201.0,75.8 201.0,70.2" fill="#1b2026"/>
+<rect x="0.0" y="60.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,60.0 v48 M58.0,60.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,84 L137,84 L201,84" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="208.0,84.0 201.0,86.8 201.0,81.2" fill="#1b2026"/>
+<rect x="0.0" y="120.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,120.0 v48 M58.0,120.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,144 L137,144 L137,95 L201,95" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="208.0,95.0 201.0,97.8 201.0,92.2" fill="#1b2026"/>
+<text x="239" y="94.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="33" y="80.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="96.8" font-size="13" text-anchor="middle" fill="#1b2026">変更</text>
+<text x="33" y="140.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="156.8" font-size="13" text-anchor="middle" fill="#1b2026">取消</text>
+</svg>

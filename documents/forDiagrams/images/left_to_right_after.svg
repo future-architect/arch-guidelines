@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 350 68" width="350" height="68" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注登録、受注、出荷指示、出荷を左から右へ一直線に並べている</title>
+<rect x="-8" y="-8" width="350" height="68" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M92.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M92.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="180.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M188.0,2.0 v48 M238.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M272.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M272.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,26 L79,26 L85,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="92.0,26.0 85.0,28.8 85.0,23.2" fill="#1b2026"/>
+<path d="M154,26 L167,26 L173,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="180.0,26.0 173.0,28.8 173.0,23.2" fill="#1b2026"/>
+<path d="M246,26 L259,26 L265,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="272.0,26.0 265.0,28.8 265.0,23.2" fill="#1b2026"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="123" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="213" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+<text x="213" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">指示</text>
+<text x="303" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+</svg>

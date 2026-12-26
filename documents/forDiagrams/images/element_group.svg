@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 358 150" width="358" height="150" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>要素をまとめる記号。ファイル、プロセス、テーブルをそれぞれ破線で囲み、囲み同士を矢印でつなぐ</title>
+<rect x="-8" y="-8" width="358" height="150" fill="#ffffff"/>
+<rect x="0" y="0" width="90" height="134" rx="16" fill="none" stroke="#1b2026" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="118" y="0" width="106" height="134" rx="16" fill="none" stroke="#1b2026" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="252" y="0" width="90" height="134" rx="16" fill="none" stroke="#1b2026" stroke-width="1" stroke-dasharray="6 4"/>
+<path d="M14.0,14.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M14.0,74.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="138.0" y="14.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M146.0,14.0 v48 M196.0,14.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="138.0" y="74.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M146.0,74.0 v48 M196.0,74.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M266.0,20.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M266.0,20.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M266.0,80.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M266.0,80.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M90,67 L104,67 L111,67" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="118.0,67.0 111.0,69.8 111.0,64.2" fill="#1b2026"/>
+<path d="M224,67 L238,67 L245,67" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="252.0,67.0 245.0,69.8 245.0,64.2" fill="#1b2026"/>
+<text x="45" y="39.7" font-size="13" text-anchor="middle" fill="#1b2026">単体</text>
+<text x="45" y="99.7" font-size="13" text-anchor="middle" fill="#1b2026">一括</text>
+<text x="171" y="34.6" font-size="13" text-anchor="middle" fill="#1b2026">編集</text>
+<text x="171" y="50.8" font-size="13" text-anchor="middle" fill="#1b2026">画面</text>
+<text x="171" y="102.7" font-size="13" text-anchor="middle" fill="#1b2026">バッチ</text>
+<text x="297" y="48.7" font-size="13" text-anchor="middle" fill="#1b2026">ヘッダー</text>
+<text x="297" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">明細</text>
+</svg>

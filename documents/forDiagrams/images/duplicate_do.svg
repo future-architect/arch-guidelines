@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 288 140" width="288" height="140" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注テーブルを1つにまとめ、そこから出荷指示と請求締めへ矢印を伸ばしている</title>
+<rect x="-8" y="-8" width="288" height="140" fill="#ffffff"/>
+<rect x="0.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,2.0 v48 M58.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M105.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M105.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,26 L85.5,26 L98,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,26.0 98.0,28.8 98.0,23.2" fill="#1b2026"/>
+<rect x="206.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M214.0,2.0 v48 M264.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M167,20 L186.5,20 L199,20" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="206.0,20.0 199.0,22.8 199.0,17.2" fill="#1b2026"/>
+<rect x="206.0" y="76.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M214.0,76.0 v48 M264.0,76.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M167,34 L186.5,34 L186.5,100 L199,100" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="206.0,100.0 199.0,102.8 199.0,97.2" fill="#1b2026"/>
+<text x="33" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="136" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="239" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+<text x="239" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">指示</text>
+<text x="239" y="96.6" font-size="13" text-anchor="middle" fill="#1b2026">請求</text>
+<text x="239" y="112.8" font-size="13" text-anchor="middle" fill="#1b2026">締め</text>
+</svg>

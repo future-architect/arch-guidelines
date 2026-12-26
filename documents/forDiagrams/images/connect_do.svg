@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -10 288 142" width="288" height="142" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>プロセスの間には受注テーブルを、データストアの間には出荷指示プロセスを挟んでいる</title>
+<rect x="-8" y="-10" width="288" height="142" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M8.0,0.0 v48 M58.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M105.0,6.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M105.0,6.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="206.0" y="0.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M214.0,0.0 v48 M264.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M66,24 L85.5,24 L98,24" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,24.0 98.0,26.8 98.0,21.2" fill="#1b2026"/>
+<path d="M167,24 L186.5,24 L199,24" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="206.0,24.0 199.0,26.8 199.0,21.2" fill="#1b2026"/>
+<path d="M2.0,80.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M2.0,80.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="103.0" y="74.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M111.0,74.0 v48 M161.0,74.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M208.0,80.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M208.0,80.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M64,98 L83.5,98 L96,98" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="103.0,98.0 96.0,100.8 96.0,95.2" fill="#1b2026"/>
+<path d="M169,98 L188.5,98 L201,98" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="208.0,98.0 201.0,100.8 201.0,95.2" fill="#1b2026"/>
+<text x="33" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="33" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">登録</text>
+<text x="136" y="34.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="239" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">在庫</text>
+<text x="239" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">引当</text>
+<text x="33" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="136" y="94.6" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+<text x="136" y="110.8" font-size="13" text-anchor="middle" fill="#1b2026">指示</text>
+<text x="239" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+</svg>

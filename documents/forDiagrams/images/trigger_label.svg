@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -8 563 262" width="563" height="262" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受信起動、1時間ごと、エラー発生時、毎回実行、午前5時実行、日次メニュー、週次メニューを矢印のラベルに書いたDFD</title>
+<rect x="-11" y="-8" width="563" height="262" fill="#ffffff"/>
+<path d="M-3.0,0.0 h82 v42 c-32.800000000000004,0 -36.9,12 -82,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="168.0" y="0.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M176.0,0.0 v48 M244.0,0.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M323.0,37.0 a37.0,8 0 0 1 74,0 v42 a37.0,8 0 0 1 -74,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M323.0,37.0 a37.0,8 0 0 0 74,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M79,24 L123.5,24 L161,24" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="168.0,24.0 161.0,26.8 161.0,21.2" fill="#1b2026"/>
+<path d="M252,32 L287.5,32 L287.5,58 L316,58" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="323.0,58.0 316.0,60.8 316.0,55.2" fill="#1b2026"/>
+<path d="M-3.0,122.0 h82 v42 c-32.800000000000004,0 -36.9,12 -82,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="168.0" y="122.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M176.0,122.0 v48 M244.0,122.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M323.0,128.0 a37.0,8 0 0 1 74,0 v36 a37.0,8 0 0 1 -74,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M323.0,128.0 a37.0,8 0 0 0 74,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M323.0,202.0 a37.0,8 0 0 1 74,0 v36 a37.0,8 0 0 1 -74,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M323.0,202.0 a37.0,8 0 0 0 74,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="460.0" y="159.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M468.0,159.0 v48 M536.0,159.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M79,146 L123.5,146 L161,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="168.0,146.0 161.0,148.8 161.0,143.2" fill="#1b2026"/>
+<path d="M252,146 L287.5,146 L316,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="323.0,146.0 316.0,148.8 316.0,143.2" fill="#1b2026"/>
+<path d="M252,158 L287.5,158 L287.5,220 L316,220" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="323.0,220.0 316.0,222.8 316.0,217.2" fill="#1b2026"/>
+<path d="M397,146 L428.5,146 L428.5,174 L453,174" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="460.0,174.0 453.0,176.8 453.0,171.2" fill="#1b2026"/>
+<path d="M397,220 L428.5,220 L428.5,192 L453,192" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="460.0,192.0 453.0,194.8 453.0,189.2" fill="#1b2026"/>
+<text x="38" y="25.7" font-size="13" text-anchor="middle" fill="#1b2026">受信ファイル</text>
+<text x="210" y="20.6" font-size="13" text-anchor="middle" fill="#1b2026">受信電文</text>
+<text x="210" y="36.8" font-size="13" text-anchor="middle" fill="#1b2026">解析</text>
+<text x="360" y="60.6" font-size="13" text-anchor="middle" fill="#1b2026">エラー</text>
+<text x="360" y="76.8" font-size="13" text-anchor="middle" fill="#1b2026">テーブル</text>
+<text x="123" y="16.0" font-size="11" text-anchor="middle" fill="#1b2026">受信起動</text>
+<text x="290" y="24.0" font-size="11" text-anchor="middle" fill="#1b2026">エラー発生時</text>
+<text x="38" y="139.6" font-size="13" text-anchor="middle" fill="#1b2026">売上統計</text>
+<text x="38" y="155.8" font-size="13" text-anchor="middle" fill="#1b2026">ファイル</text>
+<text x="210" y="150.7" font-size="13" text-anchor="middle" fill="#1b2026">売上集計</text>
+<text x="360" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">日次売上</text>
+<text x="360" y="230.7" font-size="13" text-anchor="middle" fill="#1b2026">週次売上</text>
+<text x="502" y="179.6" font-size="13" text-anchor="middle" fill="#1b2026">売上閲覧</text>
+<text x="502" y="195.8" font-size="13" text-anchor="middle" fill="#1b2026">画面</text>
+<text x="123" y="138.0" font-size="11" text-anchor="middle" fill="#1b2026">1時間ごと</text>
+<text x="288" y="138.0" font-size="11" text-anchor="middle" fill="#1b2026">毎回実行</text>
+<text x="278" y="238.0" font-size="11" text-anchor="middle" fill="#1b2026">午前5時実行</text>
+<text x="440" y="138.0" font-size="11" text-anchor="middle" fill="#1b2026">日次メニュー</text>
+<text x="440" y="238.0" font-size="11" text-anchor="middle" fill="#1b2026">週次メニュー</text>
+</svg>

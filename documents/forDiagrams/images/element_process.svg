@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 128 60" width="128" height="60" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>プロセスの記号。左右に二重線のある四角</title>
+<rect x="-4" y="0" width="128" height="60" fill="#ffffff"/>
+<rect x="4.0" y="8.0" width="112" height="44" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M16.0,8.0 v44 M104.0,8.0 v44" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<text x="60" y="34.7" font-size="13" text-anchor="middle" fill="#1b2026">プロセス</text>
+</svg>

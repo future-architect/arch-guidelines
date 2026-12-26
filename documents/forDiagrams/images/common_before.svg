@@ -1,48 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -10 645 228" width="645" height="228" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
-<title>顧客からのFAX、メール、電話を、経路ごとの情報記録プロセスと情報テーブルで扱い、最後にサポート対応へつないでいる</title>
-<rect x="-7" y="-10" width="645" height="228" fill="#ffffff"/>
-<rect x="1.0" y="6.0" width="58" height="196" rx="9" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<rect x="546.0" y="80.0" width="84" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M554.0,80.0 v48 M622.0,80.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<path d="M109.0,8.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<rect x="221.0" y="8.0" width="130" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M233.0,8.0 v48 M339.0,8.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<path d="M398.0,6.0 a38.0,8 0 0 1 76,0 v52 a38.0,8 0 0 1 -76,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M398.0,6.0 a38.0,8 0 0 0 76,0" fill="none" stroke="#1b2026" stroke-width="1"/>
-<path d="M59,32 L102,32" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,32.0 102.0,34.8 102.0,29.2" fill="#1b2026"/>
-<path d="M171,32 L196,32 L214,32" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="221.0,32.0 214.0,34.8 214.0,29.2" fill="#1b2026"/>
-<path d="M351,32 L374.5,32 L391,32" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="398.0,32.0 391.0,34.8 391.0,29.2" fill="#1b2026"/>
-<path d="M474,32 L510,32 L510,91 L539,91" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="546.0,91.0 539.0,93.8 539.0,88.2" fill="#1b2026"/>
-<path d="M109.0,80.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<rect x="221.0" y="80.0" width="130" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M233.0,80.0 v48 M339.0,80.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<path d="M398.0,78.0 a38.0,8 0 0 1 76,0 v52 a38.0,8 0 0 1 -76,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M398.0,78.0 a38.0,8 0 0 0 76,0" fill="none" stroke="#1b2026" stroke-width="1"/>
-<path d="M59,104 L102,104" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,104.0 102.0,106.8 102.0,101.2" fill="#1b2026"/>
-<path d="M171,104 L196,104 L214,104" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="221.0,104.0 214.0,106.8 214.0,101.2" fill="#1b2026"/>
-<path d="M351,104 L374.5,104 L391,104" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="398.0,104.0 391.0,106.8 391.0,101.2" fill="#1b2026"/>
-<path d="M474,104 L510,104 L539,104" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="546.0,104.0 539.0,106.8 539.0,101.2" fill="#1b2026"/>
-<path d="M109.0,152.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<rect x="221.0" y="152.0" width="130" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M233.0,152.0 v48 M339.0,152.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
-<path d="M398.0,150.0 a38.0,8 0 0 1 76,0 v52 a38.0,8 0 0 1 -76,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M398.0,150.0 a38.0,8 0 0 0 76,0" fill="none" stroke="#1b2026" stroke-width="1"/>
-<path d="M59,176 L102,176" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="109.0,176.0 102.0,178.8 102.0,173.2" fill="#1b2026"/>
-<path d="M171,176 L196,176 L214,176" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="221.0,176.0 214.0,178.8 214.0,173.2" fill="#1b2026"/>
-<path d="M351,176 L374.5,176 L391,176" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="398.0,176.0 391.0,178.8 391.0,173.2" fill="#1b2026"/>
-<path d="M474,176 L510,176 L510,117 L539,117" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="546.0,117.0 539.0,119.8 539.0,114.2" fill="#1b2026"/>
-<text x="30" y="108.7" font-size="13" text-anchor="middle" fill="#1b2026">顧客</text>
-<text x="588" y="100.6" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
-<text x="588" y="116.8" font-size="13" text-anchor="middle" fill="#1b2026">対応</text>
-<text x="140" y="33.7" font-size="13" text-anchor="middle" fill="#1b2026">FAX</text>
-<text x="286" y="28.6" font-size="13" text-anchor="middle" fill="#1b2026">FAXサポート</text>
-<text x="286" y="44.8" font-size="13" text-anchor="middle" fill="#1b2026">情報記録</text>
-<text x="436" y="26.4" font-size="13" text-anchor="middle" fill="#1b2026">FAX</text>
-<text x="436" y="42.7" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
-<text x="436" y="58.9" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
-<text x="140" y="105.7" font-size="13" text-anchor="middle" fill="#1b2026">メール</text>
-<text x="286" y="100.6" font-size="13" text-anchor="middle" fill="#1b2026">メールサポート</text>
-<text x="286" y="116.8" font-size="13" text-anchor="middle" fill="#1b2026">情報記録</text>
-<text x="436" y="98.4" font-size="13" text-anchor="middle" fill="#1b2026">メール</text>
-<text x="436" y="114.7" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
-<text x="436" y="130.9" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
-<text x="140" y="177.7" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
-<text x="286" y="172.6" font-size="13" text-anchor="middle" fill="#1b2026">電話サポート</text>
-<text x="286" y="188.8" font-size="13" text-anchor="middle" fill="#1b2026">情報記録</text>
-<text x="436" y="170.4" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
-<text x="436" y="186.7" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
-<text x="436" y="202.9" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 320 188" width="320" height="188" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>FAX、メール、電話を、経路ごとの記録プロセスと情報テーブルで扱い、最後にサポート対応へつないでいる</title>
+<rect x="-8" y="-8" width="320" height="188" fill="#ffffff"/>
+<rect x="234.0" y="62.0" width="70" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M242.0,62.0 v48 M296.0,62.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0.0,2.0 h54 v42 c-21.6,0 -24.3,12 -54,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="74.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M82.0,2.0 v48 M132.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M158.0,8.0 a29.0,8 0 0 1 58,0 v36 a29.0,8 0 0 1 -58,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M158.0,8.0 a29.0,8 0 0 0 58,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M54,26 L64,26 L67,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="74.0,26.0 67.0,28.8 67.0,23.2" fill="#1b2026"/>
+<path d="M140,26 L149,26 L151,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="158.0,26.0 151.0,28.8 151.0,23.2" fill="#1b2026"/>
+<path d="M216,26 L225,26 L225,73 L227,73" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="234.0,73.0 227.0,75.8 227.0,70.2" fill="#1b2026"/>
+<path d="M0.0,62.0 h54 v42 c-21.6,0 -24.3,12 -54,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="74.0" y="62.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M82.0,62.0 v48 M132.0,62.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M158.0,68.0 a29.0,8 0 0 1 58,0 v36 a29.0,8 0 0 1 -58,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M158.0,68.0 a29.0,8 0 0 0 58,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M54,86 L64,86 L67,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="74.0,86.0 67.0,88.8 67.0,83.2" fill="#1b2026"/>
+<path d="M140,86 L149,86 L151,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="158.0,86.0 151.0,88.8 151.0,83.2" fill="#1b2026"/>
+<path d="M216,86 L225,86 L227,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="234.0,86.0 227.0,88.8 227.0,83.2" fill="#1b2026"/>
+<path d="M0.0,122.0 h54 v42 c-21.6,0 -24.3,12 -54,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="74.0" y="122.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M82.0,122.0 v48 M132.0,122.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M158.0,128.0 a29.0,8 0 0 1 58,0 v36 a29.0,8 0 0 1 -58,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M158.0,128.0 a29.0,8 0 0 0 58,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M54,146 L64,146 L67,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="74.0,146.0 67.0,148.8 67.0,143.2" fill="#1b2026"/>
+<path d="M140,146 L149,146 L151,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="158.0,146.0 151.0,148.8 151.0,143.2" fill="#1b2026"/>
+<path d="M216,146 L225,146 L225,99 L227,99" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="234.0,99.0 227.0,101.8 227.0,96.2" fill="#1b2026"/>
+<text x="269" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">サポート</text>
+<text x="269" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">対応</text>
+<text x="27" y="27.7" font-size="13" text-anchor="middle" fill="#1b2026">FAX</text>
+<text x="107" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">FAX</text>
+<text x="107" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">記録</text>
+<text x="187" y="28.6" font-size="13" text-anchor="middle" fill="#1b2026">FAX</text>
+<text x="187" y="44.8" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
+<text x="27" y="87.7" font-size="13" text-anchor="middle" fill="#1b2026">メール</text>
+<text x="107" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">メール</text>
+<text x="107" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">記録</text>
+<text x="187" y="88.6" font-size="13" text-anchor="middle" fill="#1b2026">メール</text>
+<text x="187" y="104.8" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
+<text x="27" y="147.7" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
+<text x="107" y="142.6" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
+<text x="107" y="158.8" font-size="13" text-anchor="middle" fill="#1b2026">記録</text>
+<text x="187" y="148.6" font-size="13" text-anchor="middle" fill="#1b2026">電話</text>
+<text x="187" y="164.8" font-size="13" text-anchor="middle" fill="#1b2026">情報</text>
 </svg>

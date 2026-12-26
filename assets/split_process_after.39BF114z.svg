@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 298 188" width="298" height="188" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>売上締め、仕入締め、在庫締めに分け、それぞれが1つを参照して1つに書き込んでいる</title>
+<rect x="-8" y="-8" width="298" height="188" fill="#ffffff"/>
+<rect x="105.0" y="2.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M113.0,2.0 v48 M163.0,2.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0.0,8.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,8.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,26 L83.5,26 L98,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,26.0 98.0,28.8 98.0,23.2" fill="#1b2026"/>
+<path d="M210.0,8.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M210.0,8.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M171,26 L190.5,26 L203,26" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="210.0,26.0 203.0,28.8 203.0,23.2" fill="#1b2026"/>
+<rect x="105.0" y="62.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M113.0,62.0 v48 M163.0,62.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0.0,68.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,68.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,86 L83.5,86 L98,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,86.0 98.0,88.8 98.0,83.2" fill="#1b2026"/>
+<path d="M210.0,68.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M210.0,68.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M171,86 L190.5,86 L203,86" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="210.0,86.0 203.0,88.8 203.0,83.2" fill="#1b2026"/>
+<rect x="105.0" y="122.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M113.0,122.0 v48 M163.0,122.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M0.0,128.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M0.0,128.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M62,146 L83.5,146 L98,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="105.0,146.0 98.0,148.8 98.0,143.2" fill="#1b2026"/>
+<path d="M210.0,128.0 a36.0,8 0 0 1 72,0 v36 a36.0,8 0 0 1 -72,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M210.0,128.0 a36.0,8 0 0 0 72,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M171,146 L190.5,146 L203,146" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="210.0,146.0 203.0,148.8 203.0,143.2" fill="#1b2026"/>
+<text x="138" y="22.6" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="138" y="38.8" font-size="13" text-anchor="middle" fill="#1b2026">締め</text>
+<text x="31" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="246" y="36.7" font-size="13" text-anchor="middle" fill="#1b2026">月次売上</text>
+<text x="138" y="82.6" font-size="13" text-anchor="middle" fill="#1b2026">仕入</text>
+<text x="138" y="98.8" font-size="13" text-anchor="middle" fill="#1b2026">締め</text>
+<text x="31" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">仕入</text>
+<text x="246" y="96.7" font-size="13" text-anchor="middle" fill="#1b2026">月次仕入</text>
+<text x="138" y="142.6" font-size="13" text-anchor="middle" fill="#1b2026">在庫</text>
+<text x="138" y="158.8" font-size="13" text-anchor="middle" fill="#1b2026">締め</text>
+<text x="31" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">在庫</text>
+<text x="246" y="156.7" font-size="13" text-anchor="middle" fill="#1b2026">月次在庫</text>
+</svg>

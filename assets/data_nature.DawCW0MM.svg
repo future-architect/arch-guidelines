@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5.915 680 146.625" width="680" height="146.625" font-family="Noto Sans JP, Noto Sans CJK JP, Hiragino Sans, Meiryo, sans-serif">
+<title>受注ファイルが受注取込で分割とクレンジングを受けて受注明細になり、出荷の予実管理で売上明細に、売上集計のサマリー化で日別売上になる</title>
+<rect x="-5" y="-5.915" width="680" height="146.625" fill="#ffffff"/>
+<path d="M5.0,36.0 h62 v42 c-24.8,0 -27.900000000000002,12 -62,3.5999999999999996 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<rect x="103.0" y="36.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M111.0,36.0 v48 M161.0,36.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M205.0,42.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M205.0,42.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="303.0" y="36.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M311.0,36.0 v48 M361.0,36.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M405.0,42.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M405.0,42.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<rect x="503.0" y="36.0" width="66" height="48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M511.0,36.0 v48 M561.0,36.0 v48" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/>
+<path d="M605.0,42.0 a31.0,8 0 0 1 62,0 v36 a31.0,8 0 0 1 -62,0 z" fill="#cfe2f3" stroke="#1b2026" stroke-width="1"/><path d="M605.0,42.0 a31.0,8 0 0 0 62,0" fill="none" stroke="#1b2026" stroke-width="1"/>
+<path d="M67,60 L85,60 L96,60" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="103.0,60.0 96.0,62.8 96.0,57.2" fill="#1b2026"/>
+<path d="M169,60 L187,60 L198,60" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="205.0,60.0 198.0,62.8 198.0,57.2" fill="#1b2026"/>
+<path d="M267,60 L285,60 L296,60" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="303.0,60.0 296.0,62.8 296.0,57.2" fill="#1b2026"/>
+<path d="M369,60 L387,60 L398,60" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="405.0,60.0 398.0,62.8 398.0,57.2" fill="#1b2026"/>
+<path d="M467,60 L485,60 L496,60" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="503.0,60.0 496.0,62.8 496.0,57.2" fill="#1b2026"/>
+<path d="M569,60 L587,60 L598,60" fill="none" stroke="#1b2026" stroke-width="1.1"/><polygon points="605.0,60.0 598.0,62.8 598.0,57.2" fill="#1b2026"/>
+<text x="36" y="53.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="36" y="69.8" font-size="13" text-anchor="middle" fill="#1b2026">ファイル</text>
+<text x="136" y="56.6" font-size="13" text-anchor="middle" fill="#1b2026">受注</text>
+<text x="136" y="72.8" font-size="13" text-anchor="middle" fill="#1b2026">取込</text>
+<text x="236" y="70.7" font-size="13" text-anchor="middle" fill="#1b2026">受注明細</text>
+<text x="336" y="64.7" font-size="13" text-anchor="middle" fill="#1b2026">出荷</text>
+<text x="436" y="70.7" font-size="13" text-anchor="middle" fill="#1b2026">売上明細</text>
+<text x="536" y="56.6" font-size="13" text-anchor="middle" fill="#1b2026">売上</text>
+<text x="536" y="72.8" font-size="13" text-anchor="middle" fill="#1b2026">集計</text>
+<text x="636" y="70.7" font-size="13" text-anchor="middle" fill="#1b2026">日別売上</text>
+<text x="136" y="13.1" font-size="11" text-anchor="middle" fill="#1b2026">分割</text>
+<text x="136" y="26.8" font-size="11" text-anchor="middle" fill="#1b2026">データクレンジング</text>
+<text x="336" y="27.0" font-size="11" text-anchor="middle" fill="#1b2026">予実管理</text>
+<text x="536" y="27.0" font-size="11" text-anchor="middle" fill="#1b2026">サマリー化</text>
+<text x="36" y="102.2" font-size="11" text-anchor="middle" fill="#1b2026">帳票単位</text>
+<text x="36" y="116.0" font-size="11" text-anchor="middle" fill="#1b2026">取引先ごとの</text>
+<text x="36" y="129.7" font-size="11" text-anchor="middle" fill="#1b2026">商品コード</text>
+<text x="236" y="102.2" font-size="11" text-anchor="middle" fill="#1b2026">明細単位</text>
+<text x="236" y="116.0" font-size="11" text-anchor="middle" fill="#1b2026">共通商品コード</text>
+<text x="236" y="129.7" font-size="11" text-anchor="middle" fill="#1b2026">計画</text>
+<text x="436" y="102.2" font-size="11" text-anchor="middle" fill="#1b2026">明細単位</text>
+<text x="436" y="116.0" font-size="11" text-anchor="middle" fill="#1b2026">共通商品コード</text>
+<text x="436" y="129.7" font-size="11" text-anchor="middle" fill="#1b2026">実績</text>
+<text x="636" y="102.1" font-size="11" text-anchor="middle" fill="#1b2026">日別の集計</text>
+<text x="636" y="115.8" font-size="11" text-anchor="middle" fill="#1b2026">実績</text>
+</svg>

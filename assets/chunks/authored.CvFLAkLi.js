@@ -1,0 +1,1 @@
+import{au as s}from"./Mermaid.MqFdXeWY.js";function f(n){const e=n.themeVariables,o=new Set;if(typeof e!="object"||e===null)return o;for(const[r,t]of Object.entries(e))typeof t=="string"&&s(t)!==void 0&&o.add(r);return o}export{f as a};

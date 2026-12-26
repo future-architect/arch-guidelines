@@ -313,8 +313,8 @@ export default defineConfig({
       md.use(markdownItFenceTitle);
       // 画像の実寸と、2枚目以降の lazy (#474)
       md.use(markdownItImageSize, { srcDir });
-      // 左端の空欄を上のセルと結合する。意味が変わらないかをガイドラインごとに確かめて広げる
-      md.use(markdownItTableRowspan, { dirs: ["forDiagrams"] });
+      // 原稿の空欄と〃で表した「上と同じ」を、セルの結合で見せる
+      md.use(markdownItTableRowspan);
       // withMermaid が先に fence を包むので、ここで包むと外側になり先に走る
       md.use(markdownItMermaidSvg);
     },

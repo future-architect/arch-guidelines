@@ -1193,12 +1193,12 @@ AWSサービス自体の異常の監視は、[AWS Health](https://docs.aws.amazo
 | :-- | :----------------- | :----------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Count              | Count        | \-       | API へのリクエスト総数。トラフィック量の把握に利用                                                                                           |
 | 2   | Latency            | Milliseconds | ❓️       | API Gateway がリクエストを受け取ってからレスポンスを返すまでの総時間（エンドツーエンドレイテンシ）。性能監視に利用                           |
-| 3   | IntegrationLatency | Milliseconds | \-       | API Gateway がECSなどのバックエンドにリクエストを送信してからレスポンスを受け取るまでの時間。バックエンド処理の遅延調査に役立つ              |
+| 3   | IntegrationLatency | 〃           | \-       | API Gateway がECSなどのバックエンドにリクエストを送信してからレスポンスを受け取るまでの時間。バックエンド処理の遅延調査に役立つ              |
 | 4   | 4XXError           | Count        | \-       | クライアント側のエラー（認証エラー、リクエスト不正、メソッド未許可など）の数。急増時はクライアント側の問題や設定不備の可能性                 |
-| 5   | 5XXError           | Count        | ❓️       | サーバー側のエラー（バックエンド処理エラー、API Gateway内部エラーなど）の数。サービスの可用性を示す                                          |
-| 6   | CacheHitCount      | Count        | \-       | API キャッシュが有効な場合に、キャッシュからレスポンスを返したリクエスト数。キャッシュの有効性を測る指標                                     |
-| 7   | CacheMissCount     | Count        | \-       | API キャッシュが有効な場合に、キャッシュにヒットせずバックエンドにアクセスしたリクエスト数。CacheHitCount と合わせてキャッシュ効率を確認可能 |
-| 8   | ThrottledRequests  | Count        | \-       | スロットリングによって拒否されたリクエスト数。制限緩和やクライアントへの流量調整の検討に利用                                                 |
+| 5   | 5XXError           | 〃           | ❓️       | サーバー側のエラー（バックエンド処理エラー、API Gateway内部エラーなど）の数。サービスの可用性を示す                                          |
+| 6   | CacheHitCount      | 〃           | \-       | API キャッシュが有効な場合に、キャッシュからレスポンスを返したリクエスト数。キャッシュの有効性を測る指標                                     |
+| 7   | CacheMissCount     | 〃           | \-       | API キャッシュが有効な場合に、キャッシュにヒットせずバックエンドにアクセスしたリクエスト数。CacheHitCount と合わせてキャッシュ効率を確認可能 |
+| 8   | ThrottledRequests  | 〃           | \-       | スロットリングによって拒否されたリクエスト数。制限緩和やクライアントへの流量調整の検討に利用                                                 |
 
 推奨は以下の通り。
 
@@ -1227,13 +1227,13 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | No  | Category           | Name                           | Unit    | 監視対象 | Memo                                                                                                                                |
 | :-- | :----------------- | :----------------------------- | :------ | :------- | :---------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | ターゲットグループ | HealthyHostCount               | Count   | ✅️       | ターゲットグループ毎に、正常なホストが指定数（例: 3）を下回っていないか監視。サービスの冗長性維持を確認可                           |
-| 2   |                    | UnHealthyHostCount             | Count   |          | ターゲットグループ毎に、異常なホストが増加していないかに利用可                                                                      |
-| 3   |                    | TargetConnectionErrorCount     | Count   | ❓️       | ALBからターゲットへの接続エラー。ネットワークやターゲットプロセス起動前の問題を示唆し、アプリログでは検知できない                   |
-| 4   |                    | TargetResponseTime             | Seconds |          | ターゲットの応答時間。バックエンドのパフォーマンス確認                                                                              |
+| 2   | 〃                 | UnHealthyHostCount             | 〃      |          | ターゲットグループ毎に、異常なホストが増加していないかに利用可                                                                      |
+| 3   | 〃                 | TargetConnectionErrorCount     | 〃      | ❓️       | ALBからターゲットへの接続エラー。ネットワークやターゲットプロセス起動前の問題を示唆し、アプリログでは検知できない                   |
+| 4   | 〃                 | TargetResponseTime             | Seconds |          | ターゲットの応答時間。バックエンドのパフォーマンス確認                                                                              |
 | 5   | ロードバランサー   | HTTPCode_ELB_5XX_Count         | Count   |          | ALB自体が原因で発生した5xxエラー。正常なターゲットがいない場合やALB内部エラー等。アプリログでは検知できないLBレベルの問題を示すため |
-| 6   |                    | TargetTLSNegotiationErrorCount | Count   |          | ALBとターゲット間のTLSネゴシエーションエラー。証明書不一致など、インフラ/設定レベルの問題を示唆                                     |
-| 7   |                    | RequestCount                   | Count   | ❓️       | リクエスト総数。通常アラート対象ではないが、極端な増減（ゼロ等）は異常の兆候となりうる                                              |
-| 8   |                    | ActiveConnectionCount          | Count   |          | アクティブな接続数。RequestCount同様、負荷状況の把握や極端な変動は異常の兆候となりうる                                              |
+| 6   | 〃                 | TargetTLSNegotiationErrorCount | 〃      |          | ALBとターゲット間のTLSネゴシエーションエラー。証明書不一致など、インフラ/設定レベルの問題を示唆                                     |
+| 7   | 〃                 | RequestCount                   | 〃      | ❓️       | リクエスト総数。通常アラート対象ではないが、極端な増減（ゼロ等）は異常の兆候となりうる                                              |
+| 8   | 〃                 | ActiveConnectionCount          | 〃      |          | アクティブな接続数。RequestCount同様、負荷状況の把握や極端な変動は異常の兆候となりうる                                              |
 
 推奨は以下の通り。
 
@@ -1266,15 +1266,15 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | No  | 分類                 | 粒度     | Name                                 | Unit         | Target | Memo                                                                                                                        |
 | --- | :------------------- | :------- | :----------------------------------- | :----------- | :----- | :-------------------------------------------------------------------------------------------------------------------------- |
 | 1   | デフォルトメトリクス | クラスタ | CPUUtilization                       | %            | \-     | クラスタ全体のCPU使用率                                                                                                     |
-| 2   |                      |          | MemoryUtilization                    | %            | \-     | クラスタ全体のメモリ使用率                                                                                                  |
-| 3   |                      | サービス | CPUUtilization                       | %            | \-     | サービスに属するタスクの平均CPU使用率                                                                                       |
-| 4   |                      |          | MemoryUtilization                    | %            | \-     | サービスに属するタスクの平均メモリ使用率                                                                                    |
+| 2   | 〃                   | 〃       | MemoryUtilization                    | 〃           | \-     | クラスタ全体のメモリ使用率                                                                                                  |
+| 3   | 〃                   | サービス | CPUUtilization                       | %            | \-     | サービスに属するタスクの平均CPU使用率                                                                                       |
+| 4   | 〃                   | 〃       | MemoryUtilization                    | 〃           | \-     | サービスに属するタスクの平均メモリ使用率                                                                                    |
 | 5   | Container Insights   | コンテナ | RunningTaskCount                     | Count        | \-     | サービスで現在実行中のタスク数。DesiredTaskCount (設定値) と比較し、サービスの可用性確認で利用することが多い                |
-| 6   |                      |          | PendingTaskCount                     | Count        | \-     | サービスで起動待ち（保留中）のタスク数。0より大きい状態が続く場合、クラスタリソース不足やイメージ取得失敗などの可能性       |
-| 7   |                      |          | CpuUtilized (Task/Container)         | %            | \-     | タスク/コンテナ単位のCPU使用率（タスク定義のCPU制限に対する割合）                                                           |
-| 8   |                      |          | MemoryUtilized (Task/Container)      | %            | \-     | タスク/コンテナ単位のメモリ使用率（タスク定義のメモリ制限に対する割合）                                                     |
-| 9   |                      |          | NetworkRxBytes / NetworkTxBytes      | Bytes/Second | \-     | タスク/コンテナ単位のネットワーク送受信レート（NW I/Oボトルネック調査時などで利用）                                         |
-| 10  |                      |          | StorageReadBytes / StorageWriteBytes | Bytes/Second | \-     | タスク/コンテナ単位のディスクI/Oレート (EFS/FSxなどのマウントボリューム利用時)。ストレージI/Oがボトルネック調査時などで利用 |
+| 6   | 〃                   | 〃       | PendingTaskCount                     | 〃           | \-     | サービスで起動待ち（保留中）のタスク数。0より大きい状態が続く場合、クラスタリソース不足やイメージ取得失敗などの可能性       |
+| 7   | 〃                   | 〃       | CpuUtilized (Task/Container)         | %            | \-     | タスク/コンテナ単位のCPU使用率（タスク定義のCPU制限に対する割合）                                                           |
+| 8   | 〃                   | 〃       | MemoryUtilized (Task/Container)      | 〃           | \-     | タスク/コンテナ単位のメモリ使用率（タスク定義のメモリ制限に対する割合）                                                     |
+| 9   | 〃                   | 〃       | NetworkRxBytes / NetworkTxBytes      | Bytes/Second | \-     | タスク/コンテナ単位のネットワーク送受信レート（NW I/Oボトルネック調査時などで利用）                                         |
+| 10  | 〃                   | 〃       | StorageReadBytes / StorageWriteBytes | 〃           | \-     | タスク/コンテナ単位のディスクI/Oレート (EFS/FSxなどのマウントボリューム利用時)。ストレージI/Oがボトルネック調査時などで利用 |
 
 推奨は以下の通り。
 
@@ -1294,9 +1294,9 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | :-- | :--------------------------------------- | :----------- | :------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | GetRecords.Bytes                         | Bytes        |          | GetRecords で取得されたバイト数                                                                                                                    |
 | 2   | GetRecords.IteratorAgeMilliseconds       | Milliseconds | ✅️       | GetRecords で返された最後のレコードの現在の時刻からの経過時間。保持期間 (デフォルト24 時間、最大で 7 日)から逆算して、データ欠損しない値を指定する |
-| 3   | GetRecords.Latency                       | Milliseconds |          | GetRecords のレイテンシ                                                                                                                            |
+| 3   | GetRecords.Latency                       | 〃           |          | GetRecords のレイテンシ                                                                                                                            |
 | 4   | GetRecords.Records                       | Count        |          | GetRecords で取得されたレコード数                                                                                                                  |
-| 5   | GetRecords.Success                       | Count        |          | 成功した GetRecords 数                                                                                                                             |
+| 5   | GetRecords.Success                       | 〃           |          | 成功した GetRecords 数                                                                                                                             |
 | 6   | IncomingBytes                            | Bytes        |          | 成功した Put バイト数                                                                                                                              |
 | 7   | IncomingRecords                          | Count        |          | 成功した Put レコード数                                                                                                                            |
 | 8   | PutRecord.Bytes                          | Bytes        |          | 成功した PutRecord のバイト数                                                                                                                      |
@@ -1305,19 +1305,19 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | 11  | PutRecords.Bytes                         | Bytes        |          | 成功した PutRecords のバイト数                                                                                                                     |
 | 12  | PutRecords.Latency                       | Milliseconds |          | PutRecords のレイテンシ                                                                                                                            |
 | 13  | PutRecords.Records                       | Count        |          | 成功した PutRecords のレコード数                                                                                                                   |
-| 14  | PutRecords.Success                       | Count        |          | 成功した PutRecords の数                                                                                                                           |
-| 15  | PutRecords.TotalRecords                  | Count        |          | PutRecords のレコード総数                                                                                                                          |
-| 16  | PutRecords.SuccessfulRecords             | Count        |          | PutRecords の正常なレコード数                                                                                                                      |
-| 17  | PutRecords.FailedRecords                 | Count        |          | PutRecords の拒否されたレコード数                                                                                                                  |
-| 18  | PutRecords.ThrottledRecords              | Count        |          | PutRecords のスロットリングされたレコード数                                                                                                        |
-| 19  | ReadProvisionedThroughputExceeded        | Count        | ✅️       | スロットリングされた GetRecords 数。シャードの読み込み上限に達したかを確認                                                                         |
-| 20  | SubscribeToShard.RateExceeded            | Count        |          | スロットリングされた SubscribeToShard 数                                                                                                           |
-| 21  | SubscribeToShard.Success                 | Count        |          | 成功した SubscribeToShard 数                                                                                                                       |
+| 14  | PutRecords.Success                       | 〃           |          | 成功した PutRecords の数                                                                                                                           |
+| 15  | PutRecords.TotalRecords                  | 〃           |          | PutRecords のレコード総数                                                                                                                          |
+| 16  | PutRecords.SuccessfulRecords             | 〃           |          | PutRecords の正常なレコード数                                                                                                                      |
+| 17  | PutRecords.FailedRecords                 | 〃           |          | PutRecords の拒否されたレコード数                                                                                                                  |
+| 18  | PutRecords.ThrottledRecords              | 〃           |          | PutRecords のスロットリングされたレコード数                                                                                                        |
+| 19  | ReadProvisionedThroughputExceeded        | 〃           | ✅️       | スロットリングされた GetRecords 数。シャードの読み込み上限に達したかを確認                                                                         |
+| 20  | SubscribeToShard.RateExceeded            | 〃           |          | スロットリングされた SubscribeToShard 数                                                                                                           |
+| 21  | SubscribeToShard.Success                 | 〃           |          | 成功した SubscribeToShard 数                                                                                                                       |
 | 22  | SubscribeToShardEvent.Bytes              | Bytes        |          | 拡張ファンアウトコンシューマーに送信されたバイト数                                                                                                 |
 | 23  | SubscribeToShardEvent.MillisBehindLatest | Milliseconds |          | コンシューマー送信イベントの最新からの遅延時間                                                                                                     |
 | 24  | SubscribeToShardEvent.Records            | Count        |          | 拡張ファンアウトコンシューマーに送信されたレコード数                                                                                               |
-| 25  | SubscribeToShardEvent.Success            | Count        |          | 成功した SubscribeToShard イベントの数                                                                                                             |
-| 26  | WriteProvisionedThroughputExceeded       | Count        | ✅️       | スロットリングされた PutRecord と PutRecords 数。シャードの書き込み上限に達したかを確認                                                            |
+| 25  | SubscribeToShardEvent.Success            | 〃           |          | 成功した SubscribeToShard イベントの数                                                                                                             |
+| 26  | WriteProvisionedThroughputExceeded       | 〃           | ✅️       | スロットリングされた PutRecord と PutRecords 数。シャードの書き込み上限に達したかを確認                                                            |
 
 推奨は以下の通り。
 
@@ -1333,14 +1333,14 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | :-- | :-------------------------------------------- | :------ | :------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | ApproximateAgeOfOldestMessage                 | Seconds | ✅️       | 最も古い未削除メッセージの経過期間。処理遅延やコンシューマーの停止/性能不足を示す指標となる                                                                                        |
 | 2   | ApproximateNumberOfGroupsWithInflightMessages | Count   |          | **FIFOキュー専用**。インフライト（コンシューマーが受信済みかつ未削除）メッセージを含むメッセージグループの概数。コンシューマーの並列処理状況の把握に利用                           |
-| 3   | ApproximateNumberOfMessagesDelayed            | Count   |          | 遅延タイマーが切れていないメッセージ数。遅延キューを利用している場合の状況把握に利用                                                                                               |
-| 4   | ApproximateNumberOfMessagesNotVisible         | Count   |          | 処理中（インフライト）メッセージ数                                                                                                                                                 |
-| 5   | ApproximateNumberOfMessagesVisible            | Count   | ❓️       | コンシューマーが取得可能な状態にある未処理のメッセージ数（バックログ）。増加傾向は処理能力不足などの可能性を示す                                                                   |
-| 6   | NumberOfEmptyReceives                         | Count   |          | メッセージを返さなかった ReceiveMessage API 呼び出し数。これが高い場合、非効率なポーリングを示唆し、コスト増やスロットリングの原因になりえる。ロングポーリングなどの検討にも繋がる |
-| 7   | NumberOfDeduplicatedSentMessages              | Count   |          | **FIFOキュー専用**。重複排除期間内に送信され、重複として破棄されたメッセージの数                                                                                                   |
-| 8   | NumberOfMessagesDeleted                       | Count   |          | キューから削除されたメッセージ数                                                                                                                                                   |
-| 9   | NumberOfMessagesReceived                      | Count   |          | ReceiveMessage で返されたメッセージ数。コンシューマー側のスループット（処理量）を示す                                                                                              |
-| 10  | NumberOfMessagesSent                          | Count   |          | キューに正常に追加されたメッセージ数。プロデューサー側のスループット（投入量）を示す。NumberOfMessagesReceived / NumberOfMessagesSent で処理スループットを把握可能                 |
+| 3   | ApproximateNumberOfMessagesDelayed            | 〃      |          | 遅延タイマーが切れていないメッセージ数。遅延キューを利用している場合の状況把握に利用                                                                                               |
+| 4   | ApproximateNumberOfMessagesNotVisible         | 〃      |          | 処理中（インフライト）メッセージ数                                                                                                                                                 |
+| 5   | ApproximateNumberOfMessagesVisible            | 〃      | ❓️       | コンシューマーが取得可能な状態にある未処理のメッセージ数（バックログ）。増加傾向は処理能力不足などの可能性を示す                                                                   |
+| 6   | NumberOfEmptyReceives                         | 〃      |          | メッセージを返さなかった ReceiveMessage API 呼び出し数。これが高い場合、非効率なポーリングを示唆し、コスト増やスロットリングの原因になりえる。ロングポーリングなどの検討にも繋がる |
+| 7   | NumberOfDeduplicatedSentMessages              | 〃      |          | **FIFOキュー専用**。重複排除期間内に送信され、重複として破棄されたメッセージの数                                                                                                   |
+| 8   | NumberOfMessagesDeleted                       | 〃      |          | キューから削除されたメッセージ数                                                                                                                                                   |
+| 9   | NumberOfMessagesReceived                      | 〃      |          | ReceiveMessage で返されたメッセージ数。コンシューマー側のスループット（処理量）を示す                                                                                              |
+| 10  | NumberOfMessagesSent                          | 〃      |          | キューに正常に追加されたメッセージ数。プロデューサー側のスループット（投入量）を示す。NumberOfMessagesReceived / NumberOfMessagesSent で処理スループットを把握可能                 |
 | 11  | SentMessageSize                               | Bytes   |          | キューに追加されたメッセージのサイズ                                                                                                                                               |
 
 なお、Kinesis Data StreamsのIteratorAge のように、キューに登録してから処理済み（削除される）までの時間は直接監視できない。そのため、平均で30分以内に処理されているといった監視は、標準メトリクスの組み合わせでは実現できない。
@@ -1365,11 +1365,11 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | :-- | :------------------ | :----------- | :------- | :------------------------------------------- |
 | 1   | ExecutionTime       | Milliseconds |          | 実行のスタート時点から終了時点までの間隔     |
 | 2   | ExecutionThrottled  | Count        | ✅️       | スロットリングされた StateEntered イベント数 |
-| 3   | ExecutionsAborted   | Count        |          | 中断数または終了数                           |
-| 4   | ExecutionsFailed    | Count        |          | 失敗数                                       |
-| 5   | ExecutionsStarted   | Count        |          | スタート数                                   |
-| 6   | ExecutionsSucceeded | Count        |          | 正常終了数                                   |
-| 7   | ExecutionsTimedOut  | Count        |          | タイムアウト数                               |
+| 3   | ExecutionsAborted   | 〃           |          | 中断数または終了数                           |
+| 4   | ExecutionsFailed    | 〃           |          | 失敗数                                       |
+| 5   | ExecutionsStarted   | 〃           |          | スタート数                                   |
+| 6   | ExecutionsSucceeded | 〃           |          | 正常終了数                                   |
+| 7   | ExecutionsTimedOut  | 〃           |          | タイムアウト数                               |
 
 推奨は以下の通り。
 
@@ -1397,17 +1397,17 @@ ALB関連で監視対象となり得る主要なメトリクスを下表にま�
 | No  | Category                   | Name                         | Unit         | Target | Memo                                                                                                                     |
 | --- | :------------------------- | :--------------------------- | :----------- | :----- | :----------------------------------------------------------------------------------------------------------------------- |
 | 1   | ストレージメトリクス       | BucketSizeBytes              | Bytes        | ❓️     | バケットの合計サイズ                                                                                                     |
-| 2   |                            | NumberOfObjects              | Count        |        | バケット内のオブジェクト総数                                                                                             |
+| 2   | 〃                         | NumberOfObjects              | Count        |        | バケット内のオブジェクト総数                                                                                             |
 | 3   | リクエストメトリクス       | AllRequests                  | Count        |        | 全てのHTTPメソッドのリクエスト総数                                                                                       |
-| 4   |                            | GetRequests                  | Count        |        | GETおよびSELECTリクエストの数                                                                                            |
-| 5   |                            | PutRequests                  | Count        |        | PUT, POST, COPYリクエストの数                                                                                            |
-| 6   |                            | 4xxErrors                    | Count        |        | クライアントエラー (403 Forbidden, 404 Not Found など) の合計数                                                          |
-| 7   |                            | 5xxErrors                    | Count        |        | サーバーエラー (500 InternalError, 503 ServiceUnavailable など) の合計数                                                 |
-| 8   |                            | FirstByteLatency             | Milliseconds |        | S3がリクエストを受信してから、レスポンスの最初のバイトをクライアントに送信し始めるまでの時間                             |
-| 9   |                            | TotalRequestLatency          | Milliseconds |        | S3がリクエストを受信してから、リクエストが完了するまでの合計時間                                                         |
+| 4   | 〃                         | GetRequests                  | 〃           |        | GETおよびSELECTリクエストの数                                                                                            |
+| 5   | 〃                         | PutRequests                  | 〃           |        | PUT, POST, COPYリクエストの数                                                                                            |
+| 6   | 〃                         | 4xxErrors                    | 〃           |        | クライアントエラー (403 Forbidden, 404 Not Found など) の合計数                                                          |
+| 7   | 〃                         | 5xxErrors                    | 〃           |        | サーバーエラー (500 InternalError, 503 ServiceUnavailable など) の合計数                                                 |
+| 8   | 〃                         | FirstByteLatency             | Milliseconds |        | S3がリクエストを受信してから、レスポンスの最初のバイトをクライアントに送信し始めるまでの時間                             |
+| 9   | 〃                         | TotalRequestLatency          | 〃           |        | S3がリクエストを受信してから、リクエストが完了するまでの合計時間                                                         |
 | 10  | レプリケーションメトリクス | BytesPendingReplication      | Bytes        |        | レプリケーション未完了のオブジェクトの合計サイズ                                                                         |
-| 11  |                            | OperationsPendingReplication | Count        |        | レプリケート未完了のオブジェクトの数                                                                                     |
-| 12  |                            | ReplicationLatency           | Seconds      | ❓️     | ソースバケットでのオブジェクト変更から、レプリケーション完了までの最大時間。 RPO（目標復旧時点）の達成状況の確認時に使用 |
+| 11  | 〃                         | OperationsPendingReplication | Count        |        | レプリケート未完了のオブジェクトの数                                                                                     |
+| 12  | 〃                         | ReplicationLatency           | Seconds      | ❓️     | ソースバケットでのオブジェクト変更から、レプリケーション完了までの最大時間。 RPO（目標復旧時点）の達成状況の確認時に使用 |
 
 推奨は以下の通り。
 

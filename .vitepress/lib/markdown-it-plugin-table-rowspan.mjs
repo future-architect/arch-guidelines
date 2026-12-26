@@ -36,15 +36,9 @@ function readBody(tokens, start) {
   return { rows, end: i };
 }
 
-/**
- * @param {MarkdownIt} md
- * @param {{dirs: string[]}} options 適用する documents 配下のフォルダ名
- */
-export default function markdownItTableRowspan(md, { dirs }) {
+/** @param {MarkdownIt} md */
+export default function markdownItTableRowspan(md) {
   md.core.ruler.push("table_rowspan", (state) => {
-    const dir = state.env?.relativePath?.match(/^documents\/([^/]+)\//u)?.[1];
-    if (!dir || !dirs.includes(dir)) return;
-
     const { tokens } = state;
     /** @type {Set<number>} */
     const removed = new Set();

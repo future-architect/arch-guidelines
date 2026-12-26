@@ -9,6 +9,7 @@ import markdownItMermaidSvg from "./lib/markdown-it-plugin-mermaid-svg.mjs";
 import { codeThemeLight, codeThemeDark } from "./lib/code-theme.mjs";
 import markdownItFenceTitle from "./lib/markdown-it-plugin-fence-title.mjs";
 import markdownItImageSize from "./lib/markdown-it-plugin-image-size.mjs";
+import markdownItTableRowspan from "./lib/markdown-it-plugin-table-rowspan.mjs";
 import lazyMermaid from "./lib/vite-plugin-lazy-mermaid.mjs";
 import * as plantumlLanguage from "./lib/plantuml.tmlanguage.mjs";
 const __filename = fileURLToPath(import.meta.url);
@@ -312,6 +313,8 @@ export default defineConfig({
       md.use(markdownItFenceTitle);
       // 画像の実寸と、2枚目以降の lazy (#474)
       md.use(markdownItImageSize, { srcDir });
+      // 左端の空欄を上のセルと結合する。意味が変わらないかをガイドラインごとに確かめて広げる
+      md.use(markdownItTableRowspan, { dirs: ["forDiagrams"] });
       // withMermaid が先に fence を包むので、ここで包むと外側になり先に走る
       md.use(markdownItMermaidSvg);
     },

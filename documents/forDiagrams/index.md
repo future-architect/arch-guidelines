@@ -2,6 +2,11 @@
 sidebarDepth: 4
 author: フューチャー株式会社
 layout: home
+search: false
+head:
+  - - meta
+    - name: robots
+      content: noindex
 hero:
   name: "ダイアグラムガイドライン"
   tagline: Diagram Guidelines
@@ -38,7 +43,7 @@ hero:
 このアーキテクチャガイドラインの作成には多くの方々にご協力いただいた。心より感謝申し上げる。
 
 - **作成者**: 澁川喜規
-- **レビュアー**: 武田大輝
+- **レビュアー**: 武田大輝、真野隼記
 
 <div class="next-page-nav">
 

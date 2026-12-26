@@ -258,6 +258,7 @@ const links = {
       link: "/documents/forTechnicalWriting/technical_writing_guidelines.html",
     },
   ],
+  // 限定公開のため、トップページ・nav・検索からは辿れない。直接開いたときだけこのサイドバーが出る
   "/documents/forDiagrams/": [
     { text: "Introduction", link: "/documents/forDiagrams/" },
     {
@@ -558,10 +559,6 @@ export default defineConfig({
               {
                 text: "テクニカルライティング",
                 link: "/documents/forTechnicalWriting/technical_writing_guidelines.html",
-              },
-              {
-                text: "DFD",
-                link: "/documents/forDiagrams/dfd_guidelines.html",
               },
               {
                 text: "Slack利用",

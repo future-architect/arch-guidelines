@@ -2,7 +2,11 @@
 sidebarDepth: 4
 title: DFDガイドライン
 author: フューチャー株式会社
+search: false
 head:
+  - - meta
+    - name: robots
+      content: noindex
   - - meta
     - name: keywords
       content: DFD,データフローダイアグラム,ダイアグラム,構造化分析

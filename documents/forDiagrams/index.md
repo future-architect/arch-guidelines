@@ -2,6 +2,11 @@
 sidebarDepth: 4
 author: フューチャー株式会社
 layout: home
+search: false
+head:
+  - - meta
+    - name: robots
+      content: noindex
 hero:
   name: "ダイアグラムガイドライン"
   tagline: Diagram Guidelines

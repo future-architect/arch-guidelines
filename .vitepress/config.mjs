@@ -307,7 +307,7 @@ export default defineConfig({
     theme: { light: codeThemeLight, dark: codeThemeDark },
     config(md) {
       md.use(markdownItHeaderShift);
-      md.use(markdownItTaskLists);
+      md.use(markdownItTaskLists, { enabled: true, label: true });
       md.use(markdownItFootnote);
       // ファイル名のタブ (#473)。mermaid より前に包んで、mermaid が外側に残るようにする
       md.use(markdownItFenceTitle);
